@@ -1,73 +1,101 @@
-const NAV = [
-  ["catalogue.html", "Courses"],
-  ["certifications.html", "Certifications"],
-  ["for-teams.html", "For teams"],
-  ["for-enterprise.html", "For enterprise"],
-  ["for-universities.html", "For universities"],
-  ["why-massivue.html", "Why MASSIVUE"],
-  ["pricing.html", "Pricing"],
-];
-const here = location.pathname.split("/").pop() || "index.html";
+const onHome = !/catalogue\.html$/.test(location.pathname);
+const H = onHome ? "" : "index.html";
+const NAV = [["#levels", "Levels"], ["#buyers", "Who it's for"], ["#finder", "Find my path"], ["#why", "Why MASSIVUE"], ["#map", "Curriculum"], ["#christmas", "Christmas"]];
 const $ = (s, el = document) => el.querySelector(s);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let unlocked = false; try { unlocked = localStorage.getItem("mv_unlocked") === "1"; } catch (e) {}
+let pending = null;
 
 function shell() {
   const top = document.createElement("div");
   top.innerHTML = `
-  <div class="announce">12 Badges of Christmas, 12–23 Dec: one featured micro-credential each day. <a href="christmas.html">See the calendar →</a></div>
+  <div class="announce">🎄 12 Badges of Christmas, 12–23 Dec · 50% off everything on 25 Dec · 30% off for teams until 31 Dec. <a href="${H}#christmas">See the offers</a></div>
   <header class="nav"><div class="wrap">
-    <a class="logo" href="index.html"><span class="mark"><i></i><i></i><i></i><i></i></span>MASSIVUE <small>Academy</small></a>
+    <a class="brand" href="${H}#top"><img src="assets/img/massivue_white.png" alt="MASSIVUE"><span>Academy</span></a>
     <button class="burger" aria-label="Menu" onclick="this.nextElementSibling.classList.toggle('open')">☰</button>
-    <ul>${NAV.map(([h, t]) => `<li><a href="${h}" class="${h === here ? "on" : ""}">${t}</a></li>`).join("")}
-      <li><a class="btn primary sm" href="index.html#finder">Find my path</a></li></ul>
+    <ul>${NAV.map(([h, t]) => `<li><a href="${H}${h}">${t}</a></li>`).join("")}
+      <li><a class="btn primary sm" href="#" onclick="openTalk('Talk to us');return false">Talk to us</a></li></ul>
   </div></header>`;
   document.body.prepend(...top.children);
 
   const f = document.createElement("footer");
   f.innerHTML = `<div class="wrap"><div class="cols">
-    <div><a class="logo" href="index.html"><span class="mark"><i></i><i></i><i></i><i></i></span>MASSIVUE <small>Academy</small></a>
-      <p class="muted" style="margin-top:14px">The learning arm of MASSIVUE, a Singapore AI and sustainability consulting firm founded in 2020. Courses written by the people who run the transformations.</p></div>
-    <div><h4>Learn</h4><ul><li><a href="catalogue.html">All 32 micro-credentials</a></li><li><a href="certifications.html">All 14 certifications</a></li><li><a href="index.html#finder">Find my path</a></li><li><a href="christmas.html">Christmas offers</a></li></ul></div>
-    <div><h4>Buy for others</h4><ul><li><a href="for-teams.html">Teams and SMEs</a></li><li><a href="for-enterprise.html">Enterprise</a></li><li><a href="for-universities.html">Universities and colleges</a></li><li><a href="pricing.html">Pricing</a></li></ul></div>
-    <div><h4>Company</h4><ul><li><a href="why-massivue.html">Why MASSIVUE</a></li><li><a href="insights.html">Insights and press</a></li><li><a href="https://massivue.com" target="_blank" rel="noopener">massivue.com</a></li><li><a href="https://protum.ai" target="_blank" rel="noopener">Protum</a></li></ul></div>
-  </div><div class="base">© 2026 MASSIVUE Pte. Ltd. · Demo build for internal review. Checkout links go to the live course pages.</div></div>`;
+    <div><img src="assets/img/massivue_white.png" alt="MASSIVUE" style="height:40px;width:auto">
+      <p class="muted" style="margin-top:16px">Empowering organizations to navigate complex transformations through strategic consulting, AI innovation and sustainable practices.</p>
+      <div class="contact"><span>8 Marina View, Asia Square Tower 1, Level 42-01 Suite 42041, Singapore 018960</span><span>+65 6407 1053</span><a href="mailto:hello@massivue.com">hello@massivue.com</a></div>
+      <div class="social"><a href="https://www.linkedin.com/company/massivue" target="_blank" rel="noopener" aria-label="LinkedIn">in</a><a href="https://massivue.com" target="_blank" rel="noopener" aria-label="X">X</a><a href="https://massivue.com" target="_blank" rel="noopener" aria-label="YouTube">YT</a><a href="https://massivue.com" target="_blank" rel="noopener" aria-label="Facebook">f</a><a href="https://massivue.com" target="_blank" rel="noopener" aria-label="Instagram">IG</a></div></div>
+    <div><h4>What we do</h4><ul><li><a href="https://massivue.com" target="_blank" rel="noopener">AI Transformation</a></li><li><a href="https://massivue.com" target="_blank" rel="noopener">AI-Powered Sustainability</a></li><li><a href="https://massivue.com" target="_blank" rel="noopener">Enterprise Transformation</a></li><li><a href="https://massivue.com" target="_blank" rel="noopener">AI Workforce Transformation</a></li><li><a href="https://massivue.com" target="_blank" rel="noopener">Digital Operations</a></li></ul></div>
+    <div><h4>Frameworks &amp; products</h4><ul><li><a href="https://massivue.com" target="_blank" rel="noopener">Sustainability Hub</a></li><li><a href="https://protum.ai" target="_blank" rel="noopener">Protum™</a></li><li><a href="https://massivue.com" target="_blank" rel="noopener">SustainAgility™</a></li><li><a href="https://massivue.com" target="_blank" rel="noopener">Xcelgreen ESG Platform</a></li></ul></div>
+    <div><h4>Resources</h4><ul><li><a href="https://massivue.com" target="_blank" rel="noopener">Insights Hub</a></li><li><a href="https://massivue.com" target="_blank" rel="noopener">Whitepapers</a></li><li><a href="https://massivue.com" target="_blank" rel="noopener">Research</a></li><li><a href="https://massivue.com" target="_blank" rel="noopener">Guides</a></li><li><a href="https://massivue.com/blog/scrum-team-age-of-agents" target="_blank" rel="noopener">Blog</a></li><li><a href="https://massivue.com" target="_blank" rel="noopener">Case Studies</a></li><li><a href="${H}#top">Academy</a></li><li><a href="https://massivue.com" target="_blank" rel="noopener">Events</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="https://massivue.com" target="_blank" rel="noopener">About Us</a></li><li><a href="https://massivue.com" target="_blank" rel="noopener">Our People</a></li><li><a href="${H}#faq">FAQs</a></li><li><a href="#" onclick="openTalk('Contact');return false">Contact</a></li></ul></div>
+  </div><div class="base"><span>© 2026 MASSIVUE. All rights reserved.</span><span><a href="https://massivue.com" target="_blank" rel="noopener">Privacy Policy</a><a href="${H}#faq">FAQs</a></span></div></div>`;
   document.body.append(f);
 
   const m = document.createElement("div");
-  m.className = "modal"; m.id = "curModal";
-  m.innerHTML = `<div class="box"><button class="x" onclick="closeModal()">×</button>
-    <span class="eyebrow">Free curriculum</span><h3 id="curTitle">Get the full curriculum</h3>
-    <p class="muted" style="margin-top:8px">Module list, learning outcomes and the capstone brief, sent to your inbox. You'll also get the weekly MASSIVUE insights email. Unsubscribe anytime.</p>
-    <form onsubmit="return leadSubmit(this)"><input type="text" placeholder="First name" required><input type="email" placeholder="Work or personal email" required>
-    <select required><option value="">I'm buying for…</option><option>Myself</option><option>My team</option><option>My company</option><option>My university</option></select>
-    <button class="btn primary">Send me the curriculum</button></form><p class="ok">Done. Check your inbox in a minute.</p></div>`;
+  m.className = "modal"; m.id = "modal";
   m.addEventListener("click", e => { if (e.target === m) closeModal(); });
   document.body.append(m);
 }
-function openCurriculum(name) { $("#curTitle").textContent = name; $("#curModal").classList.add("open"); }
-function closeModal() { $("#curModal").classList.remove("open"); }
-function leadSubmit(f) { f.style.display = "none"; f.nextElementSibling.style.display = "block"; return false; }
+function modal(html) { const m = $("#modal"); m.innerHTML = `<div class="box"><button class="x" onclick="closeModal()" aria-label="Close">×</button>${html}</div>`; m.classList.add("open"); }
+function closeModal() { $("#modal").classList.remove("open"); }
+
+function findCourse(n) { return COURSES.find(c => c.name === n); }
+function findCert(n) { return CERTS.find(c => c.name === n); }
+function certsFor(n) { return CERTS.filter(c => c.parts.includes(n)); }
+const NEXT = { Associate: "Practitioner", Practitioner: "Specialist", Specialist: "Enterprise" };
+
+// Curriculum gate: email first, then the full curriculum view
+function openCurriculum(name) {
+  if (!unlocked) {
+    pending = name;
+    modal(`<span class="eyebrow">Free curriculum access</span><h3>Read the full curriculum</h3>
+      <p class="muted" style="margin-top:8px">Enter your email once to unlock every course and certification curriculum on this site. We'll also send you the detailed syllabus PDF for <b style="color:var(--text)">${esc(name)}</b>.</p>
+      <form onsubmit="return unlock(this)"><input type="text" placeholder="First name" required><input type="email" placeholder="Work or personal email" required>
+      <select required><option value="">I'm looking for…</option><option>Myself</option><option>My team</option><option>My company</option><option>My university or college</option></select>
+      <label style="font-size:.85rem;color:var(--muted);display:flex;gap:8px;align-items:flex-start"><input type="checkbox" checked style="margin-top:4px"> Also send me the weekly MASSIVUE briefing (AI and ESG, one idea a week)</label>
+      <button class="btn primary">Unlock the curriculum</button></form>`);
+    return;
+  }
+  const c = findCourse(name), k = findCert(name);
+  if (c) {
+    const cs = certsFor(c.name);
+    modal(`<span class="tag a">${c.level}</span><span class="tag">${c.area}</span><h3 style="margin-top:6px">${esc(c.name)}</h3>
+      <ul class="cur-list">
+        <li><b>Format</b>Self-paced, about ${c.mins} minutes. Video lessons, short checks, and an applied task on your own work.</li>
+        <li><b>Topics</b>${c.topics.join(" · ")}</li>
+        <li><b>You earn</b>A verified digital badge you can share on LinkedIn.</li>
+        <li><b>Counts toward</b>${cs.length ? cs.map(x => esc(x.name)).join("<br>") : "Standalone: a complete credential on its own."}</li>
+        ${c.level !== "Standalone" && NEXT[c.level] ? `<li><b>Next level</b>${NEXT[c.level]} in ${c.area}</li>` : ""}
+      </ul><p class="muted" style="margin-top:14px;font-size:.9rem">The detailed module-by-module syllabus is on its way to your inbox.</p>
+      <div class="row" style="margin-top:16px"><a class="btn primary" href="${c.url}" target="_blank" rel="noopener">Enrol · $${c.price}</a></div>`);
+  } else if (k) {
+    const parts = k.parts.map(findCourse).filter(Boolean), mins = parts.reduce((s, p) => s + p.mins, 0);
+    modal(`<span class="tag a">${k.level}</span><span class="tag">${k.area}</span><h3 style="margin-top:6px">${esc(k.name)}</h3>
+      <ul class="cur-list">${parts.length ? parts.map((p, i) => `<li><b>Course ${i + 1} · ${esc(p.name)}</b>${p.mins} minutes · ${p.topics.join(" · ")}</li>`).join("") + `<li><b>Capstone</b>Apply what you learned to a real problem from your own work. Reviewed before the certification is awarded.</li>` : `<li><b>Structure</b>${k.level === "Expert" ? "An advanced, standalone certification in natural capital and nature-related finance." : "Course list being finalised. Register interest to hear when it opens."}</li>`}
+      ${parts.length ? `<li><b>Total learning time</b>About ${Math.round(mins / 60 * 10) / 10} hours plus the capstone</li>` : ""}</ul>
+      <div class="row" style="margin-top:16px"><a class="btn primary" href="${k.url}" target="_blank" rel="noopener">See certification</a></div>`);
+  }
+}
+function unlock(f) { unlocked = true; try { localStorage.setItem("mv_unlocked", "1"); } catch (e) {} openCurriculum(pending); return false; }
+
+function openTalk(title, who) {
+  modal(`<span class="eyebrow">${esc(title)}</span><h3>Book a 20-minute call</h3><p class="muted" style="margin-top:8px">We'll map your people to the right levels and send a written recommendation after the call.</p>
+  <form onsubmit="this.outerHTML='<p class=&quot;ok&quot; style=&quot;display:block&quot;>Thanks. We will be in touch within one working day.</p>';return false">
+  <input type="text" placeholder="Name" required><input type="email" placeholder="Work email" required><input type="text" placeholder="Organisation">
+  <select required><option value="">I'm buying for…</option>${["My team (SME)", "My company (enterprise)", "My university or college", "Myself"].map(o => `<option ${who === o ? "selected" : ""}>${o}</option>`).join("")}</select>
+  <input type="text" placeholder="Number of learners (approx.)"><button class="btn primary">Request a call</button></form>`);
+}
 function newsSubmit(f) { f.style.display = "none"; f.parentElement.querySelector(".ok").style.display = "block"; return false; }
 
-function certsFor(courseName) { return CERTS.filter(c => c.parts.includes(courseName)).map(c => c.name); }
 function courseCard(c) {
   const cs = certsFor(c.name);
-  const levelTag = c.area === "Standalone" ? `<span class="tag">Standalone</span>` : `<span class="tag a">${c.level}</span>`;
+  const lt = c.area === "Standalone" ? `<span class="tag">Standalone</span>` : `<span class="tag a">${c.level}</span>`;
   return `<div class="card course">
-    <div>${levelTag}<span class="tag">${c.area === "Standalone" ? "No certification needed" : c.area}</span></div>
+    <div>${lt}<span class="tag">${c.area === "Standalone" ? "No certification needed" : c.area}</span></div>
     <h3>${esc(c.name)}</h3>
-    <p class="muted" style="font-size:.9rem">${cs.length ? "Counts toward: " + cs.map(esc).join(" · ") : "A complete credential on its own."}</p>
-    <div class="meta"><span>${c.mins} min · digital badge</span><b>$${c.price}</b></div>
-    <div class="acts"><a class="btn primary sm" href="${c.url}" target="_blank" rel="noopener">Enrol</a><button class="btn ghost sm" onclick="openCurriculum('${esc(c.name).replace(/'/g, "\\'")}')">Get curriculum</button></div>
+    <p class="muted" style="font-size:.9rem">${cs.length ? "Counts toward: " + cs.map(x => esc(x.name)).join(" · ") : "A complete credential on its own."}</p>
+    <div class="meta"><span>${c.mins} min · badge</span><b>$${c.price}</b></div>
+    <div class="acts"><button class="btn primary sm" onclick="openCurriculum('${esc(c.name).replace(/'/g, "\\'")}')">View curriculum</button><a class="btn ghost sm" href="${c.url}" target="_blank" rel="noopener">Enrol</a></div>
   </div>`;
 }
-function newsletterBlock() {
-  return `<div class="news"><div><span class="eyebrow">The MASSIVUE briefing</span><h2>One useful AI and ESG idea a week</h2>
-  <p class="lead">What changed, what it means for your role, and one thing to try on Monday. Written by our consultants, not a content team.</p></div>
-  <div><form onsubmit="return newsSubmit(this)"><input type="email" placeholder="you@company.com" required><button class="btn primary">Subscribe</button></form>
-  <p class="ok">You're in. First issue lands this week.</p><p class="muted" style="font-size:.85rem;margin-top:10px">Join the readers of our LinkedIn newsletter. No spam.</p></div></div>`;
-}
-document.addEventListener("DOMContentLoaded", () => {
-  shell();
-  document.querySelectorAll("[data-news]").forEach(el => el.innerHTML = newsletterBlock());
-});
+document.addEventListener("DOMContentLoaded", shell);

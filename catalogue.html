@@ -11,14 +11,13 @@
   <span class="eyebrow">Courses</span><h1>32 micro-credentials. Filter to the one you need.</h1>
   <p class="lead">Each one is a single skill in about 80 minutes, with a verified badge. 27 count toward a certification; 5 stand alone.</p>
 </div></section>
-<section style="padding-top:40px"><div class="wrap">
-  <input type="search" id="q" placeholder="Search, e.g. prompt, ESG, banking, product" style="margin-bottom:18px">
+<section class="light" style="padding-top:40px"><div class="wrap"><div class="finder">
+  <input type="search" id="q" style="background:#fff;color:var(--l-text);border-color:var(--l-border)" placeholder="Search, e.g. prompt, ESG, banking, product" style="margin-bottom:18px">
   <div class="filters" id="fp"></div><div class="filters" id="fl"></div><div class="filters" id="ft"></div>
-  <label class="f" style="max-width:340px;margin:8px 0 4px">My role<select id="fr"></select></label>
-  <p class="counts" id="cnt"></p>
+  <label class="f" style="max-width:340px;margin:8px 0 4px;color:var(--l-muted)">My role<select id="fr" style="background:#fff;color:var(--l-text);border:1.5px solid var(--l-border);border-radius:10px;padding:11px 13px;font:inherit"></select></label>
+  <p class="counts" id="cnt" style="color:var(--l-muted)"></p>
   <div class="grid3" id="list"></div>
-</div></section>
-<section class="alt"><div class="wrap" data-news></div></section>
+</div></div></section>
 <script src="assets/data.js"></script><script src="assets/app.js"></script>
 <script>
 const st={p:'',l:'',t:''};
