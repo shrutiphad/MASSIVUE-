@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All 32 micro-credentials · MASSIVUE Academy</title>
+<meta name="description" content="Browse every MASSIVUE micro-credential by pillar, level, topic and role.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+
+<section class="hero" style="padding:72px 0 48px"><div class="wrap">
+  <span class="eyebrow">Courses</span><h1>32 micro-credentials. Filter to the one you need.</h1>
+  <p class="lead">Each one is a single skill in about 80 minutes, with a verified badge. 27 count toward a certification; 5 stand alone.</p>
+</div></section>
+<section style="padding-top:40px"><div class="wrap">
+  <input type="search" id="q" placeholder="Search, e.g. prompt, ESG, banking, product" style="margin-bottom:18px">
+  <div class="filters" id="fp"></div><div class="filters" id="fl"></div><div class="filters" id="ft"></div>
+  <label class="f" style="max-width:340px;margin:8px 0 4px">My role<select id="fr"></select></label>
+  <p class="counts" id="cnt"></p>
+  <div class="grid3" id="list"></div>
+</div></section>
+<section class="alt"><div class="wrap" data-news></div></section>
+<script src="assets/data.js"></script><script src="assets/app.js"></script>
+<script>
+const st={p:'',l:'',t:''};
+function chips(id,key,opts){const el=document.getElementById(id);el.innerHTML=opts.map(([v,t])=>`<button class="chip ${st[key]===v?'on':''}" data-v="${v}">${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;st[key]=b.dataset.v;draw()}}
+const fr=document.getElementById('fr');fr.innerHTML='<option value="">Any role</option>'+Object.entries(ROLES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+fr.onchange=draw;document.getElementById('q').oninput=draw;
+const prm=new URLSearchParams(location.search);if(prm.get('role'))fr.value=prm.get('role');if(prm.get('level'))st.l=prm.get('level');if(prm.get('area'))st.p=prm.get('area');
+function draw(){
+  chips('fp','p',[['','All pillars'],[AI,'AI & Digital Transformation'],[SUS,'Sustainability & Green Finance'],[SA,'Standalone']]);
+  chips('fl','l',[['','All levels'],...LEVELS.map(l=>[l,l])]);
+  chips('ft','t',[['','All topics'],...TOPICS.map(t=>[t,t])]);
+  const q=document.getElementById('q').value.toLowerCase();
+  const list=COURSES.filter(c=>(!st.p||c.area===st.p)&&(!st.l||c.level===st.l)&&(!st.t||c.topics.includes(st.t))&&(!fr.value||c.roles.includes(fr.value))&&(!q||(c.name+' '+c.topics.join(' ')+' '+c.area).toLowerCase().includes(q)));
+  document.getElementById('cnt').textContent=`Showing ${list.length} of 32 · AI & Digital Transformation 16 · Sustainability & Green Finance 11 · Standalone 5`;
+  document.getElementById('list').innerHTML=list.map(courseCard).join('')||'<p class="muted">Nothing matches. Clear a filter.</p>';
+}
+draw();
+</script></body></html>

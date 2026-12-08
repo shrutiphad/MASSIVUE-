@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why MASSIVUE · MASSIVUE Academy</title>
+<meta name="description" content="How MASSIVUE Academy compares with course libraries, and what training returns.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+
+<section class="hero"><div class="wrap"><span class="eyebrow">Why MASSIVUE</span><h1 style="max-width:20ch">Course libraries sell access. We sell competence you can prove.</h1>
+<p class="lead">Big libraries are great for browsing. When you need a defined group of people to reach a defined level, and show it, you need a ladder, applied work and practitioners behind the content.</p></div></section>
+
+<section><div class="wrap"><div class="sec-head"><span class="eyebrow">Side by side</span><h2>How we compare</h2><p class="lead">Public list prices, checked December 2026.</p></div>
+<div class="scroll"><table class="cmp"><thead><tr><th></th><th class="us">MASSIVUE Academy</th><th>Coursera for Business</th><th>LinkedIn Learning</th><th>upGrad + IIIT-B (GenAI for Leaders)</th></tr></thead><tbody>
+<tr><th>Price</th><td class="us">$199–$299 per course · $499–$799 per certification · team plans from $499 per seat</td><td>$399 per user per year (Team plan)</td><td>$379.88 per seat per year (Teams, up to 20)</td><td>₹2,25,000 for 5 months</td></tr>
+<tr><th>Time to first credential</th><td class="us">~80 minutes</td><td>Weeks to months per certificate</td><td>Course certificates, hours each</td><td>5 months</td></tr>
+<tr><th>Clear level ladder</th><td class="us">Associate → Practitioner → Specialist → Enterprise</td><td>Varies by provider</td><td>Learning paths, no levels</td><td>Single programme</td></tr>
+<tr><th>Applied capstone on your own work</th><td class="us">Yes, every certification</td><td>Some programmes</td><td>No</td><td>Yes</td></tr>
+<tr><th>AI and sustainability in one ladder</th><td class="us">Yes, two pillars</td><td>Separate catalogues</td><td>Separate catalogues</td><td>AI only</td></tr>
+<tr><th>Industry specialists (banking, HR, maritime, green finance)</th><td class="us">Yes</td><td>Limited</td><td>Limited</td><td>No</td></tr>
+<tr><th>Written by</th><td class="us">MASSIVUE consultants who run the work</td><td>Universities and companies</td><td>Instructors</td><td>Faculty and industry experts</td></tr>
+<tr><th>Consulting and operating model behind it</th><td class="us">Yes: MASSIVUE consulting and Protum</td><td>No</td><td>No</td><td>No</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px;font-size:.88rem">Sources: coursera.org/business, learning.linkedin.com, careers360 listing of the upGrad × IIIT Bangalore programme. Prices change; check each provider before quoting.</p></div></section>
+
+<section class="alt"><div class="wrap"><div class="sec-head"><span class="eyebrow">Return on training</span><h2>Work out your own ROI</h2><p class="lead">Change the numbers to fit your team. Every assumption is yours, so the result is too.</p></div>
+<div class="roi"><div class="fields card">
+<label class="f">Learners<input type="number" id="n" value="20" min="1"></label>
+<label class="f">Hours saved per learner per week once trained<input type="number" id="h" value="1.5" step="0.5" min="0"></label>
+<label class="f">Loaded cost per hour (USD)<input type="number" id="c" value="40" min="0"></label>
+<label class="f">Share of learners who apply it (%)<input type="number" id="a" value="60" min="0" max="100"></label>
+<label class="f">Plan per seat (USD)<select id="p"><option value="499">Team · $499</option><option value="799" selected>Business · $799</option></select></label>
+</div><div class="out"><div><span class="muted">Value of time saved in a year</span><br><b id="v">–</b></div><div><span class="muted">Training cost</span><br><b id="k" style="color:var(--text)">–</b></div><div><span class="muted">Payback</span><br><b id="pb">–</b></div><p class="muted" style="font-size:.88rem">Assumes 46 working weeks. Time saved only; it leaves out quality, revenue and risk benefits.</p></div></div></div></section>
+
+<section id="who"><div class="wrap grid2" style="display:grid;gap:40px;align-items:center">
+<div><span class="eyebrow">Who is MASSIVUE</span><h2>A consulting firm first. That's why the courses work.</h2>
+<p class="lead">MASSIVUE is a Singapore-based AI and sustainability consulting firm, founded in 2020. We help organisations in banking, insurance, energy and utilities adopt AI and build sustainable products.</p>
+<p style="margin-top:14px">The Academy turns that client work into learning. Protum, our AI-first operating model, makes the skills stick inside teams.</p>
+<p style="margin-top:14px">Founder and MD Sandeep Joshi: 26+ years from engineering to C-suite advisory, 7× Microsoft MVP.</p></div>
+<div class="grid2"><div class="card"><h3>Consulting</h3><p>AI strategy, product operating models, transformation.</p></div><div class="card"><h3>Protum</h3><p>AI-first operating model for teams and agents.</p></div><div class="card"><h3>Sustainability</h3><p>ESG, carbon and green finance advisory.</p></div><div class="card" style="border-color:var(--accent)"><h3>Academy</h3><p>Micro-credentials and certifications.</p></div></div></div></section>
+<section class="alt"><div class="wrap" data-news></div></section>
+<script src="assets/data.js"></script><script src="assets/app.js"></script>
+<script>
+const f=x=>'$'+Math.round(x).toLocaleString();
+function calc(){const n=+n_.value,h=+h_.value,c=+c_.value,a=+a_.value/100,p=+p_.value;const v=n*a*h*c*46,k=n*p;v_.textContent=f(v);k_.textContent=f(k);pb_.textContent=v>0?Math.max(1,Math.ceil(k/(v/46)))+' weeks':'–'}
+const [n_,h_,c_,a_,p_,v_,k_,pb_]=['n','h','c','a','p','v','k','pb'].map(i=>document.getElementById(i));
+document.querySelectorAll('.roi input,.roi select').forEach(e=>e.oninput=calc);calc();
+</script></body></html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All 14 certifications · MASSIVUE Academy</title>
+<meta name="description" content="MASSIVUE certifications: what each one includes, its price and the level it unlocks.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+
+<section class="hero" style="padding:72px 0 48px"><div class="wrap">
+  <span class="eyebrow">Certifications</span><h1>14 certifications. Each one is 2–4 courses plus a capstone.</h1>
+  <p class="lead">Seven in AI &amp; Digital Transformation, seven in Sustainability &amp; Green Finance. Finish the courses, apply them to your own work in the capstone, and earn the certification badge.</p>
+</div></section>
+<section style="padding-top:40px"><div class="wrap">
+  <div class="filters" id="fa"></div>
+  <div id="groups"></div>
+</div></section>
+<section class="alt"><div class="wrap" data-news></div></section>
+<script src="assets/data.js"></script><script src="assets/app.js"></script>
+<script>
+let fa='';
+function sum(c){return c.parts.reduce((s,n)=>s+(COURSES.find(x=>x.name===n)||{price:0}).price,0)}
+function certCard(c){
+  const s=sum(c), save=c.parts.length&&s>c.price?`<span class="tag a">Saves $${s-c.price} vs separate</span>`:'';
+  const parts=c.parts.length?c.parts.map(n=>{const x=COURSES.find(y=>y.name===n);return `<li style="margin:4px 0"><a href="${x.url}" target="_blank" rel="noopener" style="color:var(--text)">${n}</a> <span class="muted">· ${x.mins} min</span></li>`}).join(''):'';
+  const note=c.level==='Expert'?'<p class="muted">An advanced, stand-alone certification in natural capital and nature-related finance.</p>':(c.parts.length<2?'<p class="demo-note">Course list being finalised. Register interest and we\'ll tell you when it opens.</p>':'');
+  return `<div class="card course"><div><span class="tag a">${c.level}</span>${save}</div><h3>${c.name}</h3>
+  ${parts?`<ul style="padding-left:18px;font-size:.93rem">${parts}<li style="margin:4px 0;color:var(--accent)">+ applied capstone</li></ul>`:''}${note}
+  <div class="meta"><span>${c.parts.length?c.parts.length+' courses + capstone':'Certification'}</span><b>$${c.price}</b></div>
+  <div class="acts"><a class="btn primary sm" href="${c.url}" target="_blank" rel="noopener">${c.parts.length<2&&c.level!=='Expert'?'Register interest':'Enrol'}</a><button class="btn ghost sm" onclick="openCurriculum('${c.name.replace(/'/g,"\\'")}')">Get curriculum</button></div></div>`;
+}
+function draw(){
+  document.getElementById('fa').innerHTML=[['','Both pillars'],[AI,AI],[SUS,SUS]].map(([v,t])=>`<button class="chip ${fa===v?'on':''}" onclick="fa='${v}';draw()">${t}</button>`).join('');
+  document.getElementById('groups').innerHTML=[AI,SUS].filter(a=>!fa||a===fa).map(a=>`<h2 style="margin:36px 0 18px">${a}</h2><div class="grid3">${CERTS.filter(c=>c.area===a).map(certCard).join('')}</div>`).join('');
+}
+draw();
+</script></body></html>
