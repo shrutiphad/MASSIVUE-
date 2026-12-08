@@ -67,7 +67,7 @@ function openCurriculum(name) {
         <li><b>Counts toward</b>${cs.length ? cs.map(x => esc(x.name)).join("<br>") : "Standalone: a complete credential on its own."}</li>
         ${c.level !== "Standalone" && NEXT[c.level] ? `<li><b>Next level</b>${NEXT[c.level]} in ${c.area}</li>` : ""}
       </ul><p class="muted" style="margin-top:14px;font-size:.9rem">The detailed module-by-module syllabus is on its way to your inbox.</p>
-      <div class="row" style="margin-top:16px"><a class="btn primary" href="${c.url}" target="_blank" rel="noopener">Enrol · $${c.price}</a></div>`);
+      <div class="row" style="margin-top:16px"><a class="btn primary" href="${c.url}" target="_blank" rel="noopener">Enrol</a></div>`);
   } else if (k) {
     const parts = k.parts.map(findCourse).filter(Boolean), mins = parts.reduce((s, p) => s + p.mins, 0);
     modal(`<span class="tag a">${k.level}</span><span class="tag">${k.area}</span><h3 style="margin-top:6px">${esc(k.name)}</h3>
@@ -94,7 +94,7 @@ function courseCard(c) {
     <div>${lt}<span class="tag">${c.area === "Standalone" ? "No certification needed" : c.area}</span></div>
     <h3>${esc(c.name)}</h3>
     <p class="muted" style="font-size:.9rem">${cs.length ? "Counts toward: " + cs.map(x => esc(x.name)).join(" · ") : "A complete credential on its own."}</p>
-    <div class="meta"><span>${c.mins} min · badge</span><b>$${c.price}</b></div>
+    <div class="meta"><span>${c.mins} min · verified badge</span><b>${c.level === "Standalone" ? "Standalone" : c.level}</b></div>
     <div class="acts"><button class="btn primary sm" onclick="openCurriculum('${esc(c.name).replace(/'/g, "\\'")}')">View curriculum</button><a class="btn ghost sm" href="${c.url}" target="_blank" rel="noopener">Enrol</a></div>
   </div>`;
 }
