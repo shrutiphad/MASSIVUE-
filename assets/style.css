@@ -426,3 +426,48 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:.85rem;font-weight:
 .edu div{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px}
 .edu b{display:block;color:var(--text);font-size:1.05rem}.edu span{font-size:.85rem;color:var(--muted)}
 @media (max-width:1000px){.cats,.modes,.edu{grid-template-columns:1fr}}
+
+/* ===== ICP landing pages (/academy/universities, /academy/enterprises) ===== */
+.lp-crumb{font-size:.85rem;color:var(--muted);margin-bottom:18px}.lp-crumb a{color:var(--accent)}
+.lp-qs{display:grid;gap:14px}
+.lp-qs .q{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:20px 22px;display:flex;gap:16px;align-items:flex-start}
+.lp-qs .q b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--ink);display:grid;place-items:center;font-weight:800}
+.lp-qs .q p{color:var(--text);font-weight:600;font-size:1.05rem}
+.lp-qs .q small{display:block;color:var(--muted);font-weight:400;font-size:.9rem;margin-top:4px}
+.lp-card h3{margin:10px 0 8px}.lp-card .k{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--l-accent)}
+.mid .lp-card .k,.lp-dark .k{color:var(--accent)}
+.lp-urgent{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.lp-urgent ul{list-style:none;display:grid;gap:14px}
+.lp-urgent li{padding-left:28px;position:relative;color:var(--text)}
+.lp-urgent li:before{content:"→";position:absolute;left:0;color:var(--accent);font-weight:800}
+.lp-stat{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:30px}
+.lp-stat b{display:block;font-size:3.4rem;line-height:1;color:var(--accent);font-weight:800}
+.lp-stat p{color:var(--text);margin-top:12px}.lp-stat small{display:block;color:var(--muted);font-size:.8rem;margin-top:10px}
+.lp-who{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.lp-who .card ul{list-style:none;margin-top:12px;display:grid;gap:8px}
+.lp-who .card li{padding-left:22px;position:relative}
+.lp-who .card li:before{content:"✓";position:absolute;left:0;color:var(--l-accent);font-weight:800}
+.lp-chain{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.lp-chain div{padding:26px;background:var(--panel);border-right:1px solid var(--border)}
+.lp-chain div:last-child{border-right:0;background:var(--raised)}
+.lp-chain b{color:var(--text);font-size:1.15rem;display:block;margin-bottom:6px}
+.lp-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.lp-badges span{border:1px solid var(--border);border-radius:999px;padding:8px 16px;color:var(--text);font-weight:600;font-size:.92rem}
+.lp-menu{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.lp-menu .card{padding:22px}.lp-menu h3{font-size:1.05rem;margin-bottom:6px}
+.lp-menu .for{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--l-accent);margin-bottom:8px}
+.lp-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.lp-steps div{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:24px;position:relative}
+.lp-steps div:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--ink);font-weight:800;margin-bottom:14px}
+.lp-steps b{color:var(--text);display:block;font-size:1.08rem;margin-bottom:6px}
+.lp-steps small{display:block;margin-top:10px;color:var(--accent);font-weight:700;font-size:.85rem}
+.lp-table{width:100%;border-collapse:collapse;background:var(--l-panel);border:1px solid var(--l-border);border-radius:var(--r);overflow:hidden}
+.lp-table th,.lp-table td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--l-border);vertical-align:top}
+.lp-table th{background:#E3EEF8;color:var(--l-text);font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
+.lp-table td:first-child{font-weight:700;color:var(--l-text)}
+.lp-faq details{border-bottom:1px solid var(--l-border);padding:18px 0}
+.lp-faq summary{cursor:pointer;font-weight:700;color:var(--l-text);font-size:1.05rem}
+.lp-faq p{margin-top:10px}
+.lp-note{font-size:.88rem;color:var(--muted);margin-top:16px}
+.lp-switch{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+@media (max-width:900px){.lp-urgent,.lp-who,.lp-chain,.lp-menu,.lp-steps{grid-template-columns:1fr}.lp-chain div{border-right:0;border-bottom:1px solid var(--border)}}

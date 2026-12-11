@@ -1,6 +1,6 @@
 const onHome = !/catalogue\.html$/.test(location.pathname);
 const H = onHome ? "" : "index.html";
-const NAV = [["#levels", "Levels"], ["#finder", "Find my path"], ["#sample", "Free sample"], ["#why", "Why MASSIVUE"], ["#map", "Curriculum"], ["#buyers", "Who it's for"], ["#partners", "Partners"], ["#christmas", "Christmas"]];
+const NAV = [["/academy/universities", "For universities"], ["/academy/enterprises", "For enterprises"], ["#finder", "Find my path"], ["#sample", "Free sample"], ["#why", "Why MASSIVUE"], ["#map", "Curriculum"], ["#christmas", "Christmas"]];
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 let unlocked = false; try { unlocked = localStorage.getItem("mv_unlocked") === "1"; } catch (e) {}
@@ -13,7 +13,7 @@ function shell() {
   <header class="nav"><div class="wrap">
     <a class="brand" href="${H}#top"><img src="assets/img/massivue_white.png" alt="MASSIVUE"><span>Academy</span></a>
     <button class="burger" aria-label="Menu" onclick="this.nextElementSibling.classList.toggle('open')">☰</button>
-    <ul>${NAV.map(([h, t]) => `<li><a href="${H}${h}">${t}</a></li>`).join("")}
+    <ul>${NAV.map(([h, t]) => `<li><a href="${h.startsWith("/") ? h : H + h}">${t}</a></li>`).join("")}
       <li><a class="btn primary sm" href="#" onclick="openTalk('Talk to us');return false">Talk to us</a></li></ul>
   </div></header>`;
   document.body.prepend(...top.children);
