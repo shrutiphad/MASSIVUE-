@@ -12,6 +12,23 @@
       if (RM) return;
       setInterval(() => { el.classList.add("out"); setTimeout(() => { i = (i + 1) % words.length; el.textContent = words[i]; el.classList.remove("out"); el.classList.add("in"); }, 260); }, 2200);
     });
+    // smooth rolling word (scrolls upward, loops)
+    $$(".roll").forEach(el => {
+      const words = el.dataset.words.split("|");
+      el.innerHTML = '<span class="rl">' + [...words, words[0]].map(w => `<span>${w}</span>`).join("") + "</span>";
+      const rl = el.firstChild; let i = 0;
+      if (RM) return;
+      setInterval(() => {
+        i++; rl.style.transition = ""; rl.style.transform = `translateY(-${i * 1.12}em)`;
+        if (i === words.length) setTimeout(() => { rl.style.transition = "none"; rl.style.transform = "translateY(0)"; i = 0; }, 650);
+      }, 2200);
+    });
+    // steps: rolling highlight that loops
+    $$(".steps").forEach(st => {
+      const s = $$(".s", st); let k = 0;
+      const tick = () => { s.forEach(x => x.classList.remove("cur")); s[k % s.length].classList.add("cur"); k++; };
+      tick(); if (!RM) setInterval(tick, 1600);
+    });
     // flip cards on tap
     $$(".flip").forEach(f => f.addEventListener("click", () => f.classList.toggle("on")));
     // tabs
@@ -27,6 +44,7 @@
         $$("label", m).forEach(l => l.classList.toggle("on", l.querySelector("input").checked));
         out.innerHTML = on.length ? on.map(v => `<li>${v}</li>`).join("") : '<li class="empty" style="list-style:none">Pick one or more options</li>';
         if (field) field.value = on.join(", ");
+        const c = m.querySelector(".cnt"); if (c) c.textContent = on.length;
       };
       $$("input", m).forEach(i => i.addEventListener("change", draw)); draw();
     });
@@ -50,11 +68,12 @@
     // months to batch graduation (universities)
     $$("[data-grad]").forEach(el => { const [y, m] = el.dataset.grad.split("-").map(Number), n = new Date(); el.textContent = Math.max(0, (y - n.getFullYear()) * 12 + (m - 1 - n.getMonth())); });
     // sticky CTA after 40% scroll, hidden near the form
-    const st = document.querySelector(".sticky"), form = document.querySelector("#enquire");
+    // sticky CTA: appears once the reader is through the gap section, hides at the form
+    const st = document.querySelector(".sticky"), form = document.querySelector("#enquire"), gap = document.querySelector("#problem");
     if (st) addEventListener("scroll", () => {
-      const p = scrollY / (document.body.scrollHeight - innerHeight);
+      const pastGap = gap ? gap.getBoundingClientRect().bottom < innerHeight * .75 : scrollY > 600;
       const nearForm = form && form.getBoundingClientRect().top < innerHeight;
-      st.classList.toggle("show", p > .25 && !nearForm);
+      st.classList.toggle("show", pastGap && !nearForm);
     }, { passive: true });
     // enquiry: opens a prefilled email to the Academy team (demo until a CRM is connected)
     $$("form.enquiry").forEach(f => f.addEventListener("submit", e => {
