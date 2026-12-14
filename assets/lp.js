@@ -1,15 +1,68 @@
-// Path chooser tabs + enquiry form (demo: no backend yet)
-document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll(".paths-ui").forEach(ui => {
-    const btns = ui.querySelectorAll(".tabs button"), panes = ui.querySelectorAll(".pane");
-    btns.forEach((b, i) => b.addEventListener("click", () => {
-      btns.forEach(x => x.classList.remove("on")); panes.forEach(x => x.classList.remove("on"));
-      b.classList.add("on"); panes[i].classList.add("on");
+// MASSIVUE Academy ICP pages: reveal, rotating word, steps/ladder light-up, tabs, mix builder, calculator, counters, sticky CTA, enquiry form
+(() => {
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  document.addEventListener("DOMContentLoaded", () => {
+    // reveal + light-up on scroll
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vis", "lit"); io.unobserve(e.target); } }), { threshold: .25 });
+    $$(".rv, .steps, .ladder, .cmp").forEach(el => io.observe(el));
+    // rotating word
+    $$(".rot").forEach(el => {
+      const words = el.dataset.words.split("|"); let i = 0;
+      if (RM) return;
+      setInterval(() => { el.classList.add("out"); setTimeout(() => { i = (i + 1) % words.length; el.textContent = words[i]; el.classList.remove("out"); el.classList.add("in"); }, 260); }, 2200);
+    });
+    // flip cards on tap
+    $$(".flip").forEach(f => f.addEventListener("click", () => f.classList.toggle("on")));
+    // tabs
+    $$(".tabs-ui").forEach(ui => {
+      const b = $$(".tb button", ui), p = $$(".pn", ui);
+      b.forEach((x, i) => x.addEventListener("click", () => { b.forEach(y => y.classList.remove("on")); p.forEach(y => y.classList.remove("on")); x.classList.add("on"); p[i].classList.add("on"); }));
+    });
+    // build your mix
+    $$(".mix").forEach(m => {
+      const out = m.querySelector(".summary ul"), field = document.querySelector("#mixField");
+      const draw = () => {
+        const on = $$("input:checked", m).map(i => i.value);
+        $$("label", m).forEach(l => l.classList.toggle("on", l.querySelector("input").checked));
+        out.innerHTML = on.length ? on.map(v => `<li>${v}</li>`).join("") : '<li class="empty" style="list-style:none">Pick one or more options</li>';
+        if (field) field.value = on.join(", ");
+      };
+      $$("input", m).forEach(i => i.addEventListener("change", draw)); draw();
+    });
+    // calculator (enterprise)
+    const calc = document.querySelector(".calc2");
+    if (calc) {
+      const g = id => +calc.querySelector("#" + id).value;
+      const draw = () => {
+        ["c_people", "c_tasks", "c_min"].forEach(id => calc.querySelector(`[data-for=${id}]`).textContent = g(id));
+        const hrs = Math.round(g("c_people") * g("c_tasks") * 4.3 * g("c_min") / 60);
+        calc.querySelector("#c_out").textContent = hrs.toLocaleString("en-IN");
+      };
+      $$("input", calc).forEach(i => i.addEventListener("input", draw)); draw();
+    }
+    // counters
+    $$("[data-count]").forEach(el => {
+      const end = +el.dataset.count, suf = el.dataset.suffix || "";
+      const run = () => { if (RM) { el.textContent = end + suf; return; } let t0; const step = t => { t0 ??= t; const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(end * k) + suf; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+      const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { run(); o.disconnect(); } }, { threshold: .5 }); o.observe(el);
+    });
+    // months to batch graduation (universities)
+    $$("[data-grad]").forEach(el => { const [y, m] = el.dataset.grad.split("-").map(Number), n = new Date(); el.textContent = Math.max(0, (y - n.getFullYear()) * 12 + (m - 1 - n.getMonth())); });
+    // sticky CTA after 40% scroll, hidden near the form
+    const st = document.querySelector(".sticky"), form = document.querySelector("#enquire");
+    if (st) addEventListener("scroll", () => {
+      const p = scrollY / (document.body.scrollHeight - innerHeight);
+      const nearForm = form && form.getBoundingClientRect().top < innerHeight;
+      st.classList.toggle("show", p > .25 && !nearForm);
+    }, { passive: true });
+    // enquiry: opens a prefilled email to the Academy team (demo until a CRM is connected)
+    $$("form.enquiry").forEach(f => f.addEventListener("submit", e => {
+      e.preventDefault();
+      const data = $$("[name]", f).map(i => `${i.name}: ${i.value || "-"}`).join("\n");
+      const subj = encodeURIComponent(`${f.dataset.subject} · ${f.querySelector("[name='Organisation']").value}`);
+      location.href = `mailto:hello@massivue.com?subject=${subj}&body=${encodeURIComponent(data + "\n\nPage: " + location.href)}`;
+      f.querySelector(".ok").style.display = "block";
     }));
   });
-  document.querySelectorAll("form.enquiry").forEach(f => f.addEventListener("submit", e => {
-    e.preventDefault();
-    f.querySelectorAll("label,button").forEach(x => x.style.display = "none");
-    f.querySelector(".ok").style.display = "block";
-  }));
-});
+})();
