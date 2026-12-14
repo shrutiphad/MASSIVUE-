@@ -1,6 +1,6 @@
 const onHome = !/catalogue\.html$/.test(location.pathname);
 const H = onHome ? "" : "index.html";
-const NAV = [["/academy/universities", "For universities"], ["/academy/enterprises", "For enterprises"], ["#finder", "Find my path"], ["#sample", "Free sample"], ["#why", "Why MASSIVUE"], ["#map", "Curriculum"], ["#christmas", "Christmas"]];
+const NAV = [["#finder", "Find my path"], ["#map", "Certifications"], ["#sample", "Free sample"], ["#why", "Why MASSIVUE"], ["/academy/universities", "For universities"], ["/academy/enterprises", "For enterprises"]];
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 let unlocked = false; try { unlocked = localStorage.getItem("mv_unlocked") === "1"; } catch (e) {}
@@ -9,7 +9,7 @@ let pending = null;
 function shell() {
   const top = document.createElement("div");
   top.innerHTML = `
-  <div class="announce">🎄 12 Badges of Christmas, 12–23 Dec · 50% off everything on 25 Dec · 30% off for teams until 31 Dec. <a href="${H}#christmas">See the offers</a></div>
+
   <header class="nav"><div class="wrap">
     <a class="brand" href="${H}#top"><img src="assets/img/massivue_white.png" alt="MASSIVUE"><span>Academy</span></a>
     <button class="burger" aria-label="Menu" onclick="this.nextElementSibling.classList.toggle('open')">☰</button>

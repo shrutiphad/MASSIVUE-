@@ -80,8 +80,11 @@
       e.preventDefault();
       const data = $$("[name]", f).map(i => `${i.name}: ${i.value || "-"}`).join("\n");
       const subj = encodeURIComponent(`${f.dataset.subject} · ${f.querySelector("[name='Organisation']").value}`);
-      location.href = `mailto:hello@massivue.com?subject=${subj}&body=${encodeURIComponent(data + "\n\nPage: " + location.href)}`;
+      const body = data + "\n\nPage: " + location.href;
+      location.href = `mailto:hello@massivue.com?subject=${subj}&body=${encodeURIComponent(body)}`;
       f.querySelector(".ok").style.display = "block";
+      const fb = f.querySelector(".fallback");
+      if (fb) { fb.style.display = "block"; const b = fb.querySelector("button"); if (b) b.onclick = () => { try { navigator.clipboard.writeText(body); b.textContent = "Copied ✓"; } catch (x) {} }; }
     }));
   });
 })();

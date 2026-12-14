@@ -471,3 +471,50 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:.85rem;font-weight:
 .lp-note{font-size:.88rem;color:var(--muted);margin-top:16px}
 .lp-switch{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 @media (max-width:900px){.lp-urgent,.lp-who,.lp-chain,.lp-menu,.lp-steps{grid-template-columns:1fr}.lp-chain div{border-right:0;border-bottom:1px solid var(--border)}}
+
+/* ===== v4 general page ===== */
+.nav ul a[href^="/academy"]{border:1.5px solid var(--accent);border-radius:999px;padding:6px 12px;color:var(--accent);font-weight:700}
+.nav ul a[href^="/academy"]:hover{background:var(--accent);color:var(--ink)}
+.orgs{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:20px;border-top:1px solid var(--border)}
+.orgs span{color:var(--muted);font-weight:600;margin-right:4px;width:100%}
+.orgbtn{display:inline-flex;gap:8px;align-items:center;border:1.5px solid var(--accent);color:var(--text);border-radius:12px;padding:10px 16px;font-weight:700;transition:.15s}
+.orgbtn b{color:var(--accent)}.orgbtn:hover{background:var(--accent);color:var(--ink)}.orgbtn:hover b{color:var(--ink)}
+/* finder stepper */
+.fprog{display:none;align-items:center;gap:6px;margin-bottom:14px}
+.fprog span{height:6px;flex:1;max-width:60px;border-radius:9px;background:#C9DCEE}.fprog span.on{background:var(--l-accent)}
+.fprog em{font-style:normal;font-size:.85rem;font-weight:700;color:var(--l-accent);margin-left:8px}
+.fnav,.fagain{display:none}
+/* how it works chips */
+.catchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.catchips span{border:1px solid var(--l-border);background:#fff;border-radius:999px;padding:7px 13px;font-weight:600;color:var(--l-text);font-size:.9rem}
+/* awards + centred headings */
+.awards2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+.aw{position:relative;overflow:hidden;display:flex;gap:16px;align-items:center;border-radius:16px;padding:20px 22px;background:linear-gradient(135deg,#0E1F2F,#1B4A74 60%,#2E86C8);box-shadow:0 18px 40px -24px rgba(0,0,0,.6)}
+.aw:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.25),transparent);transform:skewX(-18deg);animation:shine2 4s ease-in-out infinite}
+@keyframes shine2{0%{left:-60%}55%,100%{left:130%}}
+.aw .medal{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff,#8FD5FF 60%,#2E86C8);color:var(--ink);font-size:1.3rem}
+.aw small{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:800}
+.aw b{display:block;color:#fff;font-size:1.1rem}.aw span{color:var(--body);font-size:.92rem}
+h4.ctr{text-align:center;margin:40px 0 14px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text)}
+#why .logos{justify-content:center}
+.cmp2 td,.cmp2 th{font-size:.95rem}
+.cmphint2{display:none;font-size:.82rem;color:var(--l-muted);margin-top:8px}
+/* for organisations band */
+.orgband{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.orgband a{display:block;border:1.5px solid var(--border);border-radius:18px;padding:24px;background:var(--panel);transition:.2s}
+.orgband a:hover{border-color:var(--accent);transform:translateY(-3px)}
+.orgband small{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:800}
+.orgband b{display:block;color:var(--text);font-size:1.3rem;margin:6px 0 10px;line-height:1.2}
+.orgband span{color:var(--accent);font-weight:700}
+@media (max-width:760px){
+  .finder .q-block{display:none}
+  .finder[data-step="1"] .q-block[data-q="1"],.finder[data-step="2"] .q-block[data-q="2"],.finder[data-step="3"] .q-block[data-q="3"]{display:block}
+  .fprog{display:flex}.fnav{display:flex;justify-content:space-between;margin-top:14px}
+  .finder[data-step="1"] #fBack{visibility:hidden}
+  .fres{display:none}.finder[data-step="4"] .fres{display:block}.finder[data-step="4"] .fnav{display:none}
+  .finder[data-step="4"] .fagain{display:inline-flex;margin-top:14px}
+  .awards2,.orgband{grid-template-columns:1fr}
+  .cmphint2{display:block}
+  .orgs .orgbtn{flex:1;justify-content:center}
+}
+@media (max-width:760px){#fOut>:nth-child(n+4){display:none}}
