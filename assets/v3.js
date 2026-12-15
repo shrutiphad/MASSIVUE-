@@ -8,6 +8,8 @@
     $$(".menu>li>button").forEach(b => b.addEventListener("click", e => { const li = b.parentElement; const was = li.classList.contains("open"); $$(".menu>li").forEach(x => x.classList.remove("open")); if (!was) li.classList.add("open"); e.stopPropagation(); }));
     document.addEventListener("click", e => { if (!e.target.closest(".menu")) $$(".menu>li").forEach(x => x.classList.remove("open")); });
     $$(".menu a").forEach(a => a.addEventListener("click", () => menu.classList.remove("show")));
+    // free-to-try row loops on mobile
+    if (matchMedia("(max-width:900px)").matches) $$(".row3.free").forEach(r => r.innerHTML += r.innerHTML);
     // logos marquee (one row, doubled for loop)
     $$(".mq .tr").forEach(t => t.innerHTML += t.innerHTML);
     // reveal
@@ -17,25 +19,26 @@
     $$("[data-tabs]").forEach(w => { const b = $$(".chips button", w), p = $$(".panel", w); b.forEach((x, i) => x.addEventListener("click", () => { b.forEach(y => y.classList.remove("on")); p.forEach(y => y.classList.remove("on")); x.classList.add("on"); p[i].classList.add("on"); })); });
     // level-up game
     $$(".levels").forEach(L => { const b = $$(".lvtabs button", L), d = $$(".lvd", L), xp = $(".xp i", L); b.forEach((x, i) => x.addEventListener("click", () => { b.forEach(y => y.classList.remove("on")); x.classList.add("on"); d.forEach((y, j) => y.hidden = j !== i); xp.style.width = (i + 1) * 25 + "%"; })); });
-    // programs: show courses in place
-    const pp = $("#ppanel");
-    if (pp && typeof COURSES !== "undefined") {
+    // programs: popup with blurred background
+    const md = $("#pmodal");
+    if (md && typeof COURSES !== "undefined") {
       const order = ["Associate", "Practitioner", "Specialist", "Enterprise", "Standalone"];
-      const show = (btn, scroll) => {
-        $$(".pcard").forEach(b => b.classList.toggle("on", b === btn));
-        const area = btn.dataset.area, name = btn.querySelector("h3").textContent;
+      const open = btn => {
+        const area = btn.dataset.area, name = btn.querySelector("h3").textContent, meta = btn.querySelector(".meta").firstChild.textContent;
         const cs = COURSES.filter(c => c.area === area).sort((a, b) => order.indexOf(a.level) - order.indexOf(b.level));
         const pick = []; order.forEach(l => cs.filter(c => c.level === l).slice(0, 2).forEach(c => pick.push(c)));
         const certs = (typeof CERTS !== "undefined" ? CERTS : []).filter(c => c.area === area).slice(0, 4);
-        pp.innerHTML = `<div class="slidein"><h3 style="margin-bottom:14px">${name}</h3><div class="pg"><div class="cl"><h4>Popular courses</h4>${pick.slice(0, 5).map(c => `<a href="${c.url}" target="_blank" rel="noopener">${c.name}<span>${c.level === "Standalone" ? c.mins + " min" : c.level}</span></a>`).join("")}</div>
-          <div class="ce"><h4>${certs.length ? "Certifications you can earn" : "Good to know"}</h4>${certs.length ? certs.map(c => `<a href="${c.url}" target="_blank" rel="noopener">${c.name}</a>`).join("") : '<p style="color:var(--mut)">Short standalone courses. No prerequisites, no certification track needed.</p>'}</div></div>
-          <div class="btns"><a class="btn p" href="catalogue.html?area=${encodeURIComponent(area)}">See all ${cs.length} courses</a><a class="btn o" href="/#path">Not sure? Find my path</a></div></div>`;
-        if (scroll) pp.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        $(".mbody", md).innerHTML = `<h3>${name}</h3><div class="meta">${meta}</div><h4>Popular courses</h4><div class="cl">${pick.slice(0, 5).map(c => `<a href="${c.url}" target="_blank" rel="noopener">${c.name}<span>${c.level === "Standalone" ? c.mins + " min" : c.level}</span></a>`).join("")}</div>
+          ${certs.length ? `<h4>Certifications you can earn</h4><div class="ce">${certs.map(c => `<a href="${c.url}" target="_blank" rel="noopener">${c.name}</a>`).join("")}</div>` : ""}
+          <div class="btns"><a class="btn p" href="catalogue.html?area=${encodeURIComponent(area)}">See all ${cs.length} courses</a><a class="btn o" href="/#path" data-close>Find my path</a></div>`;
+        md.hidden = false; document.body.classList.add("noscroll");
       };
-      $$(".pcard").forEach(b => b.addEventListener("click", () => show(b, true)));
-      const h = location.hash.match(/^#prog-(\d)$/); const start = h ? $("#prog-" + h[1]) : $(".pcard");
-      show(start, false); if (h) setTimeout(() => $("#programs").scrollIntoView({ behavior: "smooth" }), 200);
-      addEventListener("hashchange", () => { const m = location.hash.match(/^#prog-(\d)$/); if (m) { show($("#prog-" + m[1]), false); $("#programs").scrollIntoView({ behavior: "smooth" }); } });
+      const close = () => { md.hidden = true; document.body.classList.remove("noscroll"); };
+      $$(".pcard").forEach(b => b.addEventListener("click", () => open(b)));
+      md.addEventListener("click", e => { if (e.target === md || e.target.closest(".mx") || e.target.closest("[data-close]")) close(); });
+      addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+      const h = location.hash.match(/^#prog-(\d)$/); if (h) setTimeout(() => open($("#prog-" + h[1])), 300);
+      addEventListener("hashchange", () => { const m = location.hash.match(/^#prog-(\d)$/); if (m) open($("#prog-" + m[1])); });
     }
     // number counters
     $$("[data-count]").forEach(el => { const end = +el.dataset.count, suf = el.dataset.suffix || ""; if (!end) return; const o = new IntersectionObserver(e => { if (!e[0].isIntersecting) return; o.disconnect(); let t0; const st = t => { t0 ??= t; const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(end * k).toLocaleString("en-US") + suf; if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); }, { threshold: .6 }); o.observe(el); });

@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="assets/v3.css"></head><body>
 <header class="nav"><div class="wrap">
   <a class="logo" href="/"><img src="assets/img/massivue_black.png" alt="MASSIVUE"><span>Academy</span></a>
-  <button class="burger" aria-label="Menu">☰</button>
+  <button class="burger" aria-label="Open menu"><span class="exp">Explore</span>☰</button>
   <ul class="menu">
     <li><button>Programs</button><div class="dd">
       <a href="/#prog-0"><b>AI &amp; Digital Transformation</b><small>16 courses · 7 certifications</small></a>
@@ -17,7 +17,7 @@
       <a href="/academy/enterprises"><b>For enterprises</b><small>Make your teams' AI tools work</small></a>
       <a href="/academy/universities"><b>For universities &amp; colleges</b><small>Faculty and student programmes</small></a></div></li>
     <li><a href="/#about">About</a></li>
-    <li><a href="/#recognition">Recognition</a></li>
+    <li><a href="#recognition">Recognition</a></li>
     <li class="cta"><a class="btn p" href="/#path">Find my path</a></li>
   </ul>
 </div></header>
@@ -38,17 +38,23 @@
   <div class="nums"><div class="num"><b data-count="25" data-suffix="+">25+</b><span>transformations delivered</span></div><div class="num"><b data-count="5000" data-suffix="+">5,000+</b><span>professionals trained</span></div><div class="num"><b data-count="32" data-suffix="">32</b><span>micro-credentials</span></div><div class="num"><b data-count="14" data-suffix="">14</b><span>certifications</span></div><div class="num"><b data-count="2" data-suffix="">2</b><span>international awards</span></div></div>
   <p class="backed">Backed by <b>MASSIVUE Consulting</b> and <b>Protum™</b>, our AI transformation practice.</p>
   <div class="mq"><div class="tr"><img src="assets/img/ibm.png" alt="ibm"><img src="assets/img/sap.png" alt="sap"><img src="assets/img/salesforce.png" alt="salesforce"><img src="assets/img/msdynamics.png" alt="msdynamics"><img src="assets/img/boc.png" alt="boc"><img src="assets/img/updapt.png" alt="updapt"><img src="assets/img/ges.png" alt="ges"><img src="assets/img/credibl.png" alt="credibl"><img src="assets/img/greenly.png" alt="greenly"></div></div>
+  <div class="recog" id="recognition">
+    <div class="rchip"><span>🏆</span><div><b>Best AI-Led Business Transformation Consultancy</b><small>Singapore Business Awards 2026</small></div></div>
+    <div class="rchip"><span>🏆</span><div><b>Business Consultancy of the Year</b><small>CorporateLiveWire 2024/25</small></div></div>
+    <div class="rchip"><span>🎖️</span><div><b>NOCN-endorsed programmes</b><small>Five MASSIVUE programmes</small></div></div>
+  </div>
+  <p class="edu">Education partners: <b>NOCN</b> · <b>Asia e University</b> · <b>NTUC LearningHub</b> · <b>Coventry</b></p>
 </div></section>
 
 <section class="sec" id="programs"><div class="wrap">
-  <div class="head rv"><span class="kick">Programs</span><h2>Pick what you want to learn</h2><p class="sub">Tap a program to see where to start.</p></div>
+  <div class="head rv"><span class="kick">Programs</span><h2>Pick what you want to learn</h2><p class="sub">Tap a program to see its courses.</p></div>
   <div class="progs rv">
-    <button class="pcard on" data-area="AI & Digital Transformation" id="prog-0"><div class="ic">✦</div><h3>AI &amp; Digital Transformation</h3><p>Use AI well in your role, from first prompts to leading change.</p><div class="meta">16 courses · 7 certifications</div></button>
-    <button class="pcard" data-area="Sustainability & Green Finance" id="prog-1"><div class="ic">❦</div><h3>Sustainability &amp; Green Finance</h3><p>ESG, carbon and green finance skills employers look for.</p><div class="meta">11 courses · 7 certifications</div></button>
-    <button class="pcard" data-area="Standalone" id="prog-2"><div class="ic">◆</div><h3>Product, Strategy &amp; Delivery</h3><p>One sharp skill for product owners and programme leads.</p><div class="meta">5 short courses</div></button>
+    <button class="pcard" data-area="AI & Digital Transformation" id="prog-0"><h3>AI &amp; Digital Transformation</h3><p>From first prompts to leading change.</p><div class="meta">16 courses · 7 certifications <i>View →</i></div></button>
+    <button class="pcard" data-area="Sustainability & Green Finance" id="prog-1"><h3>Sustainability &amp; Green Finance</h3><p>ESG, carbon and green finance skills.</p><div class="meta">11 courses · 7 certifications <i>View →</i></div></button>
+    <button class="pcard" data-area="Standalone" id="prog-2"><h3>Product, Strategy &amp; Delivery</h3><p>One sharp skill, no prerequisites.</p><div class="meta">5 short courses <i>View →</i></div></button>
   </div>
-  <div class="ppanel" id="ppanel"></div>
 </div></section>
+<div class="modal" id="pmodal" hidden><div class="mbox" role="dialog" aria-modal="true"><button class="mx" aria-label="Close">×</button><div class="mbody"></div></div></div>
 
 <section class="sec tint" id="path"><div class="wrap">
   <div class="head c rv"><span class="kick">Find my path</span><h2>Not sure where to start?</h2></div>
@@ -62,12 +68,11 @@
     <div class="card"><h3>Apply</h3><p>A real-world capstone project, reviewed by our team.</p></div>
     <div class="card"><h3>Get recognised</h3><p>A badge and a certificate. Stack courses to reach the next level.</p></div>
   </div>
-  <p class="swipe">Swipe →</p>
 </div></section>
 
 <section class="sec tint"><div class="wrap">
   <div class="head c rv"><span class="kick">Level up</span><h2>Four levels. Tap to see each one.</h2></div>
-  <div class="levels rv">
+  <div class="levels rv"><p class="tip">👆 Tap a level</p>
     <div class="lvtabs"><button class="on">Associate<small>Level 1</small></button><button>Practitioner<small>Level 2</small></button><button>Specialist<small>Level 3</small></button><button>Enterprise<small>Level 4</small></button></div>
     <div class="xp"><i></i></div>
     <div class="lvbody"><div class="lvd"><b>Your first step.</b><p>No background needed. Good for students and anyone new to AI or ESG.</p></div><div class="lvd" hidden><b>Use it at work.</b><p>Apply the skill to your daily tasks and projects.</p></div><div class="lvd" hidden><b>Go deep in your field.</b><p>HR, finance, banking, maritime, ESG risk and more.</p></div><div class="lvd" hidden><b>Lead the change.</b><p>For people leading AI or sustainability across a team or company.</p></div></div>
@@ -76,24 +81,14 @@
 
 <section class="sec" id="free"><div class="wrap">
   <div class="head rv"><span class="kick">Free to try</span><h2>Try before you enrol</h2></div>
-  <div class="row3 rv">
+  <div class="freewrap"><div class="row3 free rv">
     <a class="card" href="https://massivue.com/courses/ai-for-non-tech-professionals" target="_blank" rel="noopener"><div class="ic">▶</div><h3>Preview a lesson</h3><p>Watch the first lesson of AI for Non-Tech Professionals.</p><span class="go">Watch free ↗</span></a>
     <a class="card" href="https://massivue.com/assessment" target="_blank" rel="noopener"><div class="ic">◎</div><h3>AI maturity check</h3><p>A quick assessment to see where you stand.</p><span class="go">Take it free ↗</span></a>
     <a class="card" href="#path"><div class="ic">➜</div><h3>Find my path</h3><p>3 questions, and we suggest where to start.</p><span class="go">Start →</span></a>
-  </div>
-  <p class="swipe">Swipe →</p>
+  </div></div>
 </div></section>
 
-<section class="sec tint" id="recognition"><div class="wrap">
-  <div class="head c rv"><span class="kick">Recognition</span><h2>Awarded and endorsed</h2></div>
-  <div class="awards rv">
-    <div class="award"><div class="m">★</div><b>Best AI-Led Business Transformation Consultancy</b><small>Singapore Business Awards · 2026</small></div>
-    <div class="award"><div class="m">★</div><b>Business Consultancy of the Year</b><small>CorporateLiveWire Global Awards · 2024/25</small></div>
-    <div class="award"><div class="m">✓</div><b>NOCN endorsement</b><small>On five MASSIVUE programmes</small></div>
-  </div>
-  <p class="swipe">Swipe →</p>
-  <div class="partners rv"><span>NOCN<small>UK</small></span><span>Asia e University<small>Malaysia</small></span><span>NTUC LearningHub<small>Singapore</small></span><span>Coventry<small>UK</small></span></div>
-</div></section>
+
 
 <section class="sec" id="about"><div class="wrap">
   <div class="head c rv"><span class="kick">About</span><h2>We teach what we do for clients</h2><p class="sub">MASSIVUE is an AI and sustainability consulting firm in Singapore. The Academy is built from that work.</p></div>
@@ -102,7 +97,7 @@
 
 <section class="sec tint"><div class="wrap">
   <div class="head rv"><span class="kick">For organisations</span><h2>Training a team or a campus?</h2></div>
-  <div class="row3 rv" style="grid-template-columns:1fr 1fr">
+  <div class="row3 orgs2 rv">
     <a class="org" href="/academy/enterprises"><small>Enterprises</small><h3>Make your teams' AI tools work</h3><span class="go">See enterprise programs →</span></a>
     <a class="org l" href="/academy/universities"><small>Universities &amp; colleges</small><h3>Keep faculty current, make students job-ready</h3><span class="go">See university programs →</span></a>
   </div>
