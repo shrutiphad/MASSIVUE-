@@ -406,3 +406,9 @@ section{padding:84px 0}
   .badgeex{grid-template-columns:1fr;justify-items:start}
   section{padding:64px 0}
 }
+/* v5 hub: circle centred between the three cards */
+.hub{height:600px}
+.hub .core{top:150px}
+.hub .node{transition:border-color .25s}
+.hub{height:640px}.hub .core{top:175px}.hub .n1{left:13%}.hub .n2{right:13%}
+.hub .core{top:192px}

@@ -11,20 +11,22 @@
 <!-- 1 HERO (individuals first) -->
 <section class="hero" id="levels"><div class="wrap grid">
   <div>
-    <span class="eyebrow">MASSIVUE Academy</span>
-    <h1>Learn the AI and sustainability skills your next role needs.</h1>
-    <p class="lead">Short, practical micro-credentials taught by working consultants. Start with one course, stack it into a certification, and climb from <b>Associate</b> to <b>Practitioner</b>, <b>Specialist</b> and <b>Enterprise</b>.</p>
+    <span class="eyebrow">MASSIVUE Academy · for professionals and students</span>
+    <h1>Get ahead of the AI shift. <span class="hl">One 80-minute skill at a time.</span></h1>
+    <p class="lead">Practical AI and sustainability micro-credentials, taught by working consultants. Stack them into a certification and climb from <b>Associate</b> to <b>Enterprise</b>.</p>
     <div class="kpis"><div class="kpi"><b>32</b><span>micro-credentials</span></div><div class="kpi"><b>14</b><span>certifications</span></div><div class="kpi"><b>4</b><span>levels</span></div><div class="kpi"><b>6</b><span>categories</span></div></div>
     <div class="row"><a class="btn primary" href="#finder">Find my path</a><a class="btn ghost" href="#sample">Try a free sample</a></div>
-    <div class="orgs"><span>Buying for an organisation?</span><a class="orgbtn" href="/academy/universities">For universities <b>→</b></a><a class="orgbtn" href="/academy/enterprises">For enterprises <b>→</b></a></div>
   </div>
-  <div class="stairs" aria-label="Four levels in two pillars">
-    <div class="pillars"><span>AI &amp; Digital Transformation</span><span>Sustainability &amp; Green Finance</span></div>
-    <div class="step s4"><b>Enterprise</b><small>Lead the change</small></div>
-    <div class="step s3"><b>Specialist</b><small>Go deep in your industry</small></div>
-    <div class="step s2"><b>Practitioner</b><small>Apply it at work</small></div>
-    <div class="step s1"><b>Associate</b><small>Take the first step</small></div>
-    <p class="muted" style="font-size:.85rem;margin-top:10px">Every level, in both pillars.</p>
+  <div>
+    <div class="orgs"><span>Buying for an organisation?</span><a class="orgbtn" href="/academy/universities">For universities <b>→</b></a><a class="orgbtn" href="/academy/enterprises">For enterprises <b>→</b></a></div>
+    <div class="stairs" aria-label="Four levels in two pillars">
+      <div class="pillars"><span>AI &amp; Digital Transformation</span><span>Sustainability &amp; Green Finance</span></div>
+      <div class="step s4"><b>Enterprise</b><small>Lead the change</small></div>
+      <div class="step s3"><b>Specialist</b><small>Go deep in your industry</small></div>
+      <div class="step s2"><b>Practitioner</b><small>Apply it at work</small></div>
+      <div class="step s1"><b>Associate</b><small>Take the first step</small></div>
+      <p class="stairs-note">Four levels in both pillars, plus courses in product, delivery, leadership and cybersecurity.</p>
+    </div>
   </div>
 </div></section>
 
@@ -57,8 +59,7 @@
   <div class="sec-head center"><span class="eyebrow">The full map</span><h2>Two pillars. Four levels. 14 certifications.</h2><p class="muted" style="margin-top:8px">Certification ladders are live in our two largest categories today; the other four run as workshops and standalone courses.</p><p class="lead">Each certification stacks 2–4 micro-credentials and a capstone. Click any one to read its full curriculum.</p></div>
   <div class="pillarbox" id="certs"></div>
   <div class="sa"><div class="sa-head"><span class="eyebrow" style="margin:0">Standalone courses</span><p class="muted">Complete on their own. No certification needed.</p></div><div class="sa-grid" id="standalone"></div></div>
-  <div class="lockbar"><div><h3>Read every curriculum, free</h3><p class="muted">Modules, learning time, capstone and next level for all 32 courses and 14 certifications. One email unlocks it all.</p></div>
-  <div class="row" style="margin-top:0"><button class="btn primary" onclick="openCurriculum('Certified Practitioner in AI & Digital Transformation')">Unlock the curriculum</button><a class="btn ghost" href="catalogue.html">Browse all 32 →</a></div></div>
+
 </div></section>
 
 <!-- 5 FREE SAMPLE -->
@@ -135,6 +136,11 @@
   <div class="row" style="justify-content:center"><a class="btn primary" href="#finder">Find my path</a><a class="btn ghost" href="#sample">Try a free sample</a><a class="btn ghost" href="/academy/enterprises">For enterprises</a><a class="btn ghost" href="/academy/universities">For universities</a></div>
 </div></section>
 
+<div class="currfloat" id="currFloat" role="region" aria-label="Free curriculum access">
+  <div class="cf-l"><b>Read every curriculum, free</b><span>Modules, learning time and capstone for all 32 courses and 14 certifications.</span></div>
+  <form class="cf-r" onsubmit="return cfUnlock(this)"><input type="email" required placeholder="Your email" aria-label="Email"><button class="btn primary sm">Unlock the curriculum</button><a class="btn ghost sm" href="catalogue.html">Browse all 32 →</a></form>
+  <button class="cf-x" type="button" aria-label="Close" onclick="cfClose()">×</button>
+</div>
 <script src="assets/data.js"></script><script src="assets/app.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
@@ -170,6 +176,9 @@ document.getElementById('standalone').innerHTML=COURSES.filter(c=>c.area==='Stan
 });
 function openSample(){modal(`<span class="eyebrow">Free worksheet</span><h3>Practise reviewing an AI draft</h3><p class="muted" style="margin-top:8px">Where should we send it? You'll also see it here right away.</p><form onsubmit="return showSample()"><input type="text" placeholder="First name" required><input type="email" placeholder="Email" required><select required><option value="">I'm here for…</option><option>Myself</option><option>My team</option><option>My company</option><option>My university or college</option></select><button class="btn primary">Send me the worksheet</button></form>`)}
 function showSample(){try{localStorage.setItem("mv_unlocked","1")}catch(e){}unlocked=true;modal(`<span class="tag a">Free worksheet · 15 min</span><h3 style="margin-top:6px">Practise reviewing an AI draft</h3><ul class="cur-list"><li><b>1 · The scenario</b>Your manager asks for a one-page summary of a 20-page supplier report by 4 pm. You use an AI tool to draft it.</li><li><b>2 · The prompt</b>"Summarise this report for a busy manager in 5 bullet points. Flag any numbers, risks and decisions needed. Quote the page for each point."</li><li><b>3 · The checklist</b>Are the numbers right? · Is anything missing? · Are sources quoted? · Any invented facts? · Is the tone right for the reader? · Would you sign your name to it?</li><li><b>4 · Your turn</b>Run the prompt on a real document from your week, then score the draft against the checklist.</li></ul><p class="muted" style="margin-top:12px;font-size:.9rem">A copy is on its way to your inbox. You've also unlocked every course curriculum on this site.</p><div class="row" style="margin-top:14px"><button class="btn primary" onclick="openCurriculum('AI for Non-Tech Professionals')">See the full course curriculum</button></div>`);return false}
+function cfUnlock(f){try{localStorage.setItem("mv_unlocked","1")}catch(e){}unlocked=true;f.innerHTML='<span class="cf-ok">✓ Unlocked. Click any certification below to read its curriculum.</span><a class="btn ghost sm" href="catalogue.html">Browse all 32 →</a>';setTimeout(()=>{const m=document.getElementById('map');if(m)m.scrollIntoView({behavior:'smooth'})},400);return false}
+let cfClosed=false;function cfClose(){cfClosed=true;document.getElementById('currFloat').classList.remove('show')}
+addEventListener('scroll',()=>{const c=document.getElementById('currFloat'),fd=document.getElementById('finder'),fin=document.querySelector('section.final');if(!c||!fd||cfClosed)return;const past=fd.getBoundingClientRect().bottom<innerHeight*.6;const end=fin&&fin.getBoundingClientRect().top<innerHeight;c.classList.toggle('show',past&&!end)},{passive:true});
 function _unusedGift(){modal(`<span class="eyebrow">Gift a course</span><h3>Send a course as a gift</h3><p class="muted" style="margin-top:8px">We'll email you a gift code to forward with your own message.</p><form onsubmit="this.outerHTML='<p class=&quot;ok&quot; style=&quot;display:block&quot;>Done. Your gift code is on its way.</p>';return false"><input type="email" placeholder="Your email" required><select required><option value="">Choose a course</option>${COURSES.map(c=>`<option>${c.name}</option>`).join('')}</select><button class="btn primary">Get my gift code</button></form>`)}
 </script>
 </body></html>

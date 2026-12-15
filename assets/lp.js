@@ -12,6 +12,14 @@
       if (RM) return;
       setInterval(() => { el.classList.add("out"); setTimeout(() => { i = (i + 1) % words.length; el.textContent = words[i]; el.classList.remove("out"); el.classList.add("in"); }, 260); }, 2200);
     });
+    // gap hub: draw lines from the circle's centre to each card's centre
+    const hubDraw = () => $$(".hub").forEach(h => {
+      const sv = h.querySelector("svg"), c = h.querySelector(".core"); if (!sv || !c || getComputedStyle(sv).display === "none") return;
+      const R = h.getBoundingClientRect(), cr = c.getBoundingClientRect(), cx = cr.left + cr.width / 2 - R.left, cy = cr.top + cr.height / 2 - R.top;
+      sv.setAttribute("viewBox", `0 0 ${R.width} ${R.height}`); sv.setAttribute("preserveAspectRatio", "none");
+      sv.innerHTML = $$(".node", h).map(n => { const r = n.getBoundingClientRect(); return `<line x1="${cx}" y1="${cy}" x2="${r.left + r.width / 2 - R.left}" y2="${r.top + r.height / 2 - R.top}"/>`; }).join("");
+    });
+    hubDraw(); addEventListener("resize", hubDraw); addEventListener("scroll", hubDraw, { passive: true }); setTimeout(hubDraw, 900);
     // smooth rolling word (scrolls upward, loops)
     $$(".roll").forEach(el => {
       const words = el.dataset.words.split("|");

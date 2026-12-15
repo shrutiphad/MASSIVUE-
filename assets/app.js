@@ -1,6 +1,6 @@
 const onHome = !/catalogue\.html$/.test(location.pathname);
 const H = onHome ? "" : "index.html";
-const NAV = [["#finder", "Find my path"], ["#map", "Certifications"], ["#sample", "Free sample"], ["#why", "Why MASSIVUE"], ["/academy/universities", "For universities"], ["/academy/enterprises", "For enterprises"]];
+const NAV = [["#finder", "Find my path"], ["#map", "Certifications"], ["#sample", "Free sample"], ["#why", "Why MASSIVUE"]];
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 let unlocked = false; try { unlocked = localStorage.getItem("mv_unlocked") === "1"; } catch (e) {}
