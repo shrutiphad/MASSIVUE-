@@ -1,0 +1,65 @@
+// MASSIVUE Academy v3 interactions
+(() => {
+  const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+  document.addEventListener("DOMContentLoaded", () => {
+    // nav: burger + dropdowns (tap)
+    const menu = $(".menu");
+    $(".burger")?.addEventListener("click", () => menu.classList.toggle("show"));
+    $$(".menu>li>button").forEach(b => b.addEventListener("click", e => { const li = b.parentElement; const was = li.classList.contains("open"); $$(".menu>li").forEach(x => x.classList.remove("open")); if (!was) li.classList.add("open"); e.stopPropagation(); }));
+    document.addEventListener("click", e => { if (!e.target.closest(".menu")) $$(".menu>li").forEach(x => x.classList.remove("open")); });
+    $$(".menu a").forEach(a => a.addEventListener("click", () => menu.classList.remove("show")));
+    // logos marquee (one row, doubled for loop)
+    $$(".mq .tr").forEach(t => t.innerHTML += t.innerHTML);
+    // reveal
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); } }), { threshold: .15 });
+    $$(".rv").forEach(x => io.observe(x));
+    // chips tabs
+    $$("[data-tabs]").forEach(w => { const b = $$(".chips button", w), p = $$(".panel", w); b.forEach((x, i) => x.addEventListener("click", () => { b.forEach(y => y.classList.remove("on")); p.forEach(y => y.classList.remove("on")); x.classList.add("on"); p[i].classList.add("on"); })); });
+    // level-up game
+    $$(".levels").forEach(L => { const b = $$(".lvtabs button", L), d = $$(".lvd", L), xp = $(".xp i", L); b.forEach((x, i) => x.addEventListener("click", () => { b.forEach(y => y.classList.remove("on")); x.classList.add("on"); d.forEach((y, j) => y.hidden = j !== i); xp.style.width = (i + 1) * 25 + "%"; })); });
+    // quizzes
+    $$(".quiz").forEach(initQuiz);
+    // mobile CTA after first two sections
+    const m = $(".mcta"), mark = $("[data-cta-after]"), form = $("#enquire");
+    if (m && mark) addEventListener("scroll", () => { const past = mark.getBoundingClientRect().bottom < 0; const nearEnd = form && form.getBoundingClientRect().top < innerHeight; m.classList.toggle("show", past && !nearEnd); }, { passive: true });
+    // enquiry (mailto until a form tool is connected)
+    $$("form.enquiry").forEach(f => f.addEventListener("submit", e => { e.preventDefault(); const body = $$("[name]", f).map(i => `${i.name}: ${i.value || "-"}`).join("\n") + "\n\nPage: " + location.href; location.href = `mailto:hello@massivue.com?subject=${encodeURIComponent(f.dataset.subject + " · " + ($("[name=Organisation]", f)?.value || ""))}&body=${encodeURIComponent(body)}`; $(".ok", f).style.display = "block"; }));
+  });
+  function initQuiz(Q) {
+    const cfg = JSON.parse($("script[type='application/json']", Q).textContent);
+    const stage = $(".qstage", Q); let step = -1, ans = [];
+    const draw = () => {
+      if (step === -1) { stage.innerHTML = `<div class="qstart pop"><h3>${cfg.title}</h3><p>${cfg.intro}</p><button class="btn p" data-go>Start · ${cfg.questions.length} questions</button></div>`; $("[data-go]", stage).onclick = () => { step = 0; draw(); }; return; }
+      if (step < cfg.questions.length) {
+        const q = cfg.questions[step];
+        stage.innerHTML = `<div class="pop"><div class="qbar"><i style="width:${(step / cfg.questions.length) * 100}%"></i></div><span class="qstep">Question ${step + 1} of ${cfg.questions.length}</span><h3>${q.q}</h3><div class="opts">${q.o.map((o, i) => `<button data-i="${i}">${o[0]}</button>`).join("")}</div>${step ? '<button class="qback">← Back</button>' : ""}</div>`;
+        $$(".opts button", stage).forEach(b => b.onclick = () => { ans[step] = q.o[+b.dataset.i][1]; step++; draw(); });
+        const bk = $(".qback", stage); if (bk) bk.onclick = () => { step--; draw(); };
+        return;
+      }
+      stage.innerHTML = window[cfg.result](ans);
+      $("[data-again]", stage).onclick = () => { step = 0; ans = []; draw(); };
+    };
+    draw();
+  }
+  // B2C result: real courses from data.js
+  window.pathResult = a => {
+    const [role, area, level] = a;
+    const pool = COURSES.filter(c => c.area !== "Standalone" || area === "any");
+    let list = pool.filter(c => (area === "any" || c.area === area) && c.level === level && c.roles.includes(role));
+    if (list.length < 3) list = pool.filter(c => (area === "any" || c.area === area) && c.level === level);
+    if (list.length < 3) list = pool.filter(c => (area === "any" || c.area === area) && c.roles.includes(role));
+    if (list.length < 3) list = pool.filter(c => area === "any" || c.area === area);
+    const q = new URLSearchParams(); if (area !== "any") q.set("area", area); q.set("role", role);
+    return `<div class="qres pop"><div class="qbar"><i style="width:100%"></i></div><span class="badge">Your starting level: ${level}</span><div class="big">${list.length}</div><p>courses match your answers. Start with one of these:</p>
+      <div class="list">${list.slice(0, 3).map(c => `<a href="${c.url}" target="_blank" rel="noopener">${c.name}<span>${c.level} · ${c.mins} min ↗</span></a>`).join("")}</div>
+      <div class="btns" style="justify-content:center"><a class="btn p" href="catalogue.html?${q}">See all ${list.length} →</a><button class="btn o" data-again>Retake</button></div></div>`;
+  };
+  // B2B result: a starting point + CTA
+  window.orgResult = a => {
+    const score = a.reduce((s, x) => s + (+x), 0), max = 6;
+    const lv = score <= 1 ? ["Getting started", "Begin with shared basics: a short workshop and Associate-level courses for one team."] : score <= 3 ? ["Using AI in pockets", "A 10-person pilot on one workflow will turn a few habits into a shared way of working."] : ["Ready to scale", "Role pathways and advisory can take what works in one team to the next."];
+    return `<div class="qres pop"><div class="qbar"><i style="width:100%"></i></div><span class="badge">Your result</span><div class="big" style="font-size:1.8rem">${lv[0]}</div><p style="margin-top:10px">${lv[1]}</p>
+      <div class="btns" style="justify-content:center"><a class="btn p" href="${location.pathname}#enquire">Get the free readiness check</a><button class="btn o" data-again>Retake</button></div></div>`;
+  };
+})();
