@@ -9,9 +9,9 @@
   <button class="burger" aria-label="Menu">☰</button>
   <ul class="menu">
     <li><button>Programs</button><div class="dd">
-      <a href="catalogue.html?area=AI+%26+Digital+Transformation"><b>AI &amp; Digital Transformation</b><small>16 courses · 7 certifications</small></a>
-      <a href="catalogue.html?area=Sustainability+%26+Green+Finance"><b>Sustainability &amp; Green Finance</b><small>11 courses · 7 certifications</small></a>
-      <a href="catalogue.html?area=Standalone"><b>Product, strategy &amp; delivery</b><small>5 short standalone courses</small></a>
+      <a href="/#prog-0"><b>AI &amp; Digital Transformation</b><small>16 courses · 7 certifications</small></a>
+      <a href="/#prog-1"><b>Sustainability &amp; Green Finance</b><small>11 courses · 7 certifications</small></a>
+      <a href="/#prog-2"><b>Product, Strategy &amp; Delivery</b><small>5 short standalone courses</small></a>
       <a href="catalogue.html"><b>Browse all 32 courses →</b></a></div></li>
     <li><button>For organisations</button><div class="dd">
       <a href="/academy/enterprises"><b>For enterprises</b><small>Make your teams' AI tools work</small></a>
@@ -27,6 +27,7 @@
     <h1>Learn the skills <em>your next role</em> will ask for.</h1>
     <p class="lead">Short, practical AI and sustainability courses. Built by consultants who do this work every day.</p>
     <div class="btns"><a class="btn s" href="#path">Find my path</a><a class="btn ow" href="#programs">Explore programs</a></div>
+    <a class="freelink" href="#free">▶ Try it free: preview a lesson →</a>
     <p class="note"><span>About 80 minutes each</span><span>Real-world capstone</span><span>Badge + certificate</span></p>
   </div>
   <div class="herocard rv"><h3>Climb four levels</h3>
@@ -34,19 +35,19 @@
   </div>
 </div></section>
 <section class="trust" data-cta-after><div class="wrap">
-  <div class="nums"><div class="num"><b>25+</b><span>transformations delivered</span></div><div class="num"><b>5,000+</b><span>professionals trained</span></div><div class="num"><b>32</b><span>micro-credentials</span></div><div class="num"><b>14</b><span>certifications</span></div><div class="num"><b>2</b><span>international awards</span></div></div>
+  <div class="nums"><div class="num"><b data-count="25" data-suffix="+">25+</b><span>transformations delivered</span></div><div class="num"><b data-count="5000" data-suffix="+">5,000+</b><span>professionals trained</span></div><div class="num"><b data-count="32" data-suffix="">32</b><span>micro-credentials</span></div><div class="num"><b data-count="14" data-suffix="">14</b><span>certifications</span></div><div class="num"><b data-count="2" data-suffix="">2</b><span>international awards</span></div></div>
   <p class="backed">Backed by <b>MASSIVUE Consulting</b> and <b>Protum™</b>, our AI transformation practice.</p>
   <div class="mq"><div class="tr"><img src="assets/img/ibm.png" alt="ibm"><img src="assets/img/sap.png" alt="sap"><img src="assets/img/salesforce.png" alt="salesforce"><img src="assets/img/msdynamics.png" alt="msdynamics"><img src="assets/img/boc.png" alt="boc"><img src="assets/img/updapt.png" alt="updapt"><img src="assets/img/ges.png" alt="ges"><img src="assets/img/credibl.png" alt="credibl"><img src="assets/img/greenly.png" alt="greenly"></div></div>
 </div></section>
 
 <section class="sec" id="programs"><div class="wrap">
-  <div class="head rv"><span class="kick">Programs</span><h2>Pick what you want to learn</h2></div>
-  <div class="row3 rv">
-    <a class="card" href="catalogue.html?area=AI+%26+Digital+Transformation"><div class="ic">✦</div><h3>AI &amp; Digital Transformation</h3><p>Use AI well in your role, from first prompts to leading change.</p><div class="meta">16 courses · 7 certifications</div><span class="go">Explore →</span></a>
-    <a class="card" href="catalogue.html?area=Sustainability+%26+Green+Finance"><div class="ic">❦</div><h3>Sustainability &amp; Green Finance</h3><p>ESG, carbon and green finance skills employers now look for.</p><div class="meta">11 courses · 7 certifications</div><span class="go">Explore →</span></a>
-    <a class="card" href="catalogue.html?area=Standalone"><div class="ic">◆</div><h3>Product, strategy &amp; delivery</h3><p>One sharp skill for product owners and programme leads.</p><div class="meta">5 short courses</div><span class="go">Explore →</span></a>
+  <div class="head rv"><span class="kick">Programs</span><h2>Pick what you want to learn</h2><p class="sub">Tap a program to see where to start.</p></div>
+  <div class="progs rv">
+    <button class="pcard on" data-area="AI & Digital Transformation" id="prog-0"><div class="ic">✦</div><h3>AI &amp; Digital Transformation</h3><p>Use AI well in your role, from first prompts to leading change.</p><div class="meta">16 courses · 7 certifications</div></button>
+    <button class="pcard" data-area="Sustainability & Green Finance" id="prog-1"><div class="ic">❦</div><h3>Sustainability &amp; Green Finance</h3><p>ESG, carbon and green finance skills employers look for.</p><div class="meta">11 courses · 7 certifications</div></button>
+    <button class="pcard" data-area="Standalone" id="prog-2"><div class="ic">◆</div><h3>Product, Strategy &amp; Delivery</h3><p>One sharp skill for product owners and programme leads.</p><div class="meta">5 short courses</div></button>
   </div>
-  <p class="swipe">Swipe →</p>
+  <div class="ppanel" id="ppanel"></div>
 </div></section>
 
 <section class="sec tint" id="path"><div class="wrap">
@@ -73,7 +74,7 @@
   </div>
 </div></section>
 
-<section class="sec"><div class="wrap">
+<section class="sec" id="free"><div class="wrap">
   <div class="head rv"><span class="kick">Free to try</span><h2>Try before you enrol</h2></div>
   <div class="row3 rv">
     <a class="card" href="https://massivue.com/courses/ai-for-non-tech-professionals" target="_blank" rel="noopener"><div class="ic">▶</div><h3>Preview a lesson</h3><p>Watch the first lesson of AI for Non-Tech Professionals.</p><span class="go">Watch free ↗</span></a>
