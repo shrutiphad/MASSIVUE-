@@ -331,3 +331,32 @@ body.noscroll{overflow:hidden}
 @keyframes medal{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(-8deg) scale(1.06)}}
 .rchip:hover .medal{animation-duration:.8s}
 @media (max-width:900px){.rchip{max-width:none}}
+/* ===== v3.4: tidy logos, subtle partners box, premium compact awards, arrow hints ===== */
+.mq .tr{gap:14px;animation-duration:44s}
+.lgo{flex:none;width:128px;height:52px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+.lgo img{max-height:28px;max-width:100%;width:auto;height:auto;object-fit:contain;opacity:1;filter:none}
+.edu{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 8px;width:fit-content;max-width:100%;margin:16px auto 0;padding:8px 12px;border:1px solid #CFE0F0;border-radius:14px;background:rgba(234,243,252,.5);font-size:.82rem}
+.edu span{color:var(--navy);font-weight:600;padding:2px 8px;border-radius:999px;background:#fff;border:1px solid #DCE8F4}
+.edu .el{background:none;border:0;color:var(--blue2);font-weight:800;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:2px 4px}
+/* awards */
+#about .recog{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.rchip{max-width:none;flex:none;gap:12px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#F4F9FE,#E3F0FB);border:1px solid #C6DCF0;box-shadow:0 10px 24px -20px rgba(14,31,47,.6)}
+.rchip b{font-size:.84rem;line-height:1.25}.rchip small{font-size:.74rem}
+.medal{width:40px;height:40px;background:conic-gradient(from 200deg,#F9E7A6,#D9A93A,#FFF2C4,#C8932A,#F9E7A6);box-shadow:0 0 0 2px #fff,0 0 0 3px #E2C779,0 6px 14px -6px rgba(170,120,30,.7);position:relative;animation:none}
+.medal:before{content:"";position:absolute;inset:5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE9A8,#E2B444 60%,#C08A22);box-shadow:inset 0 1px 2px rgba(255,255,255,.7),inset 0 -2px 3px rgba(120,80,10,.35)}
+.medal svg{position:relative;width:18px;height:18px;fill:#fff;filter:drop-shadow(0 1px 1px rgba(110,70,0,.6))}
+.rchip:hover .medal{transform:rotate(-10deg);transition:.3s}
+/* arrow hints */
+.tip,.taphint{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:var(--blue2)}
+.tip{justify-content:center}
+.dn{width:14px;height:14px;animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media (max-width:900px){
+  .lgo{width:104px;height:44px;padding:6px 10px}.lgo img{max-height:22px}
+  .edu{font-size:.74rem;gap:5px;padding:8px 10px}
+  #about .recog{grid-template-columns:1fr;gap:8px;margin-top:18px}
+  .rchip{padding:9px 12px;gap:10px}.rchip b{font-size:.8rem}.rchip small{font-size:.7rem}
+  .medal{width:34px;height:34px}.medal svg{width:15px;height:15px}
+  #about .chain{gap:6px}#about .chain .card{padding:12px 14px}#about .chain .card p{font-size:.84rem;margin-top:2px}#about .chain .ar{font-size:1rem;line-height:1}
+  #about .head{margin-bottom:18px}
+}
