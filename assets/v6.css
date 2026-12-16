@@ -181,3 +181,31 @@ section[data-bg="s"] .tap6{background:#fff}
 @media (max-width:900px){.org7{grid-template-columns:1fr!important}}
 @media (max-width:900px){.l7{min-height:44px}}
 .nw{white-space:nowrap}
+
+/* ===== 18:33 pass ===== */
+/* nav button: plain solid blue, no light-blue glow */
+@media (min-width:901px){
+  .menu .cta .btn.p{background:var(--blue2)!important;color:#fff!important;box-shadow:none!important;animation:none!important}
+  .menu .cta .btn.p:hover{background:#fff!important;color:var(--navy)!important}
+}
+/* numbers: thin blue line between each */
+.trust .nums.n4 .num{position:relative}
+@media (min-width:901px){.trust .nums.n4 .num+.num:before{content:"";position:absolute;left:0;top:14%;bottom:14%;width:1px;background:var(--blue2);opacity:.45}}
+@media (max-width:900px){
+  .trust .nums.n4{gap:0!important}
+  .trust .nums.n4 .num{padding:12px 6px!important}
+  .trust .nums.n4 .num:nth-child(2n):before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:1px;background:var(--blue2);opacity:.45}
+  .trust .nums.n4 .num:nth-child(n+3):after{content:"";position:absolute;top:0;left:18%;right:18%;height:1px;background:var(--blue2);opacity:.45}
+}
+/* education partners: clearly highlighted */
+.edu7{margin-top:24px;padding:18px 16px 20px;background:var(--soft);border:1px solid #CFE0F0;border-radius:18px;max-width:760px;margin-left:auto;margin-right:auto}
+.el7{font-size:.82rem!important;color:var(--blue)!important;letter-spacing:.16em!important;margin-bottom:12px!important;display:flex!important;align-items:center;justify-content:center;gap:10px}
+.el7:before,.el7:after{content:"";height:1px;width:34px;background:var(--blue2);opacity:.5}
+.row7{gap:10px!important}
+.row7 span{background:#fff!important;border:1.5px solid var(--blue2)!important;color:var(--navy)!important;font-weight:800!important;font-size:.95rem!important;padding:9px 16px!important;border-radius:12px!important;box-shadow:0 6px 16px -12px rgba(31,111,168,.6)}
+@media (max-width:900px){.row7 span{font-size:.86rem!important;padding:8px 12px!important}.edu7{padding:14px 10px 16px}}
+/* moving strip: navy band, white and sky text */
+.tick7{background:var(--navy)!important}
+.tk7 span{color:#fff!important}
+.tk7 em{color:var(--sky)!important}
+.tk7 b{color:var(--sky)!important;font-size:1rem!important}
