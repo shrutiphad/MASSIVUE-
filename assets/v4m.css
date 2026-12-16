@@ -124,3 +124,35 @@
 .climb .lvl{margin-left:0!important}
 .climb .lvl.s2{margin-left:14px!important}.climb .lvl.s3{margin-left:28px!important}.climb .lvl.s4{margin-left:42px!important}
 @media (max-width:900px){.climb .lvl.s2{margin-left:8px!important}.climb .lvl.s3{margin-left:16px!important}.climb .lvl.s4{margin-left:24px!important}}
+
+/* ---------- phone fixes (mobile check) ---------- */
+.nw4>*,.qa4>*,.cert4>*,.nowbox>*{min-width:0}
+@media (max-width:900px){
+  /* level tabs: never wider than the screen */
+  .lvtabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .lvtabs button{min-width:0;padding:9px 4px;font-size:.8rem;white-space:normal;line-height:1.2;min-height:48px}
+  /* readable small text */
+  .bdg4 span{font-size:.62rem}.bdg4 b{font-size:.76rem}.bdg4 small{font-size:.62rem}
+  .dch4 i{font-size:.68rem}
+  .cmp4 table{font-size:.74rem}.cmp4 thead th{font-size:.72rem}
+  .edu .el,.edu .row span,.pl4{font-size:.74rem}
+  /* touch targets ≥ 44px */
+  .logo{min-height:44px}
+  .freelink{display:inline-flex;align-items:center;min-height:44px}
+  footer a{display:inline-block;padding:6px 0}
+  .mcta .btn{min-height:44px}
+}
+@media (max-width:360px){
+  .lvtabs button{font-size:.72rem}
+  .cert4{grid-template-columns:70px 1fr;gap:10px;padding:12px}
+  .bdg4{width:70px;height:80px}.bdg4 span{display:none}
+  .cmp4 table{font-size:.7rem}.cmp4 tbody th{width:20%}
+}
+@media (max-width:380px){
+  .edu .row{flex-wrap:wrap;justify-content:center}
+  .dch4{flex-wrap:wrap;gap:6px}.dch4 i{margin-left:0}
+  .cdoc,.dch4{min-width:0}
+  .mcta{left:8px!important;right:8px!important;max-width:calc(100vw - 16px)}
+  .mcta span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media (max-width:900px){footer .base a{display:inline-block;padding:12px 0}}
