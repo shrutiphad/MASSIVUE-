@@ -8,6 +8,14 @@ document.addEventListener("DOMContentLoaded", () => {
     d.forEach((b, k) => b.addEventListener("click", () => { show(k); run(); }));
     run();
   });
+  // levels card v7: levels listed bottom to top, highlight climbs, line on the right changes
+  document.querySelectorAll(".lv7").forEach(c => {
+    const L = [...c.querySelectorAll(".l7")], T = [...c.querySelectorAll(".t7")]; let i = 0, t;
+    const show = n => { i = n; L.forEach(b => b.classList.toggle("on", +b.dataset.i === n)); T.forEach(x => x.classList.toggle("on", +x.dataset.i === n)); };
+    const run = () => { clearInterval(t); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) t = setInterval(() => show((i + 1) % T.length), 2600); };
+    L.forEach(b => b.addEventListener("click", () => { show(+b.dataset.i); run(); }));
+    show(0); run();
+  });
   // newsletter pop-up
   const pop = document.getElementById("nlpop"); if (!pop) return;
   const seen = () => { try { return ["mv_nlpop", "mv_newsletter", "mv_email"].some(k => localStorage.getItem(k)); } catch (x) { return true; } };
