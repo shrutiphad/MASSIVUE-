@@ -79,14 +79,27 @@
         st.innerHTML = `<div class="pop"><div class="tchead"><span class="tcchip">${g[0]}</span><span>Question ${q + 1} of ${C.questions.length}</span></div><div class="qbar"><i style="width:${q / C.questions.length * 100}%"></i></div><h3>${qq}</h3><div class="opts">${opts.map((o, i) => `<button data-i="${i}">${o}</button>`).join("")}</div><button class="qback">← ${q ? "Back" : "Change " + C.noun}</button></div>`;
         $$(".opts button", st).forEach(b => b.onclick = () => { sc += +b.dataset.i; q++; q < C.questions.length ? ask() : done(); });
         $(".qback", st).onclick = () => { if (q) { q--; ask(); } else pick(); }; };
+      const M = "https://massivue.com";
+      const REC = {
+        Operations: [["AI for Non-Tech Professionals", "courses/ai-for-non-tech-professionals", "Micro-credential"], ["AI Project Management", "courses/ai-project-management", "Micro-credential"], ["Certified Practitioner in AI & Digital Transformation", "certifications/certified-practitioner-ai-digital-transformation", "Certification"]],
+        Sales: [["AI in Business & Work", "courses/ai-in-business-work", "Micro-credential"], ["Generative AI & Prompt Engineering", "courses/generative-ai-prompt-engineering", "Micro-credential"], ["AI Business Strategy Canvas", "courses/ai-business-strategy-canvas", "Micro-credential"]],
+        Marketing: [["AI in Business & Work", "courses/ai-in-business-work", "Micro-credential"], ["Generative AI & Prompt Engineering", "courses/generative-ai-prompt-engineering", "Micro-credential"], ["Certified Practitioner in AI & Digital Transformation", "certifications/certified-practitioner-ai-digital-transformation", "Certification"]],
+        HR: [["AI for Non-Tech Professionals", "courses/ai-for-non-tech-professionals", "Micro-credential"], ["Applied AI HR Talent Management", "courses/applied-ai-hr-talent-management", "Micro-credential"], ["Certified AI HR Specialist", "certifications/certified-ai-hr-specialist", "Certification"]],
+        Finance: [["AI for Non-Tech Professionals", "courses/ai-for-non-tech-professionals", "Micro-credential"], ["AI-Powered Financial Advisory", "courses/ai-powered-financial-advisory", "Micro-credential"], ["Certified AI Finance Specialist", "certifications/certified-ai-finance-specialist", "Certification"]]
+      };
       const done = () => { mark(2);
-        const lv = sc <= 1 ? ["Getting started", "Start with shared basics: a short workshop and first-level courses."] : sc <= 3 ? ["Using AI in pockets", "A small pilot on one real workflow will turn habits into a shared way of working."] : ["Ready to scale", "Role pathways and advisory can take what works to the next teams."];
-        st.innerHTML = `<div class="pop tcres"><div class="tchead"><span class="tcchip">${g[0]}</span><span>Your result</span></div><div class="tclv">${lv[0]}</div><p>${lv[1]}</p>
-          <form class="tcform"><input type="email" required placeholder="Your work email" aria-label="Work email"><button class="btn p">${C.cta}</button></form>
-          <p class="nlfine">We'll email you to set it up. No spam.</p><button class="qback">↺ Start again</button></div>`;
-        $(".qback", st).onclick = pick;
-        $(".tcform", st).onsubmit = e => { e.preventDefault(); try { localStorage.setItem("mv_check", JSON.stringify({ email: $("input", st).value, group: g[0], level: lv[0] })); } catch (x) {}
-          st.innerHTML = `<div class="pop tcres"><div class="tclv">Thanks, we'll be in touch.</div><p>We'll email you to set up the free check for your ${g[0]} ${C.noun === "team" ? "team" : "group"}.</p><div class="btns" style="justify-content:center"><a class="btn o" href="${CAL}" target="_blank" rel="noopener">Prefer to talk? Book a call</a></div></div>`; }; };
+        const lv = sc <= 1 ? "Getting started" : sc <= 3 ? "Using AI in pockets" : "Ready to scale";
+        const again = `<button class="qback">↺ Start again</button>`;
+        if (C.mode === "ent") {
+          const r = REC[g[0]] || REC.Operations, pickR = sc <= 1 ? [r[0], r[1]] : [r[1], r[2]];
+          st.innerHTML = `<div class="pop tcres"><div class="tchead"><span class="tcchip">${g[0]}</span><span>${lv}</span></div><h3>Recommended for your team</h3>
+            <div class="tcrec">${pickR.map(c => `<a href="${M}/${c[1]}" target="_blank" rel="noopener"><small>${c[2]}</small><b>${c[0]}</b><i>↗</i></a>`).join("")}</div>
+            <div class="tcbtns"><a class="btn p" data-gate-link data-gate-title="Browse all 32 courses" href="catalogue.html">Browse all 32 courses</a><a class="btn o" data-gate-link data-gate-title="AI readiness check" href="${M}/assessment" target="_blank" rel="noopener">Take the AI readiness check</a></div>${again}</div>`;
+        } else {
+          st.innerHTML = `<div class="pop tcres"><div class="tchead"><span class="tcchip">${g[0]}</span><span>Your result</span></div><div class="tclv">${lv}</div><p>See exactly where your ${g[0].toLowerCase()} stand with a free readiness check.</p>
+            <div class="tcbtns"><a class="btn p" data-gate-link data-gate-title="Free readiness check" href="${M}/assessment" target="_blank" rel="noopener">Take the free readiness check</a><a class="btn o" data-gate-link data-gate-title="Browse all 32 courses" href="catalogue.html">Browse all 32 courses</a></div>${again}</div>`;
+        }
+        $(".qback", st).onclick = pick; };
       pick();
     });
     // quizzes
