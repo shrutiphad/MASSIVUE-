@@ -40,6 +40,24 @@
       const h = location.hash.match(/^#prog-(\d)$/); if (h) setTimeout(() => open($("#prog-" + h[1])), 300);
       addEventListener("hashchange", () => { const m = location.hash.match(/^#prog-(\d)$/); if (m) open($("#prog-" + m[1])); });
     }
+    // free-to-try cards: ask for email, then continue to the same destination
+    const gm = $("#gmodal");
+    if (gm) {
+      let dest = null;
+      const close = () => { gm.hidden = true; document.body.classList.remove("noscroll"); };
+      document.addEventListener("click", e => {
+        const a = e.target.closest("[data-gate] a"); if (!a) return;
+        e.preventDefault(); dest = { href: a.getAttribute("href"), blank: a.target === "_blank" };
+        $("#gtitle", gm).textContent = a.querySelector("h3")?.textContent || "Continue";
+        gm.hidden = false; document.body.classList.add("noscroll"); setTimeout(() => $("input", gm).focus(), 50);
+      });
+      gm.addEventListener("click", e => { if (e.target === gm || e.target.closest(".mx")) close(); });
+      $("#gform", gm).addEventListener("submit", e => {
+        e.preventDefault(); try { localStorage.setItem("mv_email", $("input", gm).value); } catch (x) {}
+        close(); if (!dest) return;
+        if (dest.blank) window.open(dest.href, "_blank", "noopener"); else location.href = dest.href;
+      });
+    }
     // number counters
     $$("[data-count]").forEach(el => { const end = +el.dataset.count, suf = el.dataset.suffix || ""; if (!end) return; const o = new IntersectionObserver(e => { if (!e[0].isIntersecting) return; o.disconnect(); let t0; const st = t => { t0 ??= t; const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(end * k).toLocaleString("en-US") + suf; if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); }, { threshold: .6 }); o.observe(el); });
     // steps light up one after another, on loop, when visible
