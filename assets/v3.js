@@ -1,5 +1,6 @@
 // MASSIVUE Academy v3 interactions
 (() => {
+  const CAL = "https://calendly.com/ahemads-massivue/30min";
   const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
   document.addEventListener("DOMContentLoaded", () => {
     // nav: burger + dropdowns (tap)
@@ -67,6 +68,27 @@
     $$(".steps").forEach(st => { const c = $$(".card", st); let k = 0, t; const o = new IntersectionObserver(e => { if (e[0].isIntersecting && !t) { t = setInterval(() => { c.forEach(x => x.classList.remove("lit")); c[k % c.length].classList.add("lit"); k++; }, 1100); } }, { threshold: .4 }); o.observe(st); });
     // awards stagger
     $$(".awards").forEach(a => { const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { a.classList.add("vis"); o.disconnect(); } }, { threshold: .3 }); o.observe(a); });
+    // team / department check (B2B lead magnet)
+    $$(".tc").forEach(T => {
+      const C = JSON.parse($("script[type='application/json']", T).textContent), st = $(".tcstage", T), steps = $$(".tcsteps li", T);
+      let g = null, q = 0, sc = 0;
+      const mark = n => steps.forEach((li, i) => { li.classList.toggle("on", i <= n); li.classList.toggle("done", i < n); });
+      const pick = () => { mark(0); st.innerHTML = `<div class="pop"><h3>${C.pick}</h3><div class="tcg">${C.groups.map((x, i) => `<button data-i="${i}"><b>${x[0]}</b><small>${x[1]}</small><i>→</i></button>`).join("")}</div></div>`;
+        $$(".tcg button", st).forEach(b => b.onclick = () => { g = C.groups[+b.dataset.i]; q = 0; sc = 0; ask(); }); };
+      const ask = () => { mark(1); const [qq, opts] = C.questions[q];
+        st.innerHTML = `<div class="pop"><div class="tchead"><span class="tcchip">${g[0]}</span><span>Question ${q + 1} of ${C.questions.length}</span></div><div class="qbar"><i style="width:${q / C.questions.length * 100}%"></i></div><h3>${qq}</h3><div class="opts">${opts.map((o, i) => `<button data-i="${i}">${o}</button>`).join("")}</div><button class="qback">← ${q ? "Back" : "Change " + C.noun}</button></div>`;
+        $$(".opts button", st).forEach(b => b.onclick = () => { sc += +b.dataset.i; q++; q < C.questions.length ? ask() : done(); });
+        $(".qback", st).onclick = () => { if (q) { q--; ask(); } else pick(); }; };
+      const done = () => { mark(2);
+        const lv = sc <= 1 ? ["Getting started", "Start with shared basics: a short workshop and first-level courses."] : sc <= 3 ? ["Using AI in pockets", "A small pilot on one real workflow will turn habits into a shared way of working."] : ["Ready to scale", "Role pathways and advisory can take what works to the next teams."];
+        st.innerHTML = `<div class="pop tcres"><div class="tchead"><span class="tcchip">${g[0]}</span><span>Your result</span></div><div class="tclv">${lv[0]}</div><p>${lv[1]}</p>
+          <form class="tcform"><input type="email" required placeholder="Your work email" aria-label="Work email"><button class="btn p">${C.cta}</button></form>
+          <p class="nlfine">We'll email you to set it up. No spam.</p><button class="qback">↺ Start again</button></div>`;
+        $(".qback", st).onclick = pick;
+        $(".tcform", st).onsubmit = e => { e.preventDefault(); try { localStorage.setItem("mv_check", JSON.stringify({ email: $("input", st).value, group: g[0], level: lv[0] })); } catch (x) {}
+          st.innerHTML = `<div class="pop tcres"><div class="tclv">Thanks, we'll be in touch.</div><p>We'll email you to set up the free check for your ${g[0]} ${C.noun === "team" ? "team" : "group"}.</p><div class="btns" style="justify-content:center"><a class="btn o" href="${CAL}" target="_blank" rel="noopener">Prefer to talk? Book a call</a></div></div>`; }; };
+      pick();
+    });
     // quizzes
     $$(".quiz").forEach(initQuiz);
     // mobile CTA after first two sections
