@@ -85,28 +85,29 @@
         Sales: [["AI in Business & Work", "courses/ai-in-business-work", "Micro-credential"], ["Generative AI & Prompt Engineering", "courses/generative-ai-prompt-engineering", "Micro-credential"], ["AI Business Strategy Canvas", "courses/ai-business-strategy-canvas", "Micro-credential"]],
         Marketing: [["AI in Business & Work", "courses/ai-in-business-work", "Micro-credential"], ["Generative AI & Prompt Engineering", "courses/generative-ai-prompt-engineering", "Micro-credential"], ["Certified Practitioner in AI & Digital Transformation", "certifications/certified-practitioner-ai-digital-transformation", "Certification"]],
         HR: [["AI for Non-Tech Professionals", "courses/ai-for-non-tech-professionals", "Micro-credential"], ["Applied AI HR Talent Management", "courses/applied-ai-hr-talent-management", "Micro-credential"], ["Certified AI HR Specialist", "certifications/certified-ai-hr-specialist", "Certification"]],
+        Faculty: [["AI for Non-Tech Professionals", "courses/ai-for-non-tech-professionals", "Micro-credential"], ["Generative AI & Prompt Engineering", "courses/generative-ai-prompt-engineering", "Micro-credential"], ["ESG & Sustainability Fundamentals", "courses/esg-sustainability-fundamentals", "Micro-credential"]],
+        Students: [["AI in Business & Work", "courses/ai-in-business-work", "Micro-credential"], ["Green Finance Fundamentals", "courses/green-finance-fundamentals", "Micro-credential"], ["Certified Associate in AI & Digital Transformation", "certifications/certified-associate-ai-digital-transformation", "Certification"]],
+        Leadership: [["AI for Business Executives (AIBE)", "courses/ai-for-business-executives-aibe", "Micro-credential"], ["Digital Strategy for AI Business Success", "courses/digital-strategy-for-ai-business-success", "Micro-credential"], ["Certified Enterprise Leader in AI & Digital Transformation", "certifications/certified-enterprise-leader-ai-digital-transformation", "Certification"]],
         Finance: [["AI for Non-Tech Professionals", "courses/ai-for-non-tech-professionals", "Micro-credential"], ["AI-Powered Financial Advisory", "courses/ai-powered-financial-advisory", "Micro-credential"], ["Certified AI Finance Specialist", "certifications/certified-ai-finance-specialist", "Certification"]]
       };
       const done = () => { mark(2);
         const lv = sc <= 1 ? "Getting started" : sc <= 3 ? "Using AI in pockets" : "Ready to scale";
         const again = `<button class="qback">↺ Start again</button>`;
-        if (C.mode === "ent") {
-          const r = REC[g[0]] || REC.Operations, pickR = sc <= 1 ? [r[0], r[1]] : [r[1], r[2]];
-          st.innerHTML = `<div class="pop tcres"><div class="tchead"><span class="tcchip">${g[0]}</span><span>${lv}</span></div><h3>Recommended for your team</h3>
-            <div class="tcrec">${pickR.map(c => `<a href="${M}/${c[1]}" target="_blank" rel="noopener"><small>${c[2]}</small><b>${c[0]}</b><i>↗</i></a>`).join("")}</div>
-            <div class="tcbtns"><a class="btn p" data-gate-link data-gate-title="Browse all 32 courses" href="catalogue.html">Browse all 32 courses</a><a class="btn o" data-gate-link data-gate-title="AI readiness check" href="${M}/assessment" target="_blank" rel="noopener">Take the AI readiness check</a></div>${again}</div>`;
-        } else {
-          st.innerHTML = `<div class="pop tcres"><div class="tchead"><span class="tcchip">${g[0]}</span><span>Your result</span></div><div class="tclv">${lv}</div><p>See exactly where your ${g[0].toLowerCase()} stand with a free readiness check.</p>
-            <div class="tcbtns"><a class="btn p" data-gate-link data-gate-title="Free readiness check" href="${M}/assessment" target="_blank" rel="noopener">Take the free readiness check</a><a class="btn o" data-gate-link data-gate-title="Browse all 32 courses" href="catalogue.html">Browse all 32 courses</a></div>${again}</div>`;
-        }
+        const r = REC[g[0]] || REC.Operations, pickR = sc <= 1 ? [r[0], r[1]] : [r[1], r[2]];
+        const ent = C.mode === "ent";
+        const browse = `<a class="btn ${ent ? "p" : "o"}" data-gate-link data-gate-title="Browse all 32 courses" href="catalogue.html">Browse all 32 courses</a>`;
+        const ready = `<a class="btn ${ent ? "o" : "p"}" data-gate-link data-gate-title="Free readiness check" href="${M}/assessment" target="_blank" rel="noopener">Take the free readiness check</a>`;
+        st.innerHTML = `<div class="pop tcres"><div class="tchead"><span class="tcchip">${g[0]}</span><span>${lv}</span></div><h3>Recommended for your ${ent ? "team" : g[0].toLowerCase()}</h3>
+          <div class="tcrec">${pickR.map(c => `<a href="${M}/${c[1]}" target="_blank" rel="noopener"><small>${c[2]}</small><b>${c[0]}</b><i>↗</i></a>`).join("")}</div>
+          <div class="tcbtns">${ent ? browse + ready : ready + browse}</div>${again}</div>`;
         $(".qback", st).onclick = pick; };
       pick();
     });
     // quizzes
     $$(".quiz").forEach(initQuiz);
     // mobile CTA after first two sections
-    const m = $(".mcta"), mark = $("[data-cta-after]"), form = $("#enquire");
-    if (m && mark) addEventListener("scroll", () => { const past = mark.getBoundingClientRect().bottom < 0; const nearEnd = form && form.getBoundingClientRect().top < innerHeight; m.classList.toggle("show", past && !nearEnd); }, { passive: true });
+    const m = $(".mcta"), how = $("#how"), endEl = $("#enquire") || $(".final");
+    if (m && how) addEventListener("scroll", () => { const seen = how.getBoundingClientRect().top < innerHeight * .85; const nearEnd = endEl && endEl.getBoundingClientRect().top < innerHeight; m.classList.toggle("show", seen && !nearEnd); }, { passive: true });
     // enquiry (mailto until a form tool is connected)
     $$("form.enquiry").forEach(f => f.addEventListener("submit", e => { e.preventDefault(); const body = $$("[name]", f).map(i => `${i.name}: ${i.value || "-"}`).join("\n") + "\n\nPage: " + location.href; location.href = `mailto:hello@massivue.com?subject=${encodeURIComponent(f.dataset.subject + " · " + ($("[name=Organisation]", f)?.value || ""))}&body=${encodeURIComponent(body)}`; $(".ok", f).style.display = "block"; }));
   });
@@ -138,7 +139,7 @@
     const q = new URLSearchParams(); if (area !== "any") q.set("area", area); q.set("role", role);
     return `<div class="qres pop"><div class="qbar"><i style="width:100%"></i></div><span class="badge">Your starting level: ${level}</span><div class="big">${list.length}</div><p>courses match your answers. Start with one of these:</p>
       <div class="list">${list.slice(0, 3).map(c => `<a href="${c.url}" target="_blank" rel="noopener">${c.name}<span>${c.level} · ${c.mins} min ↗</span></a>`).join("")}</div>
-      <div class="btns" style="justify-content:center"><a class="btn p" href="catalogue.html?${q}">See all ${list.length} →</a><button class="btn o" data-again>Retake</button></div></div>`;
+      <div class="btns" style="justify-content:center"><a class="btn p" data-gate-link data-gate-title="See all ${list.length} matching courses" href="catalogue.html?${q}">See all ${list.length} →</a><button class="btn o" data-again>Retake</button></div></div>`;
   };
   // B2B result: a starting point + CTA
   window.orgResult = a => {

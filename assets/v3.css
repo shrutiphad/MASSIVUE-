@@ -487,3 +487,21 @@ footer .news{display:none}
 .tcbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 .tcres .qback{display:block;margin:12px auto 0}
 @media (max-width:900px){.tcrec{grid-template-columns:1fr}.tcbtns{flex-direction:column}.tcbtns .btn{width:100%}}
+/* v3.10 mobile: smaller floater, tighter sections and cards */
+@media (max-width:900px){
+  .mcta{left:10px;right:10px;bottom:10px;padding:7px 7px 7px 14px;border-radius:14px;font-size:.8rem;gap:8px}
+  .mcta .btn{padding:8px 14px;font-size:.82rem}
+  .sec{padding:40px 0}
+  h2{font-size:1.45rem}
+  .head{margin-bottom:20px}.sub{font-size:.92rem}
+  .card{padding:16px}.card p{font-size:.88rem}
+  .quiz{padding:18px}.quiz h3{font-size:1.1rem;margin-bottom:12px}
+  .opts button{padding:11px 14px;font-size:.92rem}
+  .qres .big{font-size:2.1rem}.qres .list a{padding:11px 13px;font-size:.9rem}
+  .tc h3{font-size:1.05rem}.tcrec a{padding:10px 32px 10px 12px}.tcrec b{font-size:.9rem}
+  .lvbody{padding:16px}.lvtabs button{padding:9px 4px}
+  .feat{padding:18px}.nlbox{padding:16px}
+  .final{padding:44px 0}
+  .hero{padding:36px 0 32px}.hero p.lead{font-size:1rem;margin-top:12px}.hero .btns{margin-top:18px}
+}
+@media (max-width:900px){.tcg button{padding:9px 32px 9px 12px}.tcg b{font-size:.92rem}.tcg small{font-size:.76rem}.tc{padding:16px 14px}}
