@@ -106,8 +106,15 @@
     // quizzes
     $$(".quiz").forEach(initQuiz);
     // mobile CTA after first two sections
-    const m = $(".mcta"), how = $("#how"), endEl = $("#enquire") || $(".final");
-    if (m && how) addEventListener("scroll", () => { const seen = how.getBoundingClientRect().top < innerHeight * .85; const nearEnd = endEl && endEl.getBoundingClientRect().top < innerHeight; m.classList.toggle("show", seen && !nearEnd); }, { passive: true });
+    // floater: only after Why MASSIVUE, never while another call to action is on screen, never after an email is given
+    const m = $(".mcta"), why = $("#about");
+    const ctas = ["#check", "#path", "#free", "#insights", "#enquire", ".final", "footer"].map(x => $(x)).filter(Boolean);
+    const gave = () => { try { return ["mv_email", "mv_newsletter", "mv_check"].some(k => localStorage.getItem(k)); } catch (x) { return false; } };
+    if (m && why) addEventListener("scroll", () => {
+      const past = why.getBoundingClientRect().bottom < innerHeight * .6;
+      const busy = ctas.some(el => { const r = el.getBoundingClientRect(); return r.top < innerHeight * .55 && r.bottom > innerHeight * .45; });
+      m.classList.toggle("show", past && !busy && !gave());
+    }, { passive: true });
     // enquiry (mailto until a form tool is connected)
     $$("form.enquiry").forEach(f => f.addEventListener("submit", e => { e.preventDefault(); const body = $$("[name]", f).map(i => `${i.name}: ${i.value || "-"}`).join("\n") + "\n\nPage: " + location.href; location.href = `mailto:hello@massivue.com?subject=${encodeURIComponent(f.dataset.subject + " · " + ($("[name=Organisation]", f)?.value || ""))}&body=${encodeURIComponent(body)}`; $(".ok", f).style.display = "block"; }));
   });
