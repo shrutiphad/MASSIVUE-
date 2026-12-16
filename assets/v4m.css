@@ -242,3 +242,22 @@ section[data-bg="s"] .nowbox,section[data-bg="s"] .cmp4,section[data-bg="m"] .nl
   .w4aw small{display:block;line-height:1.35;margin-top:4px}
   .w4aw p{line-height:1.3}
 }
+
+/* ===== UX review fixes ===== */
+/* logo strip: softer, wider fade so no logo looks cut off */
+.mq{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)!important;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)!important}
+.lgo img{object-fit:contain}
+/* climb card rows are links to the level details */
+.climb a.lvl{position:relative;cursor:pointer;text-decoration:none;color:inherit;transition:background .15s,border-color .15s}
+.climb a.lvl em{font-style:normal;margin-left:8px;color:var(--sky);font-size:1.1rem;line-height:1;opacity:.7;transition:transform .15s,opacity .15s}
+.climb a.lvl:hover{background:rgba(143,213,255,.2)!important;border-color:var(--sky)!important}
+.climb a.lvl:hover em{transform:translateX(3px);opacity:1}
+.climb .lvl small{margin-left:auto}
+.climb h3:after{content:" · tap a level";font-weight:500;color:#8FA9C2;font-size:.82rem}
+/* one primary CTA at a time: header button hides while the hero is on screen (home, laptop) */
+@media (min-width:901px){
+  .menu .cta{transition:opacity .2s}
+  body.inhero .menu .cta{opacity:0;pointer-events:none}
+}
+/* free link: no double icons */
+.freelink{border-bottom-style:solid}
