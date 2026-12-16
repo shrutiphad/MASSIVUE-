@@ -209,3 +209,29 @@ section[data-bg="s"] .tap6{background:#fff}
 .tk7 span{color:#fff!important}
 .tk7 em{color:var(--sky)!important}
 .tk7 b{color:var(--sky)!important;font-size:1rem!important}
+
+/* ===== 18:44 pass ===== */
+/* no blue glow in the top-right corner of any hero */
+.hero,.why6hero{background:var(--navy)!important}
+/* dropdowns: hint of blue, smaller, easier to read */
+.dd{background:#EEF5FC!important;border-color:#CFE0F0!important;min-width:260px!important;padding:6px!important}
+.dd a{padding:8px 10px!important}
+.dd a:hover{background:#DCEAF7!important}
+.dd b{font-size:.86rem!important}.dd small{font-size:.76rem!important}
+/* Let's connect button: calmer navy instead of bright blue */
+.lcbtn .btn.p{background:var(--navy)!important;color:#fff!important}
+.lcbtn .btn.p:hover{background:var(--blue)!important}
+/* team / department check: bigger heading, question cards (no arrows) */
+.tch7{font-size:clamp(1.7rem,3.6vw,2.4rem)!important}
+.tcg i{display:none!important}
+.tcg button{padding:16px 16px!important;border:1.5px solid #CFE0F0!important;background:#fff!important;border-radius:14px!important;text-align:center!important;transition:border-color .15s,background .15s,transform .15s}
+.tcg button:hover{border-color:var(--blue2)!important;background:var(--soft)!important;transform:translateY(-2px)}
+.tcg b{font-size:1.05rem!important;color:var(--navy)}
+.tcg b:after{content:"?";color:var(--blue2);margin-left:1px}
+.tcg small{margin-top:4px!important}
+.tcsteps li{font-size:.8rem!important}
+@media (max-width:900px){.tcsteps li{font-size:.7rem!important;line-height:1.25}.tcg button{padding:12px!important}}
+@media (min-width:901px){
+  .menu .cta .btn.p{background:transparent!important;color:#fff!important;border:1.5px solid rgba(143,213,255,.55)!important}
+  .menu .cta .btn.p:hover{background:rgba(143,213,255,.12)!important;color:#fff!important;border-color:var(--sky)!important}
+}
