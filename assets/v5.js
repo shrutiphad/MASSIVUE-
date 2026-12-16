@@ -68,8 +68,8 @@ const LEAD_WEBHOOK = "";
         const cs = COURSES.filter(c => c.area === area).sort((a, b) => order.indexOf(a.level) - order.indexOf(b.level));
         const pick = []; order.forEach(l => cs.filter(c => c.level === l).slice(0, 2).forEach(c => pick.push(c)));
         const certs = (typeof CERTS !== "undefined" ? CERTS : []).filter(c => c.area === area).slice(0, 4);
-        $(".mbody", md).innerHTML = `<h3>${name}</h3><div class="meta">${meta}</div><h4>Popular courses</h4><div class="cl">${pick.slice(0, 5).map(c => `<a href="${c.url}" target="_blank" rel="noopener">${c.name}<span>${c.level === "Standalone" ? c.mins + " min" : c.level}</span></a>`).join("")}</div>
-          ${certs.length ? `<h4>Certifications you can earn</h4><div class="ce">${certs.map(c => `<a href="${c.url}" target="_blank" rel="noopener">${c.name}</a>`).join("")}</div>` : ""}
+        $(".mbody", md).innerHTML = `<h3>${name}</h3><div class="meta">${meta}</div><h4>Popular courses</h4><div class="cl">${pick.slice(0, 5).map(c => `<a data-gate-link data-gate-title="${c.name}" href="${c.url}" target="_blank" rel="noopener">${c.name}<span>${c.level === "Standalone" ? c.mins + " min" : c.level}</span></a>`).join("")}</div>
+          ${certs.length ? `<h4>Certifications you can earn</h4><div class="ce">${certs.map(c => `<a data-gate-link data-gate-title="${c.name}" href="${c.url}" target="_blank" rel="noopener">${c.name}</a>`).join("")}</div>` : ""}
           <div class="btns"><a class="btn p" data-gate-link data-gate-title="See all ${cs.length} ${name} courses" href="catalogue.html?area=${encodeURIComponent(area)}">See all ${cs.length} courses</a><a class="btn o" href="/#path" data-close>Find my path</a></div>`;
         md.hidden = false; document.body.classList.add("noscroll"); track("program_open", { area });
       };
@@ -81,38 +81,41 @@ const LEAD_WEBHOOK = "";
       addEventListener("hashchange", () => { const m = location.hash.match(/^#prog-(\d)$/); if (m) open($("#prog-" + m[1])); });
     }
 
-    // email gate: free cards, catalogue, assessment, scorecard, session plan
-    const gm = $("#gmodal"); let dest = null;
-    const go = d => {
-      if (!d) return;
-      if (d.interest) presetForm({ Interest: d.interest });
-      if (d.blank) window.open(d.href, "_blank", "noopener"); else location.href = d.href;
+    // email gate: one modal (bottom sheet on phones). Asked once; after that every gated link just opens.
+    const gm = $("#gmodal"); let after = null;
+    const knownEmail = () => { try { return localStorage.getItem("mv_email_addr"); } catch (x) { return null; } };
+    const go = d => { if (!d) return; if (d.interest) presetForm({ Interest: d.interest });
+      if (d.blank) window.open(d.href, "_blank", "noopener"); else location.href = d.href; };
+    const closeGate = () => { if (!gm) return; gm.hidden = true; document.body.classList.remove("noscroll"); };
+    const openGate = (title, cb, sub) => {
+      if (knownEmail() || !gm) { cb(); return; }
+      after = cb; const pm = $("#pmodal"); if (pm) pm.hidden = true;
+      $("#gtitle", gm).textContent = title || "Continue";
+      $(".gsub", gm).textContent = sub || "Enter your email to get it. We'll send you useful updates now and then.";
+      gm.hidden = false; document.body.classList.add("noscroll"); setTimeout(() => $("input", gm).focus(), 60);
+      track("gate_open", { item: title });
     };
+    window.__openGate = openGate;
+    document.addEventListener("click", e => {
+      const a = e.target.closest("[data-gate] a, a[data-gate-link]"); if (!a) return;
+      e.preventDefault(); const d = { href: a.getAttribute("href"), blank: a.target === "_blank", interest: a.dataset.interest };
+      openGate(a.dataset.gateTitle || a.querySelector("h3")?.textContent || a.textContent.trim(), () => go(d), a.dataset.gateSub);
+    });
     if (gm) {
-      const close = () => { gm.hidden = true; document.body.classList.remove("noscroll"); };
-      document.addEventListener("click", e => {
-        const a = e.target.closest("[data-gate] a, a[data-gate-link]"); if (!a) return;
-        e.preventDefault(); dest = { href: a.getAttribute("href"), blank: a.target === "_blank", interest: a.dataset.interest };
-        const known = (() => { try { return localStorage.getItem("mv_email_addr"); } catch (x) { return null; } })();
-        if (known) { go(dest); return; }   // asked once only
-        const pm = $("#pmodal"); if (pm) pm.hidden = true;
-        $("#gtitle", gm).textContent = a.dataset.gateTitle || a.querySelector("h3")?.textContent || "Continue";
-        gm.hidden = false; document.body.classList.add("noscroll"); setTimeout(() => $("input", gm).focus(), 50);
-        track("gate_open", { item: $("#gtitle", gm).textContent });
-      });
-      gm.addEventListener("click", e => { if (e.target === gm || e.target.closest(".mx")) close(); });
-      addEventListener("keydown", e => { if (e.key === "Escape" && !gm.hidden) close(); });
-      $("#gform", gm).addEventListener("submit", async e => {
+      gm.addEventListener("click", e => { if (e.target === gm || e.target.closest(".mx")) closeGate(); });
+      addEventListener("keydown", e => { if (e.key === "Escape" && !gm.hidden) closeGate(); });
+      $("#gform", gm).addEventListener("submit", e => {
         e.preventDefault(); const email = $("input", gm).value.trim(); remember("mv_email_addr", email);
-        await lead("gate", { email, source: $("#gtitle", gm).textContent });
-        close(); go(dest);
+        lead("gate", { email, source: $("#gtitle", gm).textContent });
+        closeGate(); const cb = after; after = null; cb && cb();   // run inside the click so new tabs aren't blocked
+        document.dispatchEvent(new Event("mv:email"));
       });
     }
 
     // newsletter
     $$("form.nl").forEach(f => f.addEventListener("submit", async e => {
       e.preventDefault(); const email = $("input", f).value.trim(); remember("mv_email_addr", email);
-      const r = await lead("newsletter", { email, source: f.dataset.source });
+      const r = await lead("newsletter", { email, source: f.dataset.source }); document.dispatchEvent(new Event("mv:email"));
       const box = f.parentElement; f.hidden = r === "error" ? false : true;
       $(".nlok", box).hidden = r === "error"; $(".nlerr", box).hidden = r !== "error";
     }));
@@ -169,10 +172,18 @@ const LEAD_WEBHOOK = "";
       const ask = () => { mark(1); const [qq, opts] = C.questions[q];
         setRow("today", ans.length ? ans.join(" · ") : "—");
         st.innerHTML = `<div class="pop"><div class="tchead"><span class="tcchip">${g[0]}</span><span>Question ${q + 1} of ${C.questions.length}</span></div><div class="qbar"><i style="width:${q / C.questions.length * 100}%"></i></div><h3>${qq}</h3><div class="opts">${opts.map((o, i) => `<button data-i="${i}">${o}</button>`).join("")}</div><button class="qback">← ${q ? "Back" : "Change " + C.noun}</button></div>`;
-        $$(".opts button", st).forEach(b => b.onclick = () => { sc += +b.dataset.i; ans[q] = opts[+b.dataset.i]; q++; q < C.questions.length ? ask() : done(); });
+        $$(".opts button", st).forEach(b => b.onclick = () => { sc += +b.dataset.i; ans[q] = opts[+b.dataset.i]; q++; q < C.questions.length ? ask() : (knownEmail() ? done() : mail()); });
         $(".qback", st).onclick = () => { if (q) { q--; ans = ans.slice(0, q); sc = ans.reduce((s, a, i) => s + C.questions[i][1].indexOf(a), 0); ask(); } else pick(); }; };
+      const mail = () => { mark(2); setRow("today", ans.join(" · "));
+        st.innerHTML = `<div class="pop"><div class="tchead"><span class="tcchip">${g[0]}</span><span>Last step</span></div><h3>Where should we send your plan?</h3>
+          <form class="pmail"><input type="email" required inputmode="email" autocomplete="email" placeholder="Your work email" aria-label="Work email"><button class="btn p">Show my plan</button></form>
+          <p class="pfine">We'll email a copy. No spam.</p><button class="qback" data-skip>Skip, just show it</button></div>`;
+        setTimeout(() => $("input", st).focus({ preventScroll: true }), 50);
+        $(".pmail", st).onsubmit = e => { e.preventDefault(); const email = $("input", st).value.trim(); remember("mv_email_addr", email);
+          lead("check", { email, source: C.kind + "_check", group: g[0], answers: ans.join(" / ") }); document.dispatchEvent(new Event("mv:email")); done(email); };
+        $("[data-skip]", st).onclick = () => { track("check_email_skip"); done(); }; };
       const docText = () => C.doc.map(r => `${r[1]}: ${$(`.dr[data-k="${r[0]}"] b`, doc).textContent}`).join("\n");
-      const done = () => { mark(2);
+      const done = (email) => { mark(2);
         const lv = sc <= 1 ? "Getting started" : sc <= 3 ? "Using AI in pockets" : "Ready to scale";
         const r = REC[g[0]] || REC.Operations, pickR = sc <= 1 ? [r[0], r[1]] : [r[1], r[2]];
         const ent = C.kind === "ent";
@@ -180,18 +191,19 @@ const LEAD_WEBHOOK = "";
         track("check_complete", { group: g[0], level: lv }); remember("mv_check", { group: g[0], level: lv });
         st.innerHTML = `<div class="pop plres"><div class="tchead"><span class="tcchip">${g[0]}</span><span>${lv}</span></div>
           <h3>Your ${ent ? "pilot" : "department"} plan is ready</h3>
-          <p>${ent ? "Next: a 30-minute call to pick the workflow and set the baseline." : "Next: a 30-minute call with the head of department."}</p>
+          <p>${email ? "A copy is on its way to " + email + ". " : ""}${ent ? "Next: a 30-minute call to pick the workflow and set the baseline." : "Next: a 30-minute call with the head of department."}</p>
           <div class="plbtns"><a class="btn p" data-ev="check_plan_click" href="#enquire" data-plan>${C.plan}</a><a class="btn o" data-ev="plan_share" href="#" data-share>${C.share}</a></div>
           <div class="plfree"><span class="pl">Free to try</span>
             ${C.free.map(f => `<a data-gate-link data-gate-title="${f[0]}" ${f[2] ? `data-after="#enquire" data-interest="${f[2]}"` : ""} href="${f[1]}"${f[1].startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${f[0]} →</a>`).join("")}
             <span class="pl" style="margin-top:6px">${ent ? "Courses this team would take" : "Courses this group would take"}</span>
-            <div class="crs">${pickR.map(c => `<a href="${M}/${c[1]}" target="_blank" rel="noopener">${c[0]} <small>· ${c[2]} ↗</small></a>`).join("")}</div>
+            <div class="crs">${pickR.map(c => `<a data-gate-link data-gate-title="${c[0]}" href="${M}/${c[1]}" target="_blank" rel="noopener">${c[0]} <small>· ${c[2]} ↗</small></a>`).join("")}</div>
           </div>
           <button class="qback">↺ Start again</button></div>`;
         $("[data-plan]", st).onclick = e => { e.preventDefault();
           presetForm({ Interest: C.interest, [ent ? "Team" : "Group"]: g[0], "Check result": `${g[0]} · ${lv} · ${ans.join(" / ")}` });
           $("#enquire").scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(() => $("form.enquiry [name=Name]")?.focus({ preventScroll: true }), 600); };
-        $("[data-share]", st).onclick = e => { e.preventDefault(); track("plan_share_send");
+        $("[data-share]", st).onclick = e => { e.preventDefault(); openGate(C.share, () => share(), "Your email, so we can copy you on the plan."); };
+        const share = () => { track("plan_share_send");
           const subj = `${C.doctitle} for ${g[0]} – MASSIVUE Academy`;
           const body = `Hi,\n\nI ran MASSIVUE Academy's free ${ent ? "team" : "department"} check. Here is the draft plan:\n\n${docText()}\n\nDetails: ${location.origin + location.pathname}\n\nWorth a 30-minute call?`;
           location.href = `mailto:?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`; };
@@ -204,27 +216,63 @@ const LEAD_WEBHOOK = "";
 
     // ask my employer to fund this
     document.addEventListener("click", e => { const a = e.target.closest("[data-employer]"); if (!a) return; e.preventDefault();
-      let c = []; try { c = JSON.parse(localStorage.getItem("mv_path") || "[]"); } catch (x) {}
+      openGate("Ask my employer to fund this", employerMail, "Your email, so we can send you the course details too."); });
+    const employerMail = () => { let c = []; try { c = JSON.parse(localStorage.getItem("mv_path") || "[]"); } catch (x) {}
       const list = c.length ? "\n\nCourses I'd start with:\n" + c.map(x => "- " + x).join("\n") : "";
       const body = `Hi,\n\nI'd like to build applied AI / sustainability skills with MASSIVUE Academy: short courses (about 80 minutes each), a real-world capstone, and a badge per course.${list}\n\nCourse details: ${location.origin}/catalogue.html\n\nWould the company be able to fund this?`;
-      track("employer_ask_send"); location.href = `mailto:?subject=${encodeURIComponent("Course request – MASSIVUE Academy")}&body=${encodeURIComponent(body)}`; });
+      track("employer_ask_send"); location.href = `mailto:?subject=${encodeURIComponent("Course request – MASSIVUE Academy")}&body=${encodeURIComponent(body)}`; };
+
+
+    // two-step enquiry form: email first (saved as a lead straight away), then the rest
+    $$("form.enquiry").forEach(f => {
+      const em = $("[name=Email]", f), k = knownEmail(); if (k && !em.value) em.value = k;
+      if (k) return;
+      f.classList.add("step1");
+      const nx = document.createElement("button"); nx.type = "button"; nx.className = "btn p full nx"; nx.textContent = "Continue →";
+      em.closest("label").after(nx);
+      nx.onclick = () => { const v = em.value.trim(); if (!/^\S+@\S+\.\S+$/.test(v)) { em.classList.add("err"); em.focus(); return; }
+        remember("mv_email_addr", v); lead("enquiry_start", { email: v, source: f.dataset.subject }); document.dispatchEvent(new Event("mv:email"));
+        f.classList.remove("step1"); nx.remove(); $("[name=Name]", f).focus(); };
+    });
+
+    // comparison: on phones show us vs one option at a time
+    $$(".cmpw").forEach(w => { const t = $("table", w), hs = $$("thead th", t).slice(2).map(x => x.textContent); if (!hs.length) return;
+      const bar = document.createElement("div"); bar.className = "cmpsw"; bar.innerHTML = hs.map((h, i) => `<button type="button" data-i="${i}">vs ${h}</button>`).join("");
+      w.before(bar); const set = i => { t.dataset.show = i; $$("button", bar).forEach((b, j) => b.classList.toggle("on", j === i)); };
+      $$("button", bar).forEach(b => b.onclick = () => set(+b.dataset.i)); set(0); });
+
+    // phones: header hides on scroll down, tabs stay; bottom bar = the free magnet until we have an email, then the main action
+    const bar = $(".mbar"), hero = $(".hero5"), body = document.body;
+    let lastY = scrollY;
+    const busyEls = ["#check", "#enquire", "#insights", "#path", "footer", ".pfcap"].map(x => $(x)).filter(Boolean);
+    const paint = () => { if (!bar) return; const has = !!knownEmail(); bar.classList.toggle("known", has); };
+    document.addEventListener("mv:email", paint); paint();
+    addEventListener("scroll", () => {
+      const y = scrollY, down = y > lastY + 4, up = y < lastY - 4;
+      if (innerWidth <= 900) { if (down && y > 140) body.classList.add("navhid"); else if (up) body.classList.remove("navhid"); }
+      lastY = y;
+      if (!bar || !hero) return;
+      const past = hero.getBoundingClientRect().bottom < 0;
+      const busy = busyEls.some(el => { const r = el.getBoundingClientRect(); return r.top < innerHeight * .8 && r.bottom > innerHeight * .2; });
+      bar.classList.toggle("show", past && !busy);
+    }, { passive: true });
 
     // sticky tabs: highlight the section on screen
     const tb = $(".tabs5");
     if (tb) { const ls = $$("a", tb).map(a => [a, $(a.getAttribute("href").split("#")[1] ? "#" + a.getAttribute("href").split("#")[1] : "body")]).filter(x => x[1]);
-      const on = () => { let cur = null; ls.forEach(([a, s]) => { if (s.getBoundingClientRect().top < innerHeight * .4) cur = a; }); ls.forEach(([a]) => a.classList.toggle("on", a === cur)); };
+      const on = () => { let cur = null, best = -1e9; ls.forEach(([a, s]) => { const t = s.getBoundingClientRect().top; if (t < innerHeight * .4 && t > best) { best = t; cur = a; } }); ls.forEach(([a]) => a.classList.toggle("on", a === cur)); };
       addEventListener("scroll", on, { passive: true }); on(); }
 
     // catalogue page
     if ($("#catGrid") && typeof COURSES !== "undefined") {
-      const p = new URLSearchParams(location.search); const f = { area: p.get("area") || "", level: p.get("level") || "", type: "c", role: p.get("role") || "" };
+      const p = new URLSearchParams(location.search); const f = { area: p.get("area") || "", level: p.get("level") || "", type: p.get("type") === "x" ? "x" : "c", role: p.get("role") || "" };
       const setOn = (id, v) => $$(`#${id} button`).forEach(b => b.classList.toggle("on", b.dataset.v === v));
       const draw = () => {
         const src = f.type === "c" ? COURSES : (typeof CERTS !== "undefined" ? CERTS : []);
         let list = src.filter(c => (!f.area || c.area === f.area) && (!f.level || c.level === f.level));
         if (f.role && f.type === "c") { const r = list.filter(c => (c.roles || []).includes(f.role)); if (r.length) list = r; }
         $("#catCount").textContent = `${list.length} ${f.type === "c" ? "courses" : "certifications"}${f.role ? " matched to your answers" : ""}`;
-        $("#catGrid").innerHTML = list.map(c => `<a class="catc" href="${c.url}" target="_blank" rel="noopener"><small>${c.area === "Standalone" ? "Product & Strategy" : c.area}</small><b>${c.name}</b><span>${c.level || ""}${c.mins ? " · " + c.mins + " min" : ""}</span><i>View ↗</i></a>`).join("") || `<p class="sub">Nothing matches. Try another filter.</p>`;
+        $("#catGrid").innerHTML = list.map(c => `<a class="catc" data-gate-link data-gate-title="${c.name}" href="${c.url}" target="_blank" rel="noopener"><small>${c.area === "Standalone" ? "Product & Strategy" : c.area}</small><b>${c.name}</b><span>${c.level || ""}${c.mins ? " · " + c.mins + " min" : ""}</span><i>View ↗</i></a>`).join("") || `<p class="sub">Nothing matches. Try another filter.</p>`;
       };
       [["fArea", "area"], ["fLevel", "level"], ["fType", "type"]].forEach(([id, k]) => { setOn(id, f[k]); $$(`#${id} button`).forEach(b => b.onclick = () => { f[k] = b.dataset.v; if (k !== "type") f.role = ""; setOn(id, f[k]); draw(); }); });
       draw();
@@ -262,7 +310,7 @@ const LEAD_WEBHOOK = "";
     try { localStorage.setItem("mv_path", JSON.stringify(list.slice(0, 3).map(c => c.name))); } catch (x) {}
     const q = new URLSearchParams(); if (area !== "any") q.set("area", area); q.set("level", level); q.set("role", role);
     return `<div class="qres pop"><div class="qbar"><i style="width:100%"></i></div><span class="badge">Your starting level: ${level}</span><div class="big">${list.length}</div><p>courses match your answers. Start with one of these:</p>
-      <div class="list">${list.slice(0, 3).map(c => `<a href="${c.url}" target="_blank" rel="noopener">${c.name}<span>${c.level} · ${c.mins} min ↗</span></a>`).join("")}</div>
+      <div class="list">${list.slice(0, 3).map(c => `<a data-gate-link data-gate-title="${c.name}" href="${c.url}" target="_blank" rel="noopener">${c.name}<span>${c.level} · ${c.mins} min ↗</span></a>`).join("")}</div>
       <div class="qacts"><a class="btn p" data-gate-link data-gate-title="See all ${list.length} matching courses" href="catalogue.html?${q}">See all ${list.length} matching courses →</a><a class="btn o" data-employer href="#">Ask my employer to fund this</a></div>
       <div class="qfree"><span class="pl" style="width:100%">Free to try</span><a data-gate-link data-gate-title="Watch a course intro" href="${M}/courses/ai-for-non-tech-professionals" target="_blank" rel="noopener">Watch a course intro ↗</a><a data-gate-link data-gate-title="AI maturity assessment" href="${M}/assessment" target="_blank" rel="noopener">AI maturity assessment (15 questions) ↗</a></div>
       <button class="qback" data-again>↺ Retake</button></div>`;

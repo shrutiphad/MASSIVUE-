@@ -306,3 +306,89 @@
   footer .base{margin-top:16px}
 }
 .lg5 .lgo{width:auto!important;min-width:0!important;flex:none!important;margin:0!important}.lg5>*{min-width:0}
+
+/* ===== v5.1 — lead capture + mobile pass ===== */
+/* check: email step */
+.pmail{display:flex;gap:8px;margin-top:4px}
+.pmail input{flex:1;min-width:0;font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;background:var(--bg);color:var(--navy)}
+.pmail input:focus{outline:0;border-color:var(--blue2);background:#fff}
+.pfine{font-size:.8rem;color:var(--mut);margin-top:8px}
+/* two-step form */
+.enquiry.step1 label:not(:has([name=Email])),.enquiry.step1>button:not(.nx),.enquiry.step1 .ok,.enquiry.step1 .mailfb{display:none!important}
+.enquiry.step1 label:has([name=Email]){grid-column:1/-1}
+.enquiry .nx{grid-column:1/-1}
+/* capture rows */
+.pfcap{display:grid;grid-template-columns:1fr 1.1fr;gap:18px;align-items:center;margin-top:30px;padding:18px 20px;border-radius:16px;background:rgba(143,213,255,.08);border:1px solid rgba(143,213,255,.25)}
+.pfcap b{display:block;color:#fff}.pfcap span{font-size:.86rem}
+.pfcap form.nl,.cmpcap form.nl{display:flex;gap:8px}
+.pfcap input,.cmpcap input{flex:1;min-width:0;font:inherit;border-radius:999px;padding:12px 16px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff}
+.pfcap input::placeholder{color:#9FB2C5}
+.pfcap .nlok,.pfcap .nlerr{color:#fff;font-size:.86rem;margin-top:6px}
+.cmpcap{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;padding:14px 16px;border:1px dashed #B9CBDD;border-radius:14px}
+.cmpcap>span{font-weight:700;color:var(--navy)}
+.cmpcap .nlr{flex:0 1 420px}
+.cmpcap input{border-color:var(--line);background:#fff;color:var(--navy)}
+.cmpcap .nlok,.cmpcap .nlerr{font-size:.86rem;color:var(--blue);margin-top:6px}
+.cmpsw{display:none}
+/* bottom bar */
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;transform:translateY(160%);transition:transform .3s;max-width:560px;margin:0 auto}
+.mbar.show{transform:none}
+.mbar>div{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--navy);color:#fff;border-radius:16px;padding:9px 9px 9px 16px;box-shadow:0 16px 36px -14px rgba(14,31,47,.7);font-weight:700;font-size:.92rem}
+.mbar small{display:block;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sky);font-weight:800}
+.mbar .btn{padding:11px 18px;min-height:44px}
+.mbar .mb2{display:none}.mbar.known .mb1{display:none}.mbar.known .mb2{display:flex}
+/* header hide (phones) */
+.nav{transition:transform .25s}
+@media (max-width:900px){
+  .navhid .nav{transform:translateY(-100%)}
+  .navhid .tabs5{top:0}
+  .tabs5{transition:top .25s}
+  .tabs5 a{min-height:44px;display:flex;align-items:center;justify-content:center}
+  /* hero order on phones: headline → check → free link → button → numbers */
+  .hero5 .h5l{display:contents}
+  .hero5 .h5grid{gap:0}
+  .hero5 .h5l>.kick{order:1}.hero5 .h5l>h1{order:2}.hero5 .h5l>.lead{order:3}.hero5 .h5l>.ticks5{order:4}
+  .hero5 .h5r{order:5;margin-top:18px}
+  .hero5 .h5l>.freelink5{order:6;margin-top:14px;justify-self:start}
+  .hero5 .h5l>.btns{order:7;margin-top:14px}
+  .hero5 .h5l>.slim{order:8}
+  .hero5 h1{font-size:1.8rem;max-width:none}
+  .hero5 .lead{font-size:.95rem}
+  .ticks5{margin-top:10px;gap:4px 12px;font-size:.82rem}
+  .home5 h1{font-size:1.8rem}
+  .audp b{font-size:1.02rem}.audp span{font-size:.86rem}
+  /* bigger touch targets */
+  .plfree a{display:block;padding:9px 0;border-bottom:1px solid var(--line)}
+  .plfree .crs a{padding:9px 0}
+  .qback{padding:10px 0;min-height:44px}
+  .opts{grid-template-columns:1fr 1fr;gap:8px}.opts button{padding:12px;font-size:.88rem;min-height:48px}
+  .tcg button{min-height:48px}
+  .freelink5{padding:6px 0}
+  .pmail{flex-direction:column}.pmail .btn{width:100%}
+  /* readable text */
+  .dr small,.tkr small,.sylg small{font-size:.72rem}
+  .pfnums span{font-size:.78rem}
+  /* comparison: us vs one option, as a real table */
+  .cmpsw{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto}
+  .cmpsw button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 12px;font-weight:700;font-size:.84rem;color:var(--mut);white-space:nowrap;min-height:44px}
+  .cmpsw button.on{border-color:var(--blue);color:var(--blue);background:var(--soft)}
+  .cmp,.cmp thead,.cmp tbody,.cmp tr,.cmp th,.cmp td{all:revert}
+  .cmp{width:100%;border-collapse:collapse;font-size:.88rem}
+  .cmp th,.cmp td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  .cmp thead th{font-size:.76rem;color:var(--mut)}
+  .cmp thead .us{background:var(--blue);color:#fff;border-radius:8px 8px 0 0}
+  .cmp tbody th{color:var(--navy);font-weight:700;width:28%;font-size:.84rem}
+  .cmp td.us{background:var(--soft);color:var(--navy);font-weight:600}
+  .cmp td:before{content:none!important}
+  .cmp[data-show="0"] tr>*:nth-child(4),.cmp[data-show="1"] tr>*:nth-child(3){display:none}
+  .cmpcap{flex-direction:column;align-items:stretch}
+  .pfcap{grid-template-columns:1fr;padding:16px}
+  .pfcap form.nl,.cmpcap form.nl{flex-direction:column}.pfcap .btn,.cmpcap .btn{width:100%}
+  /* gate as a bottom sheet */
+  #gmodal{place-items:end center;padding:0}
+  #gmodal .mbox{width:100%;max-width:none;border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));animation:sheet .25s ease}
+  body:has(.mbar.show) footer{padding-bottom:90px}
+}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+@media (min-width:901px){.mbar{left:auto;right:24px;bottom:24px;max-width:420px}}
+@media (max-width:900px){.cmpsw{overflow:visible}.cmpsw button{white-space:normal;line-height:1.2;padding:8px 10px;font-size:.8rem}}
