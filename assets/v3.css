@@ -392,3 +392,12 @@ body.noscroll{overflow:hidden}
   .row3.free>*:nth-child(n+4){display:none}
   .freewrap{margin:0;padding:0}
 }
+/* v3.6 footer newsletter */
+footer .news{max-width:320px}
+footer .news p{font-size:.86rem;margin-bottom:10px}
+.nl{display:flex;gap:6px}
+.nl input{flex:1;min-width:0;font:inherit;font-size:.9rem;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:10px 14px}
+.nl input::placeholder{color:#8FA3B7}.nl input:focus{outline:0;border-color:var(--sky)}
+.nl .btn{padding:10px 16px}
+.nlok{color:var(--sky);font-weight:700}
+@media (max-width:900px){footer .news{max-width:none;width:100%}}

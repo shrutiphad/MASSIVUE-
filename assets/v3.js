@@ -30,7 +30,7 @@
         const certs = (typeof CERTS !== "undefined" ? CERTS : []).filter(c => c.area === area).slice(0, 4);
         $(".mbody", md).innerHTML = `<h3>${name}</h3><div class="meta">${meta}</div><h4>Popular courses</h4><div class="cl">${pick.slice(0, 5).map(c => `<a href="${c.url}" target="_blank" rel="noopener">${c.name}<span>${c.level === "Standalone" ? c.mins + " min" : c.level}</span></a>`).join("")}</div>
           ${certs.length ? `<h4>Certifications you can earn</h4><div class="ce">${certs.map(c => `<a href="${c.url}" target="_blank" rel="noopener">${c.name}</a>`).join("")}</div>` : ""}
-          <div class="btns"><a class="btn p" href="catalogue.html?area=${encodeURIComponent(area)}">See all ${cs.length} courses</a><a class="btn o" href="/#path" data-close>Find my path</a></div>`;
+          <div class="btns"><a class="btn p" data-gate-link data-gate-title="See all ${cs.length} ${name} courses" href="catalogue.html?area=${encodeURIComponent(area)}">See all ${cs.length} courses</a><a class="btn o" href="/#path" data-close>Find my path</a></div>`;
         md.hidden = false; document.body.classList.add("noscroll");
       };
       const close = () => { md.hidden = true; document.body.classList.remove("noscroll"); };
@@ -46,9 +46,10 @@
       let dest = null;
       const close = () => { gm.hidden = true; document.body.classList.remove("noscroll"); };
       document.addEventListener("click", e => {
-        const a = e.target.closest("[data-gate] a"); if (!a) return;
+        const a = e.target.closest("[data-gate] a, a[data-gate-link]"); if (!a) return;
         e.preventDefault(); dest = { href: a.getAttribute("href"), blank: a.target === "_blank" };
-        $("#gtitle", gm).textContent = a.querySelector("h3")?.textContent || "Continue";
+        const pm = $("#pmodal"); if (pm) pm.hidden = true;
+        $("#gtitle", gm).textContent = a.dataset.gateTitle || a.querySelector("h3")?.textContent || "Continue";
         gm.hidden = false; document.body.classList.add("noscroll"); setTimeout(() => $("input", gm).focus(), 50);
       });
       gm.addEventListener("click", e => { if (e.target === gm || e.target.closest(".mx")) close(); });
@@ -58,6 +59,8 @@
         if (dest.blank) window.open(dest.href, "_blank", "noopener"); else location.href = dest.href;
       });
     }
+    // footer newsletter (saved in this browser until a mailing tool is connected)
+    $$("form.nl").forEach(f => f.addEventListener("submit", e => { e.preventDefault(); try { localStorage.setItem("mv_newsletter", $("input", f).value); } catch (x) {} f.hidden = true; f.parentElement.querySelector(".nlok").hidden = false; }));
     // number counters
     $$("[data-count]").forEach(el => { const end = +el.dataset.count, suf = el.dataset.suffix || ""; if (!end) return; const o = new IntersectionObserver(e => { if (!e[0].isIntersecting) return; o.disconnect(); let t0; const st = t => { t0 ??= t; const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(end * k).toLocaleString("en-US") + suf; if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); }, { threshold: .6 }); o.observe(el); });
     // steps light up one after another, on loop, when visible
