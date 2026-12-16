@@ -1,1 +1,10 @@
-{ "redirects": [ { "source": "/academy", "destination": "/", "permanent": false } ] }
+{
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/academy", "destination": "/", "permanent": false },
+    { "source": "/academy/", "destination": "/", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [ { "key": "X-Robots-Tag", "value": "noindex" } ] }
+  ]
+}
