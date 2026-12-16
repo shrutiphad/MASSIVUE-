@@ -156,3 +156,30 @@
   .mcta span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
 @media (max-width:900px){footer .base a{display:inline-block;padding:12px 0}}
+
+/* ---------- phone only: lighter sections (laptop unchanged) ---------- */
+@media (max-width:900px){
+  /* Backed by: one light-blue line; MASSIVUE, Consulting, Protum in navy; light underline */
+  .bk4 a,.bk4 .mv{color:var(--navy);font-weight:500}
+  .bk4 a{text-decoration-thickness:1px;text-decoration-color:rgba(14,31,47,.3);text-underline-offset:2px}
+  /* Why MASSIVUE: statement + awards only */
+  .w4chain{display:none}
+  .w4aw{margin-top:22px}
+  /* comparison: one card per row, no cramped table */
+  .cmp4 table,.cmp4 tbody,.cmp4 tr,.cmp4 th,.cmp4 td{display:block;width:auto!important}
+  .cmp4 thead{display:none}
+  .cmp4 tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  .cmp4 tr:last-child{border-bottom:0}
+  .cmp4 tbody th{padding:0 0 4px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue2);border:0}
+  .cmp4 td{border:0;padding:0;font-size:.8rem;color:var(--mut)}
+  .cmp4 td.us{background:none;color:var(--navy);font-weight:700;font-size:.92rem;margin-bottom:2px}
+  .cmp4 td:not(.us){display:inline;font-size:.76rem}
+  .cmp4 td:not(.us):before{content:attr(data-l) ": ";font-weight:600}
+  .cmp4 td:nth-child(3):after{content:"  ·  "}
+  /* newsletter: less crowded */
+  .nw4 .sub{display:none}
+  .nlone ul{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:.84rem;margin:8px 0 12px}
+  .nw4r .ar4:not(.ft):nth-of-type(n+3){display:none}
+  /* Q&A: no quick answers on phones */
+  .obs4{display:none}
+}
