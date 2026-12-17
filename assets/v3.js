@@ -99,7 +99,7 @@
         const ready = `<a class="btn ${ent ? "o" : "p"}" data-gate-link data-gate-title="Free readiness check" href="${M}/assessment" target="_blank" rel="noopener">Take the free readiness check</a>`;
         st.innerHTML = `<div class="pop tcres"><div class="tchead"><span class="tcchip">${g[0]}</span><span>${lv}</span></div><h3>Recommended for your ${ent ? "team" : g[0].toLowerCase()}</h3>
           <div class="tcrec">${pickR.map(c => `<a href="${M}/${c[1]}" target="_blank" rel="noopener"><small>${c[2]}</small><b>${c[0]}</b><i>↗</i></a>`).join("")}</div>
-          <div class="tcbtns"><a class="btn p" href="${location.pathname}#enquire">Book a 30-minute call</a></div>${again}</div>`;
+          <div class="tcbtns"><a class="btn p" href="${location.pathname}#enquire">Book a call</a></div>${again}</div>`;
         $(".qback", st).onclick = pick; };
       pick();
     });
