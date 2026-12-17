@@ -1,0 +1,3 @@
+import Catalogue from "./Catalogue";
+export const metadata = { title: "All courses | MASSIVUE Academy", description: "Search MASSIVUE Academy's 32 AI and sustainability micro-credentials by role, subject and level." };
+export default function Page() { return <Catalogue />; }

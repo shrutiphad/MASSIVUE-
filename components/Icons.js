@@ -1,0 +1,13 @@
+const P = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", viewBox: "0 0 24 24", "aria-hidden": true };
+export const IBadge = () => <svg {...P}><circle cx="12" cy="9" r="5.5" /><path d="m9 13.6-1.5 7 4.5-2.5 4.5 2.5-1.5-7" /></svg>;
+export const ILive = () => <svg {...P}><rect x="3" y="5" width="18" height="12" rx="2.5" /><path d="M8 21h8M12 17v4" /><path d="m10.5 9 4 2-4 2z" /></svg>;
+export const ITeam = () => <svg {...P}><circle cx="9" cy="8" r="3.2" /><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5" /><circle cx="17" cy="9" r="2.4" /><path d="M15.5 14.3c2.4.1 4.2 1.7 4.8 4.4" /></svg>;
+export const ICap = () => <svg {...P}><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z" /><path d="M6.5 11v4.5c1.6 1.6 3.4 2.3 5.5 2.3s3.9-.7 5.5-2.3V11" /><path d="M21.5 9v5" /></svg>;
+export const ICheck = () => <svg {...P}><circle cx="12" cy="12" r="9" /><path d="m8.5 12.2 2.4 2.3 4.6-4.8" /></svg>;
+export const ITrophy = () => <svg {...P}><path d="M8 4h8v5a4 4 0 0 1-8 0z" /><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4" /><path d="M12 13v3.5M9 20h6" /></svg>;
+export const ITool = () => <svg {...P}><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3z" /><path d="M14.5 6.5 17 4l3 3-2.5 2.5" /></svg>;
+export const IChart = () => <svg {...P}><path d="M4 19.5h16" /><path d="M7 16v-4M11.5 16V8M16 16v-6.5" /></svg>;
+export const IBook = () => <svg {...P}><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5z" /><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5-.7 1.5-1.5z" /></svg>;
+export const IShield = () => <svg {...P}><path d="M12 3.5 19 6v5.5c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6z" /><path d="m9 12 2 2 4-4" /></svg>;
+export const ISearch = () => <svg {...P}><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></svg>;
+export const IArrow = () => <svg {...P} width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
