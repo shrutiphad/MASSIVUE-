@@ -32,7 +32,7 @@ export default function Enterprises() {
         </Stagger>
       </div></section>
 
-      <Proof title="Built by the consultants who run AI transformation for banks, insurers and manufacturers." />
+      <Proof />
 
       <section className="sec" id="how"><div className="wrap">
         <Reveal className="head"><h2>Start with one team. <span className="it">Expand when it works.</span></h2><p>Most teams already have AI licences. We close the gap between having the tools and using them well.</p></Reveal>
