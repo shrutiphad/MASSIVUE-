@@ -245,3 +245,21 @@ section[data-bg="s"] .tap6{background:#fff}
 .dd a:hover{background:#fff!important;border-left-color:var(--blue2)}
 .dd a:hover b{color:var(--blue)!important}
 @media (max-width:900px){.dd{min-width:0!important;box-shadow:none!important}.dd a{padding:10px!important}}
+
+/* ===== 17 Dec: newsletter as one small card ===== */
+.nl8{padding:28px 0}
+.nl8c{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:18px;background:#fff;border:1.5px solid #CFE0F0;border-radius:16px;padding:14px 16px 14px 20px;box-shadow:0 10px 26px -20px rgba(14,31,47,.4)}
+.nl8t{flex:1;min-width:0}
+.nl8t b{display:block;color:var(--navy);font-size:1rem}
+.nl8t span{font-size:.84rem;color:var(--mut)}
+.nl8c .nlr{flex:0 1 380px}
+.nl8c form.nl{display:flex;gap:8px}
+.nl8c input{flex:1;min-width:0;font:inherit;border:1.5px solid var(--line);border-radius:999px;padding:10px 14px;background:var(--bg)}
+.nl8c .btn{padding:10px 18px}
+.nl8c .nlok{font-size:.86rem;color:var(--blue);margin-top:4px}
+@media (max-width:900px){
+  .nl8{padding:20px 0}
+  .nl8c{flex-direction:column;align-items:stretch;gap:10px;padding:14px}
+  .nl8c .nlr{flex:none}
+  .nl8c form.nl{flex-direction:column}.nl8c .btn{width:100%}
+}
