@@ -1,16 +1,17 @@
 import Link from "next/link";
 import { Reveal, Stagger, Btn, BrowseBtn, Faq, Newsletter } from "../components/ui";
 import { Proof } from "../components/Sections";
-import { ISpark, ILeaf, ICube, IFlag, ICompass, ILock, IBook, ILive, ITeam, ICap, IBadge, ITool, ICheck } from "../components/Icons";
+import StackStory from "../components/StackStory";
+import { ISpark, ILeaf, ICube, IFlag, ICompass, ILock, IBook, ILive, ITeam, ICap } from "../components/Icons";
 import { CAL, TEST } from "../lib/site";
 
 const THEMES = [
-  ["AI & Digital Transformation", ISpark, "#1E4E9C", "#E1EAF7"],
+  ["AI & Digital Transformation", ISpark, "#0E2A47", "#E3E9F1"],
   ["Sustainability & Green Finance", ILeaf, "#2F8559", "#E2F1E8"],
-  ["Product Leadership", ICube, "#6650D0", "#ECE8FF"],
+  ["Product Leadership", ICube, "#1F6FA8", "#E3F0F9"],
   ["Program & Delivery Excellence", IFlag, "#D65A3A", "#FDE7E0"],
   ["High Performance & Leadership", ICompass, "#C2811F", "#FFF1DA"],
-  ["Cybersecurity & DevSecOps", ILock, "#0A2148", "#E3E8F1"],
+  ["Cybersecurity & DevSecOps", ILock, "#4A5B70", "#E9EDF2"],
 ];
 
 export default function Home() {
@@ -21,25 +22,11 @@ export default function Home() {
         <Reveal><h1><span className="l1">We train people to use</span> <span className="l2">AI in the work they already do.</span></h1></Reveal>
         <Reveal delay={0.08}><p className="lead">Short courses, real projects, verified badges.</p></Reveal>
         <Reveal delay={0.14} className="ctas"><Btn href={TEST}>Take the free AI fluency test</Btn></Reveal>
-        <Reveal delay={0.24} className="howbox">
-          <span className="hrow">
-            <span className="hb"><i style={{ background: "#2F8559" }}><IBook /></i>Learn</span>
-            <span className="op">+</span>
-            <span className="hb"><i style={{ background: "#D65A3A" }}><ITool /></i>Capstone project</span>
-            <span className="op">=</span>
-            <span className="hb"><i style={{ background: "#C2811F" }}><IBadge /></i>Verified badge</span>
-          </span>
-          <span className="brk" />
-          <span className="hrow">
-            <span className="hb"><i style={{ background: "#C2811F" }}><IBadge /></i>2–4 badges</span>
-            <span className="op">=</span>
-            <span className="hb"><i style={{ background: "#0A2148" }}><ICheck /></i>Certification</span>
-          </span>
-        </Reveal>
       </div></section>
 
-      {/* 2 · CREDIBILITY */}
+      {/* 2 · NUMBERS + HOW BADGES STACK */}
       <Proof />
+      <StackStory />
 
       {/* 3 · WHAT WE TEACH */}
       <section className="sec" id="learn"><div className="wrap">
@@ -64,24 +51,23 @@ export default function Home() {
       </div></section>
 
       {/* 5 · FOR ORGANISATIONS */}
-      <section className="sec ink" id="organisations"><div className="wrap">
+      <section className="sec navy" id="organisations"><div className="wrap">
         <Reveal className="head c"><h2>For organisations</h2></Reveal>
-        <Stagger className="orgs">
-          <div className="org">
-            <span className="tag" style={{ background: "rgba(143,182,255,.16)", color: "#C7D9FF" }}><ITeam /> Startups and enterprises</span>
+        <Stagger className="ocards">
+          <Link className="ocard" href="/academy/enterprises">
+            <span className="oi"><ITeam /></span>
+            <span className="ot">Startups and enterprises</span>
             <h3>Upskill your teams to do better work, faster.</h3>
             <p>For non-technical teams in operations, sales, HR and finance, on the tools you already pay for.</p>
-            <Link className="lnk" href="/academy/enterprises" style={{ marginTop: "auto", paddingTop: 20 }}>See how it works →</Link>
-          </div>
-          <div className="org">
-            <span className="tag" style={{ background: "rgba(166,150,255,.18)", color: "#D9D2FF" }}><ICap /> Universities and colleges</span>
-            <h3>Upskill your faculty. Strengthen your curriculum.</h3>
-            <div className="two">
-              <div><b>For faculty</b><span>Hands-on sessions on what AI is and how to use it well.</span></div>
-              <div><b>For students</b><span>Courses that fit your curriculum, each with a hands-on industry project.</span></div>
-            </div>
-            <Link className="lnk" href="/academy/universities">See how it works →</Link>
-          </div>
+            <span className="og">See how it works →</span>
+          </Link>
+          <Link className="ocard" href="/academy/universities">
+            <span className="oi"><ICap /></span>
+            <span className="ot">Universities and colleges</span>
+            <h3>Upskill your faculty. Give your students real industry projects.</h3>
+            <p>Practical AI sessions for faculty, and courses that fit your curriculum for students.</p>
+            <span className="og">See how it works →</span>
+          </Link>
         </Stagger>
         <Reveal className="callrow"><Btn kind="w" href={CAL + "home-organisations"}>Book a call</Btn></Reveal>
       </div></section>
