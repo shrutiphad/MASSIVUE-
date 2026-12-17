@@ -344,3 +344,27 @@ section[data-bg="s"] .tap6{background:#fff}
   .rl8 select{min-height:44px}
   .tcsteps li{font-size:.76rem!important}
 }
+
+/* ===== 17 Dec 12:42 — hero cards: one point pops, the rest soften ===== */
+.pop7{display:flex!important;flex-direction:column;padding:24px 26px}
+.pop7 .lvk{margin-bottom:14px}
+.p7l{display:grid;gap:10px}
+.p7{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;color:#C9D8E6;font-weight:600;font-size:1rem;transform-origin:left center;
+  opacity:.45;filter:blur(1.2px);transform:scale(.97);transition:transform .45s ease,opacity .45s ease,filter .45s ease,background .45s ease,box-shadow .45s ease}
+.p7 i{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.8rem;font-weight:800;background:rgba(143,213,255,.18);color:var(--sky)}
+.p7.on{opacity:1;filter:none;transform:scale(1.06);color:#fff;font-size:1.06rem;background:linear-gradient(90deg,rgba(143,213,255,.20),rgba(143,213,255,.06));box-shadow:0 10px 26px -14px rgba(0,0,0,.6)}
+.p7.on i{background:var(--sky);color:var(--navy)}
+@media (prefers-reduced-motion:reduce){.p7{opacity:1;filter:none;transform:none}}
+@media (max-width:900px){
+  .herocard.pop7{display:flex!important;padding:16px 16px 16px}
+  .p7l{gap:6px}
+  .p7{padding:9px 10px;font-size:.92rem;transform:scale(.96)}
+  .p7.on{transform:scale(1.03);font-size:.95rem}
+}
+/* call block: heading + one button */
+.lc6 h2{margin:0}
+.lcbtn small{display:none}
+.p7{opacity:.5;filter:blur(.7px)}
+.p7.on{opacity:1;filter:none}
+.p7l{padding-right:16px}
+@media (max-width:900px){.p7l{padding-right:10px}}

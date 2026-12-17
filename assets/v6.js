@@ -16,6 +16,12 @@ document.addEventListener("DOMContentLoaded", () => {
     L.forEach(b => b.addEventListener("click", () => { show(+b.dataset.i); run(); }));
     show(0); run();
   });
+  // enterprise / university hero cards: one point pops at a time
+  document.querySelectorAll(".pop7").forEach(c => {
+    const P = [...c.querySelectorAll(".p7")]; let i = 0;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setInterval(() => { P[i].classList.remove("on"); i = (i + 1) % P.length; P[i].classList.add("on"); }, 2200);
+  });
   // newsletter pop-up
   const pop = document.getElementById("nlpop"); if (!pop) return;
   const seen = () => { try { return ["mv_nlpop", "mv_newsletter", "mv_email"].some(k => localStorage.getItem(k)); } catch (x) { return true; } };
