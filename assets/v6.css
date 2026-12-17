@@ -263,3 +263,17 @@ section[data-bg="s"] .tap6{background:#fff}
   .nl8c .nlr{flex:none}
   .nl8c form.nl{flex-direction:column}.nl8c .btn{width:100%}
 }
+
+/* ===== 17 Dec 11:11 ===== */
+/* team check: 4 cards sit as a neat 2 x 2, centred */
+.tcg:has(> button:nth-child(4):last-child){grid-template-columns:1fr 1fr!important;max-width:620px;margin-left:auto;margin-right:auto}
+/* newsletter + call share one band */
+.nlb7{padding:48px 0 0!important}
+.cb7{padding-top:22px!important}
+.nlb7 .nl8c,.cb7 .lc6{max-width:900px;margin-left:auto;margin-right:auto}
+.cb7 .lc6{border:1.5px solid #CFE0F0;box-shadow:0 10px 26px -20px rgba(14,31,47,.4)}
+@media (max-width:900px){.nlb7{padding:32px 0 0!important}.cb7{padding-top:14px!important}}
+/* browse button under the enterprise levels */
+.br7{text-align:center;margin-top:20px}
+/* step cards in enterprise / university heroes: list top to bottom */
+.st7 .t7 small{letter-spacing:.06em}
