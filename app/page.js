@@ -1,8 +1,8 @@
+import Link from "next/link";
 import { Reveal, Stagger, Btn, BrowseBtn, Faq, Newsletter } from "../components/ui";
 import { Proof } from "../components/Sections";
 import StackStory from "../components/StackStory";
-import WhoFor from "../components/WhoFor";
-import { ISpark, ILeaf, ICube, IFlag, ICompass, ILock } from "../components/Icons";
+import { ISpark, ILeaf, ICube, IFlag, ICompass, ILock, IBook, ILive, ITeam, ICap } from "../components/Icons";
 import { CAL, TEST } from "../lib/site";
 
 const THEMES = [
@@ -18,32 +18,57 @@ export default function Home() {
   return (
     <>
       {/* 1 · HERO */}
-      <section className="hero paper full"><div className="wrap">
+      <section className="hero paper"><div className="wrap">
         <Reveal><h1><span className="l1">We train people to use</span> <span className="l2">AI in the work they already do.</span></h1></Reveal>
         <Reveal delay={0.08}><p className="lead">Short courses, real projects, verified badges.</p></Reveal>
         <Reveal delay={0.14} className="ctas"><Btn href={TEST}>Take the free AI fluency test</Btn></Reveal>
       </div></section>
 
-      {/* 2 · NUMBERS */}
+      {/* 2 · NUMBERS + HOW BADGES STACK */}
       <Proof />
+      <StackStory />
 
-      {/* 3 · WHAT WE TEACH (bento) */}
-      <section className="sec teach" id="learn"><div className="wrap">
+      {/* 3 · WHAT WE TEACH */}
+      <section className="sec" id="learn"><div className="wrap">
         <Reveal className="head c"><h2>What we teach</h2></Reveal>
-        <Stagger className="bento">
-          {THEMES.map(([t, I, c, bg], i) => (
-            <div className={`bx b${i + 1}`} key={t} style={{ "--c": c, "--bg": bg }}><span className="bi"><I /></span><b>{t}</b></div>
+        <Stagger className="themes">
+          {THEMES.map(([t, I, c, bg]) => (
+            <div className="th" key={t}><span className="ti" style={{ background: bg, color: c }}><I /></span><b>{t}</b></div>
           ))}
         </Stagger>
         <Reveal className="cta-row"><BrowseBtn /></Reveal>
       </div></section>
 
-      {/* 4 · HOW A COURSE BECOMES A CERTIFICATION (zigzag) */}
-      <StackStory />
+      {/* 4 · ON YOUR OWN, OR LIVE */}
+      <section className="sec band"><div className="wrap">
+        <Reveal className="head c"><h2>On your own, or live with us.</h2></Reveal>
+        <Stagger className="ways">
+          <div className="way"><span className="wi" style={{ background: "#2F8559" }}><IBook /></span><h3>Self-paced courses</h3>
+            <ul className="ul"><li>About 80 minutes per course</li><li>A project from your work, reviewed by us</li><li>Badges that stack into certifications</li></ul></div>
+          <div className="way"><span className="wi" style={{ background: "#D65A3A" }}><ILive /></span><h3>Live masterclasses and workshops</h3>
+            <ul className="ul"><li>Online or in person</li><li>Built around your real work and tools</li><li>One session or a series</li></ul></div>
+        </Stagger>
+      </div></section>
 
-      {/* 5 · WHO IS IT FOR */}
+      {/* 5 · FOR ORGANISATIONS */}
       <section className="sec navy" id="organisations"><div className="wrap">
-        <WhoFor />
+        <Reveal className="head c"><h2>For organisations</h2></Reveal>
+        <Stagger className="ocards">
+          <Link className="ocard" href="/academy/enterprises">
+            <span className="oi"><ITeam /></span>
+            <span className="ot">Startups and enterprises</span>
+            <h3>Upskill your teams to do better work, faster.</h3>
+            <p>For non-technical teams in operations, sales, HR and finance, on the tools you already pay for.</p>
+            <span className="og">See how it works →</span>
+          </Link>
+          <Link className="ocard" href="/academy/universities">
+            <span className="oi"><ICap /></span>
+            <span className="ot">Universities and colleges</span>
+            <h3>Upskill your faculty. Give your students real industry projects.</h3>
+            <p>Practical AI sessions for faculty, and courses that fit your curriculum for students.</p>
+            <span className="og">See how it works →</span>
+          </Link>
+        </Stagger>
         <Reveal className="callrow"><Btn kind="w" href={CAL + "home-organisations"}>Book a call</Btn></Reveal>
       </div></section>
 
