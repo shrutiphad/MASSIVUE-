@@ -11,3 +11,10 @@ export const IBook = () => <svg {...P}><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5
 export const IShield = () => <svg {...P}><path d="M12 3.5 19 6v5.5c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6z" /><path d="m9 12 2 2 4-4" /></svg>;
 export const ISearch = () => <svg {...P}><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></svg>;
 export const IArrow = () => <svg {...P} width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
+export const ILeaf = () => <svg {...P}><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" /><path d="M5 19 13 11" /></svg>;
+export const ISpark = () => <svg {...P}><path d="M12 3c.6 4.2 2.6 6.4 6.8 7.2-4.2.8-6.2 3-6.8 7.2-.6-4.2-2.6-6.4-6.8-7.2C9.4 9.4 11.4 7.2 12 3z" /><path d="M19 15.5c.2 1.4.9 2.1 2.3 2.4-1.4.3-2.1 1-2.3 2.4-.2-1.4-.9-2.1-2.3-2.4 1.4-.3 2.1-1 2.3-2.4z" /></svg>;
+export const ICube = () => <svg {...P}><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z" /><path d="m4 7.5 8 4.5 8-4.5M12 12v9" /></svg>;
+export const IFlag = () => <svg {...P}><path d="M5 21V4" /><path d="M5 4h11l-2 4 2 4H5" /></svg>;
+export const ICompass = () => <svg {...P}><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5z" /></svg>;
+export const ILock = () => <svg {...P}><rect x="5" y="10.5" width="14" height="10" rx="2.5" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" /></svg>;
+export const IUsers2 = ITeam;

@@ -20,11 +20,10 @@ export default function Enterprises() {
   return (
     <>
       <section className="hero paper"><div className="wrap">
-        <Crumb here="For teams" />
-        <Reveal><span className="kick"><i />For startups and enterprises</span></Reveal>
+        <Crumb here="For enterprises" />
         <Reveal delay={0.05}><h1>AI training for your teams, <span className="it">on your own tools, measured.</span></h1></Reveal>
         <Reveal delay={0.1}><p className="lead">For non-technical teams in operations, sales, HR and finance. Better, faster work with the AI tools you already pay for.</p></Reveal>
-        <Reveal delay={0.15} className="ctas"><Btn href={TEST}>Take your team's free AI fluency test</Btn><span className="cta-note">15 quick questions. See how AI-fluent your team is today.</span></Reveal>
+        <Reveal delay={0.15} className="ctas"><Btn href={TEST}>Take your team's free AI fluency test</Btn></Reveal>
         <Stagger className="offers">
           <a href="#how" className="oc"><span className="dot" style={{ background: "var(--coral)" }}><ILive /></span><h3>Live workshops on your tools</h3><p>Hands-on sessions built around your team's real work, on Copilot, ChatGPT, Claude, Gemini or your own approved tools.</p></a>
           <a href="#how" className="oc"><span className="dot" style={{ background: "var(--amber)" }}><IBadge /></span><h3>Courses by role and level</h3><p>Short self-paced courses, each with a reviewed project and a badge. Certifications for people who want proof.</p></a>
@@ -36,7 +35,7 @@ export default function Enterprises() {
       <Proof title="Built by the consultants who run AI transformation for banks, insurers and manufacturers." />
 
       <section className="sec" id="how"><div className="wrap">
-        <Reveal className="head"><span className="eyebrow">How it works</span><h2>Start with one team. <span className="it">Expand when it works.</span></h2><p>Most teams already have AI licences. We close the gap between having the tools and using them well.</p></Reveal>
+        <Reveal className="head"><h2>Start with one team. <span className="it">Expand when it works.</span></h2><p>Most teams already have AI licences. We close the gap between having the tools and using them well.</p></Reveal>
         <Stagger className="steps s4">
           <div className="st"><h3>Diagnose</h3><p>A free AI fluency check on one team, so you know where people stand.</p></div>
           <div className="st"><h3>Pilot</h3><p>10 people, one workflow, trained on your own tools: a workshop, courses, or both.</p></div>
@@ -44,7 +43,7 @@ export default function Enterprises() {
           <div className="st"><h3>Expand</h3><p>More seats and more functions, plus advisory for department heads.</p></div>
         </Stagger>
 
-        <Reveal className="head" style={{ marginTop: 80 }}><span className="eyebrow">By function</span><h2 style={{ fontSize: "clamp(1.7rem,4vw,2.5rem)" }}>What changes, team by team</h2></Reveal>
+        <Reveal className="head" style={{ marginTop: 80 }}><h2 style={{ fontSize: "clamp(1.7rem,4vw,2.5rem)" }}>What changes, team by team</h2></Reveal>
         <Reveal><Tabs labels={FN.map((f) => f[0])}>
           {FN.map(([n, w, m, c]) => (
             <div className="cards c3" key={n}>
@@ -56,7 +55,7 @@ export default function Enterprises() {
         </Tabs></Reveal>
 
         <div className="split" style={{ marginTop: 80 }}>
-          <div className="stick"><Reveal><span className="eyebrow">Levels</span><h2 style={{ fontSize: "clamp(1.7rem,4vw,2.5rem)" }}>Four levels <span className="it">for your people.</span></h2><p style={{ marginTop: 14 }}>From everyday use to leading AI across the business.</p></Reveal>
+          <div className="stick"><Reveal><h2 style={{ fontSize: "clamp(1.7rem,4vw,2.5rem)" }}>Four levels <span className="it">for your people.</span></h2><p style={{ marginTop: 14 }}>From everyday use to leading AI across the business.</p></Reveal>
             <Reveal className="card" style={{ marginTop: 24 }}><div className="ic"><IShield /></div><h3>Banks, insurers and regulated teams</h3><p>We train on the tools your IT team has approved, with clear rules on what data goes in and where a person must review the output.</p></Reveal></div>
           <Ladder>
             <Reveal className="lv"><span className="n">Level 1</span><h3>Associate</h3><p>Everyday tasks done faster and safely, with the tools your team already has.</p></Reveal>
@@ -66,16 +65,16 @@ export default function Enterprises() {
           </Ladder>
         </div>
 
-        <Reveal className="cta-row"><BrowseBtn /><span className="cta-note">See every course your teams can take.</span></Reveal>
+        <Reveal className="cta-row"><BrowseBtn /></Reveal>
       </div></section>
 
       <section className="sec ink"><div className="wrap">
-        <Reveal className="head c"><span className="eyebrow">Talk to our team</span><h2>Let's look at <span className="it">one team and one workflow.</span></h2><p style={{ color: "#C9D3E3" }}>In 30 minutes we map where AI can help, what we would measure, and what a first pilot looks like.</p></Reveal>
-        <Reveal className="callrow" style={{ marginTop: 10 }}><Btn kind="w" href={CAL + "enterprise"}>Book a call</Btn><span className="cta-note" style={{ color: "#AEB9CC" }}>Or start with the free AI fluency test above.</span></Reveal>
+        <Reveal className="head c"><h2>Let's look at <span className="it">one team and one workflow.</span></h2><p style={{ color: "#C9D3E3" }}>In 30 minutes we map where AI can help, what we would measure, and what a first pilot looks like.</p></Reveal>
+        <Reveal className="callrow" style={{ marginTop: 10 }}><Btn kind="w" href={CAL + "enterprise"}>Book a call</Btn></Reveal>
       </div></section>
 
       <section className="sec"><div className="wrap">
-        <Reveal className="head c"><span className="eyebrow">Questions</span><h2>Frequently asked questions</h2></Reveal>
+        <Reveal className="head c"><h2>Frequently asked questions</h2></Reveal>
         <Faq items={[
           ["Will it work with our AI tools?", "Yes. We train on the tools you already use, such as Microsoft Copilot, ChatGPT Enterprise, Claude or Gemini, and on your approved internal tools."],
           ["Do people need a technical background?", "No. The programme is built for non-technical teams. Technical teams can go further at Practitioner level."],

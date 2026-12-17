@@ -82,11 +82,11 @@ export function Nav() {
   const [open, setOpen] = useState(false);
   const [sc, setSc] = useState(false);
   useEffect(() => { const f = () => setSc(window.scrollY > 8); f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, []);
-  const links = [["/courses", "Courses"], ["/academy/enterprises", "For teams"], ["/academy/universities", "For universities"], ["/why-massivue", "Why MASSIVUE"]];
+  const links = [["/courses", "Programs"], ["/academy/enterprises", "For enterprises"], ["/academy/universities", "For universities"], ["/why-massivue", "Why MASSIVUE"]];
   return (
     <header className={`nav${sc ? " sc" : ""}${open ? " open" : ""}`}>
       <div className="wrap">
-        <Link className="logo" href="/" aria-label="MASSIVUE Academy home"><img src="/img/massivue_black.png" alt="MASSIVUE" width="96" height="24" /><span>ACADEMY</span></Link>
+        <Link className="logo" href="/" aria-label="MASSIVUE Academy home"><img src="/img/massivue_black.png" alt="MASSIVUE" width="128" height="32" /><span>ACADEMY</span></Link>
         <nav className="links" aria-label="Main">{links.map(([h, t]) => <Link key={h} href={h} aria-current={path === h ? "page" : undefined}>{t}</Link>)}</nav>
         <a className="btn p navcta" href={cta.href} target="_blank" rel="noopener">{cta.label}</a>
         <button className="burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><i /></button>

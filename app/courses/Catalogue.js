@@ -39,7 +39,6 @@ export default function Catalogue() {
   return (
     <>
       <section className="hero paper" style={{ paddingBottom: 36 }}><div className="wrap">
-        <Reveal><span className="kick"><i />All courses</span></Reveal>
         <Reveal delay={0.05}><h1 style={{ fontSize: "clamp(2.1rem,6vw,3.8rem)" }}>32 micro-credentials. <span className="it">Find yours in seconds.</span></h1></Reveal>
         <Reveal delay={0.1}><p className="lead">Type your role or what you want to learn. We put the best matches first.</p></Reveal>
         <Reveal delay={0.15}>
