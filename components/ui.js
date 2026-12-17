@@ -86,7 +86,7 @@ export function Nav() {
   return (
     <header className={`nav${sc ? " sc" : ""}${open ? " open" : ""}`}>
       <div className="wrap">
-        <Link className="logo" href="/" aria-label="MASSIVUE Academy home"><img src="/img/massivue_black.png" alt="MASSIVUE" width="128" height="32" /><span>ACADEMY</span></Link>
+        <Link className="logo" href="/" aria-label="MASSIVUE Academy home"><img src="/img/logo_black.png" alt="MASSIVUE" width="124" height="40" /><span>ACADEMY</span></Link>
         <nav className="links" aria-label="Main">{links.map(([h, t]) => <Link key={h} href={h} aria-current={path === h ? "page" : undefined}>{t}</Link>)}</nav>
         <a className="btn p navcta" href={cta.href} target="_blank" rel="noopener">{cta.label}</a>
         <button className="burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><i /></button>
@@ -126,7 +126,7 @@ export function Newsletter({ title = "Get the MASSIVUE newsletter", text = "New 
         <form className="nlf" onSubmit={(e) => { e.preventDefault(); setDone(true); }}>
           <label className="sr" htmlFor="nl-e">Work email</label>
           <input id="nl-e" className="field" type="email" required placeholder="Your work email" />
-          <button className="btn p" type="submit">Subscribe</button>
+          <button className="btn w" type="submit">Subscribe</button>
         </form>}
     </Reveal>
   );

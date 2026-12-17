@@ -2,18 +2,16 @@ import Link from "next/link";
 import { Reveal, Stagger, Counter, Btn } from "./ui";
 import { ITrophy, ICheck, ITeam, IBook, IBadge } from "./Icons";
 
-export function Proof({ title = "Built by MASSIVUE. Award-winning." }) {
+export function Proof() {
   return (
     <section className="proof" aria-label="Our track record"><div className="wrap">
-      <Reveal><p className="ph">{title}</p></Reveal>
       <Stagger className="nums">
-        <div className="num"><span className="ico" style={{ background: "var(--blue2)", color: "var(--blue)" }}><ITeam /></span><Counter value="5,000+" /><span>professionals trained</span></div>
-        <div className="num"><span className="ico" style={{ background: "#FFF1DA", color: "var(--amber)" }}><IBook /></span><Counter value="32" /><span>micro-credentials</span></div>
-        <div className="num"><span className="ico" style={{ background: "#E2F1E8", color: "var(--green)" }}><IBadge /></span><Counter value="14" /><span>certifications</span></div>
-        <div className="num"><span className="ico" style={{ background: "#FDE7E0", color: "var(--coral)" }}><ITrophy /></span><Counter value="3" /><span>industry awards</span></div>
+        <div className="num"><span className="ico" style={{ background: "#E1EAF7", color: "#1E4E9C" }}><ITeam /></span><Counter value="5,000+" /><span>professionals trained</span></div>
+        <div className="num"><span className="ico" style={{ background: "#E2F1E8", color: "#2F8559" }}><IBook /></span><Counter value="32" /><span>micro-credentials</span></div>
+        <div className="num"><span className="ico" style={{ background: "#FFF1DA", color: "#C2811F" }}><IBadge /></span><Counter value="14" /><span>certifications</span></div>
+        <div className="num"><span className="ico" style={{ background: "#FDE7E0", color: "#D65A3A" }}><ITrophy /></span><Counter value="3" /><span>industry awards</span></div>
       </Stagger>
-      <Reveal className="partners"><small>Education partners</small><span>NTUC LearningHub</span><span>Asia e University</span><span>TÜV NORD</span><span>NOCN Group</span></Reveal>
-      <Reveal className="award"><i><ITrophy /></i><span>Best AI-Led Business Transformation Consultancy, Singapore Business Awards 2026</span></Reveal>
+      <Reveal className="pbox"><small>Education partners</small><div className="plist"><span>NTUC LearningHub</span><span>Asia e University</span><span>TÜV NORD</span><span>NOCN Group</span></div></Reveal>
     </div></section>
   );
 }

@@ -3,7 +3,7 @@ export default function Footer() {
   return (
     <footer><div className="wrap">
       <div className="fgrid">
-        <div><Link className="logo" href="/"><img src="/img/massivue_white.png" alt="MASSIVUE" width="96" height="24" /><span>ACADEMY</span></Link>
+        <div><Link className="logo" href="/"><img src="/img/logo_white.png" alt="MASSIVUE" width="124" height="40" /><span>ACADEMY</span></Link>
           <p style={{ marginTop: 14, maxWidth: 330 }}>The learning arm of MASSIVUE, an AI and sustainability consulting firm founded in Singapore.</p></div>
         <div><h4>Academy</h4><Link href="/courses">All courses</Link><Link href="/academy/enterprises">For teams</Link><Link href="/academy/universities">For universities</Link><Link href="/why-massivue">Why MASSIVUE</Link></div>
         <div><h4>MASSIVUE</h4><a href="https://massivue.com" target="_blank" rel="noopener">massivue.com ↗</a><a href="https://massivue.com/protum" target="_blank" rel="noopener">Protum™ ↗</a><a href="https://massivue.com/case-studies" target="_blank" rel="noopener">Case studies ↗</a><a href="https://linkedin.com/company/massivue" target="_blank" rel="noopener">LinkedIn ↗</a></div>
