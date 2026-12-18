@@ -1,18 +1,12 @@
 import Link from "next/link";
-import { Reveal, Stagger, Btn, BrowseBtn, Faq, Newsletter } from "../components/ui";
-import { Proof } from "../components/Sections";
-import StackStory from "../components/StackStory";
-import { ISpark, ILeaf, ICube, IFlag, ICompass, ILock, IBook, ILive, ITeam, ICap } from "../components/Icons";
+import { Reveal, Stagger, Btn, Faq, Newsletter } from "../components/ui";
+import { IBook, ILive, ITeam, ICap } from "../components/Icons";
 import { CAL, TEST } from "../lib/site";
-
-const THEMES = [
-  ["AI & Digital Transformation", ISpark, "#0E2A47", "#E3E9F1"],
-  ["Sustainability & Green Finance", ILeaf, "#2F8559", "#E2F1E8"],
-  ["Product Leadership", ICube, "#1F6FA8", "#E3F0F9"],
-  ["Program & Delivery Excellence", IFlag, "#D65A3A", "#FDE7E0"],
-  ["High Performance & Leadership", ICompass, "#C2811F", "#FFF1DA"],
-  ["Cybersecurity & DevSecOps", ILock, "#4A5B70", "#E9EDF2"],
-];
+import Stats from "../components/v13/Stats";
+import Routes from "../components/v13/Routes";
+import CourseFlow from "../components/v13/CourseFlow";
+import Levels from "../components/v13/Levels";
+import Themes from "../components/v13/Themes";
 
 export default function Home() {
   return (
@@ -24,22 +18,18 @@ export default function Home() {
         <Reveal delay={0.14} className="ctas"><Btn href={TEST}>Take the free AI fluency test</Btn></Reveal>
       </div></section>
 
-      {/* 2 · NUMBERS + HOW BADGES STACK */}
-      <Proof />
-      <StackStory />
+      {/* 2 · NUMBERS (v11 figures, editorial layout) + two buyer routes */}
+      <Stats />
+      <Routes />
 
-      {/* 3 · WHAT WE TEACH */}
-      <section className="sec" id="learn"><div className="wrap">
-        <Reveal className="head c"><h2>What we teach</h2></Reveal>
-        <Stagger className="themes">
-          {THEMES.map(([t, I, c, bg]) => (
-            <div className="th" key={t}><span className="ti" style={{ background: bg, color: c }}><I /></span><b>{t}</b></div>
-          ))}
-        </Stagger>
-        <Reveal className="cta-row"><BrowseBtn /></Reveal>
-      </div></section>
+      {/* 3 · HOW A CREDENTIAL IS EARNED, THEN HOW DEEP IT GOES */}
+      <CourseFlow />
+      <Levels />
 
-      {/* 4 · ON YOUR OWN, OR LIVE */}
+      {/* 4 · WHAT WE TEACH */}
+      <Themes />
+
+      {/* 5 · ON YOUR OWN, OR LIVE */}
       <section className="sec band"><div className="wrap">
         <Reveal className="head c"><h2>On your own, or live with us.</h2></Reveal>
         <Stagger className="ways">
@@ -50,7 +40,7 @@ export default function Home() {
         </Stagger>
       </div></section>
 
-      {/* 5 · FOR ORGANISATIONS */}
+      {/* 6 · FOR ORGANISATIONS */}
       <section className="sec navy" id="organisations"><div className="wrap">
         <Reveal className="head c"><h2>For organisations</h2></Reveal>
         <Stagger className="ocards">
@@ -72,7 +62,7 @@ export default function Home() {
         <Reveal className="callrow"><Btn kind="w" href={CAL + "home-organisations"}>Book a call</Btn></Reveal>
       </div></section>
 
-      {/* 6 · FAQ, then newsletter */}
+      {/* 7 · FAQ, then newsletter */}
       <section className="sec"><div className="wrap">
         <Reveal className="head c"><h2>Frequently asked questions</h2></Reveal>
         <Faq items={[
