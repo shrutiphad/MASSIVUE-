@@ -1,4 +1,5 @@
 import Link from "next/link";
+import "./v13.css";
 import { Reveal, Stagger, Btn, Faq, Newsletter } from "../components/ui";
 import { IBook, ILive, ITeam, ICap } from "../components/Icons";
 import { CAL, TEST } from "../lib/site";
