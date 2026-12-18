@@ -82,7 +82,7 @@ export function Nav() {
   const [open, setOpen] = useState(false);
   const [sc, setSc] = useState(false);
   useEffect(() => { const f = () => setSc(window.scrollY > 8); f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, []);
-  const links = [["/courses", "Programs"], ["/academy/enterprises", "For enterprises"], ["/academy/universities", "For universities"], ["/why-massivue", "Why MASSIVUE"]];
+  const links = [["/courses", "Explore courses"], ["/academy/enterprises", "For enterprises"], ["/academy/universities", "For universities"], ["/why-massivue", "Why MASSIVUE"]];
   return (
     <header className={`nav${sc ? " sc" : ""}${open ? " open" : ""}`}>
       <div className="wrap">

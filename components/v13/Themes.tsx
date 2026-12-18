@@ -3,32 +3,25 @@ import { BrowseBtn } from "../ui";
 import { Rise } from "./motion";
 import { THEMES } from "../../lib/home";
 
-/* "What we teach": two lead themes get the large tiles, four supporting tiles below */
+/* "What we teach" as a bento grid: AI & Digital Transformation is the largest tile,
+   Sustainability & Green Finance the second, four smaller tiles fill the rest.
+   Each tile is a different MASSIVUE blue. */
 export default function Themes() {
   return (
     <section className="v13-themes" id="learn" aria-labelledby="v13-themes-h"><div className="wrap">
       <Rise as="header" className="v13-themes-head"><h2 id="v13-themes-h">What we teach</h2></Rise>
       <ul className="v13-bento">
-        {THEMES.map(({ name, Icon, lead }, i) => (
-          <Rise as="li" key={name} delay={0.05 * i}
-            className={`v13-tile${lead ? " lead" : ""}${i === 0 ? " dark" : ""}`}>
-            <span className="v13-tile-i" aria-hidden="true"><Icon size={lead ? 24 : 20} strokeWidth={1.75} /></span>
-            <h3>{name}</h3>
-            {lead && (
-              <>
-                <p>{lead.line}</p>
-                <div className="v13-tile-foot">
-                  <span className="v13-tile-meta">{lead.meta}</span>
-                  <ul className="v13-chips" aria-label="Levels">
-                    {lead.levels.map((l) => <li key={l}>{l}</li>)}
-                  </ul>
-                </div>
-              </>
-            )}
+        {THEMES.map(({ name, Icon, area, line }, i) => (
+          <Rise as="li" key={name} delay={0.06 * i} className={`v13-tile t-${area}${line ? " lead" : ""}`}>
+            <span className="v13-tile-i" aria-hidden="true"><Icon size={line ? 26 : 20} strokeWidth={1.75} /></span>
+            <div className="v13-tile-copy">
+              <h3>{name}</h3>
+              {line && <p>{line}</p>}
+            </div>
           </Rise>
         ))}
       </ul>
-      <div className="v13-themes-cta"><BrowseBtn /></div>
+      <div className="v13-themes-cta v13-pulse"><BrowseBtn label="Browse all 32 micro-credentials?" /></div>
     </div></section>
   );
 }

@@ -1,3 +1,4 @@
+import "../../v13.css";
 import { Reveal, Stagger, Btn, BrowseBtn, Faq, Newsletter, Tabs } from "../../../components/ui";
 import { Proof, Crumb } from "../../../components/Sections";
 import { ICap, IBadge, IBook, ICheck } from "../../../components/Icons";
@@ -23,17 +24,10 @@ const OFFER = [
 export default function Universities() {
   return (
     <>
-      <section className="hero paper"><div className="wrap">
-        <Crumb here="For universities" />
-        <Reveal delay={0.05}><h1>Industry-led upskilling <span className="it">for your faculty and students.</span></h1></Reveal>
-        <Reveal delay={0.1}><p className="lead">AI and sustainability, taught by practitioners who do this work for clients. You keep your syllabus. We add the industry layer.</p></Reveal>
+      <section className="hero paper hero-full hero-lb"><div className="wrap">
+        <Reveal delay={0.05}><h1><span className="l1">Bring industry-led AI expertise to your</span> <span className="l2">institution &amp; curriculum.</span></h1></Reveal>
+        <Reveal delay={0.1}><p className="lead hero-sm">Upskill faculty and give students practical, real-world exposure.</p></Reveal>
         <Reveal delay={0.15} className="ctas"><Btn href={TEST}>Take the free AI fluency test</Btn></Reveal>
-        <Stagger className="offers">
-          <a href="#offer" className="oc"><span className="dot" style={{ background: "var(--violet)" }}><ICap /></span><h3>Sessions for faculty</h3><p>Hands-on sessions on what AI is and how to use it well, from one masterclass to a full sprint.</p></a>
-          <a href="#offer" className="oc"><span className="dot" style={{ background: "var(--amber)" }}><IBadge /></span><h3>Courses for students</h3><p>Short courses, each with a hands-on industry project and a badge students can show.</p></a>
-          <a href="#offer" className="oc"><span className="dot" style={{ background: "var(--blue)" }}><IBook /></span><h3>Built into your curriculum</h3><p>Our courses mapped to your programmes, as electives, add-ons or credit courses where your rules allow.</p></a>
-          <a href="#offer" className="oc"><span className="dot" style={{ background: "var(--green)" }}><ICheck /></span><h3>Co-branded certificates</h3><p>Your institution's name and ours on the certificate, with a public link anyone can verify.</p></a>
-        </Stagger>
       </div></section>
 
       <Proof />
