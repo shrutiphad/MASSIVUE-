@@ -1002,29 +1002,62 @@
   .v13-stats .wrap{width:100%}
 
   /* "From one course to a certification": compact cards, all four fit on one screen */
-  .v13-flow[data-set=home] .v13-flow-pin{padding:48px 0}
-  .v13-flow[data-set=home] h2{margin-bottom:26px}
-  .v13-flow[data-set=home] .v13-steps{gap:10px}
-  .v13-flow[data-set=home] .v13-step-body{display:grid;grid-template-columns:36px 1fr;column-gap:12px;align-items:center;padding:12px 14px;min-height:0}
-  .v13-flow[data-set=home] .v13-step-top{grid-row:1 / span 2;margin:0}
-  .v13-flow[data-set=home] .v13-step-i{width:36px;height:36px;border-radius:10px}
-  .v13-flow[data-set=home] .v13-step-n{display:none}
-  .v13-flow[data-set=home] .v13-step h3{grid-column:2;font-size:1.02rem;line-height:1.25}
-  .v13-flow[data-set=home] .v13-step-line{grid-column:2;margin-top:2px;font-size:.88rem;line-height:1.35}
-  .v13-flow[data-set=home] .v13-node{margin-top:25px}
-  .v13-flow[data-set=home] .v13-rail{top:32px}
-  .v13-flow[data-set=home] .v13-one,
-  .v13-flow[data-set=home] .v13-merge{position:absolute;right:14px;top:50%;margin:0;translate:0 -50%}
-  .v13-flow[data-set=home] .v13-step:nth-last-child(-n+2) .v13-step-body{padding-right:118px}
+  .v13-flow[data-set] .v13-flow-pin{padding:48px 0}
+  .v13-flow[data-set] h2{margin-bottom:26px}
+  .v13-flow[data-set] .v13-steps{gap:10px}
+  .v13-flow[data-set] .v13-step-body{display:grid;grid-template-columns:36px 1fr;column-gap:12px;align-items:center;padding:12px 14px;min-height:0}
+  .v13-flow[data-set] .v13-step-top{grid-row:1 / span 2;margin:0}
+  .v13-flow[data-set] .v13-step-i{width:36px;height:36px;border-radius:10px}
+  .v13-flow[data-set] .v13-step-n{display:none}
+  .v13-flow[data-set] .v13-step h3{grid-column:2;font-size:1.02rem;line-height:1.25}
+  .v13-flow[data-set] .v13-step-line{grid-column:2;margin-top:2px;font-size:.88rem;line-height:1.35}
+  .v13-flow[data-set] .v13-node{margin-top:25px}
+  .v13-flow[data-set] .v13-rail{top:32px}
+  .v13-flow[data-set] .v13-one,
+  .v13-flow[data-set] .v13-merge{position:absolute;right:14px;top:50%;margin:0;translate:0 -50%}
+  .v13-flow[data-set] .v13-step:nth-last-child(-n+2) .v13-step-body{padding-right:118px}
 }
 @media(max-width:959px){
-  .v13-flow[data-set=home] .v13-flow-pin{min-height:calc(100svh - 68px);display:flex;align-items:center}
-  .v13-flow[data-set=home] .v13-flow-pin>.wrap{width:100%}
+  .v13-flow[data-set] .v13-flow-pin{min-height:calc(100svh - 68px);display:flex;align-items:center}
+  .v13-flow[data-set] .v13-flow-pin>.wrap{width:100%}
 }
 @media(max-width:959px){
-  .v13-flow[data-set=home] .v13-step:nth-last-child(2) .v13-step-body{padding-right:62px}
+  .v13-flow[data-set] .v13-step:nth-last-child(2) .v13-step-body{padding-right:62px}
 }
 @media(max-width:389px){
-  .v13-flow[data-set=home] .v13-step:last-child .v13-step-body{padding-right:14px}
-  .v13-flow[data-set=home] .v13-merge{position:relative;right:auto;top:auto;translate:none;grid-column:2;margin-top:8px;height:56px}
+  .v13-flow[data-set] .v13-step:last-child .v13-step-body{padding-right:14px}
+  .v13-flow[data-set] .v13-merge{position:relative;right:auto;top:auto;translate:none;grid-column:2;margin-top:8px;height:56px}
 }
+
+/* ===== FINAL-1d: enterprise offer with photo; stacking cards on phones; compact flow on every page ===== */
+.ent-offer-photo{position:relative;isolation:isolate;overflow:clip;background:var(--deep)}
+.ent-offer-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%}
+.ent-offer-veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(170deg,rgba(14,31,47,.74),rgba(14,31,47,.82))}
+.ent-offer-photo .wrap{position:relative}
+/* the flow after it sits on a flat, darker navy, so the two sections read as two */
+.ent-offer-photo + .v13-flow{background:radial-gradient(900px 480px at 50% 0%,rgba(31,111,168,.14),transparent 62%),#0B1826;border-top:1px solid rgba(141,184,221,.14)}
+
+@media(max-width:959px){
+  /* the four numbers take the first half of the screen */
+  .ent-offer-photo .ent-nums-wrap{min-height:calc(50svh - 34px);display:flex;align-items:center}
+  .ent-offer-photo .ent-nums-wrap .ent-nums{width:100%}
+
+  /* three cards stack as you scroll: each slides over the last, leaving a strip of it showing */
+  .v13-stack-m{display:block}
+  .v13-stack-m>li{position:sticky;top:calc(84px + var(--k) * 14px);margin-bottom:34svh}
+  .v13-stack-m>li:last-child{margin-bottom:0}
+  .v13-stack-m .v13-icard{box-shadow:0 -10px 30px -14px rgba(0,0,0,.45);transform:none}
+}
+@media(max-width:959px){.v13-stack-m{padding-bottom:14svh}}
+@media(max-width:959px){#uni-flow-h{font-size:min(1.8rem,calc((100vw - 40px) / 14.2))}}
+@media(max-width:959px){
+  .v13-stack-m{padding-bottom:0}
+  .v13-stack-m>li:last-child{margin-bottom:38svh}
+}
+@media(max-width:959px){.v13-stack-m{display:flow-root}}
+@media(max-width:959px){
+  .v13-stack-m>li:last-child{margin-bottom:0}
+  .v13-stack-m::after{content:"";display:block;height:38svh}
+  .ent-offer-photo .v13-stack-m .v13-icard{min-height:15rem}
+}
+@media(max-width:959px){.ent-offer:not(.ent-offer-photo) .v13-stack-m .v13-icard{min-height:23.5rem}}

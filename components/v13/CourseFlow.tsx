@@ -61,10 +61,10 @@ export default function CourseFlow({ set = "home", id = "v13-flow-h", stack = tr
 
   const { scrollYProgress: secRaw } = useScroll({ target: sec, offset: ["start start", "end end"] });
   const { scrollYProgress: listRaw } = useScroll({ target: list, offset: ["start 78%", "end 58%"] });
-  /* Main page on phones: compact cards, so all four have arrived by the time the list is fully on screen */
+  /* Phones: compact cards, so all four have arrived by the time the list is fully on screen */
   const { scrollYProgress: listHome } = useScroll({ target: list, offset: ["start 88%", "end 96%"] });
   const secP = useSpring(secRaw, SPRING);
-  const listP = useSpring(set === "home" ? listHome : listRaw, SPRING);
+  const listP = useSpring(listHome, SPRING);
 
   const deskSteps = [useStep(secP, T_DESK[0]), useStep(secP, T_DESK[1]), useStep(secP, T_DESK[2]), useStep(secP, T_DESK[3])];
   const mobSteps = [useStep(listP, T_MOB[0]), useStep(listP, T_MOB[1]), useStep(listP, T_MOB[2]), useStep(listP, T_MOB[3])];

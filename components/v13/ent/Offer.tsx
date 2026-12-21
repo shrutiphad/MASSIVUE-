@@ -1,6 +1,8 @@
 "use client";
 import { BookOpen, Presentation, Compass, GraduationCap, Users, BookMarked } from "lucide-react";
-import { Rise } from "../motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { Rise, useArmed } from "../motion";
 import StatsRow from "./StatsRow";
 import { OFFERS } from "../../../lib/enterprise";
 import { UNI_WAYS } from "../../../lib/university";
@@ -14,17 +16,27 @@ const SETS = {
 export default function Offer({ set = "ent" }: { set?: "ent" | "uni" }) {
   const { heading, items, icons } = SETS[set];
   const id = `${set}-offer-h`;
+  const ref = useRef<HTMLElement | null>(null);
+  const armed = useArmed();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start start"] });
+  const scale = useTransform(scrollYProgress, [0, 1], [1.04, 1]);
+  const photo = set === "ent";
   return (
-    <section className="ent-offer" aria-labelledby={id}>
+    <section className={`ent-offer${photo ? " ent-offer-photo" : ""}`} ref={ref} aria-labelledby={id}>
+      {photo && <>
+        {/* Same treatment as the main page's "built by MASSIVUE" photo: settles from a slight zoom, under a navy layer */}
+        <motion.img className="ent-offer-bg" src="/img/v13-org-ent.jpg" alt="" aria-hidden="true" style={armed ? { scale } : undefined} />
+        <span className="ent-offer-veil" aria-hidden="true" />
+      </>}
       <div className="wrap">
-        <StatsRow />
+        <div className="ent-nums-wrap"><StatsRow /></div>
         <hr className="ent-rule" />
         <Rise as="header"><h2 id={id}>{heading}</h2></Rise>
-        <ul className="v13-icards c3">
+        <ul className="v13-icards c3 v13-stack-m">
           {items.map(({ title, line, tone, formats }, i) => {
             const Icon = icons[i];
             return (
-              <Rise as="li" key={title} delay={0.09 * i}>
+              <Rise as="li" key={title} delay={0.09 * i} style={{ ["--k" as string]: i }}>
                 <div className="v13-icard" data-tone={tone}>
                   <span className="v13-icard-i" aria-hidden="true"><Icon size={22} strokeWidth={1.8} /></span>
                   <h3>{title}</h3>
