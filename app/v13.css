@@ -1265,3 +1265,15 @@
   .ent-offer-photo .v13-stack-m>li:last-child{margin-bottom:0}
   .ent-offer-photo .v13-stack-m::after{height:30svh}
 }
+
+/* FINAL-1f: second-section cards solid and light (soft white to pale blue), no glass; both devices */
+.ent-offer-photo .v13-icard,.ent-offer-photo .v13-stack-m .v13-icard{color:var(--ink);
+  background:linear-gradient(160deg,#FFFFFF 0%,#F1F6FB 100%);border:1px solid rgba(255,255,255,.7);
+  -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 22px 44px -26px rgba(0,0,0,.65)}
+.ent-offer-photo .v13-icard h3{color:var(--ink)}
+.ent-offer-photo .v13-icard p{color:#4A5B6E}
+.ent-offer-photo [data-tone=blue]{--tone:#1F6FA8;--tone-bg:#E3EEF7}
+.ent-offer-photo [data-tone=green]{--tone:#2F8559;--tone-bg:#E2F1E8}
+.ent-offer-photo [data-tone=amber]{--tone:#C2811F;--tone-bg:#FBF0DD}
+.ent-offer-photo .v13-icard::before{height:3px}
+.ent-offer-photo .v13-icard:hover{border-color:#fff;box-shadow:0 28px 50px -24px rgba(0,0,0,.75)}
