@@ -1097,3 +1097,45 @@
   .v13-lcard:has(.v13-lcard-course) p{font-size:.9rem}
   .v13-lcard:has(.v13-lcard-course) .v13-lcard-course{font-size:.75rem;gap:6px}
 }
+
+/* ===== FIX 2 (phone only): flow cards a little bigger, no dead space ===== */
+@media (max-width:959px){
+  .v13-flow[data-set] .v13-flow-pin{padding:24px 0}
+  .v13-flow[data-set] h2{margin-bottom:28px}
+  .v13-flow[data-set] .v13-steps{gap:10px}
+  .v13-flow[data-set] .v13-step-body{grid-template-columns:44px 1fr;column-gap:14px;align-items:start;padding:18px 20px;min-height:84px}
+  .v13-flow[data-set] .v13-step-i{width:44px;height:44px;border-radius:12px}
+  .v13-flow[data-set] .v13-step h3{font-size:18px;line-height:1.25}
+  .v13-flow[data-set] .v13-step-line{font-size:15px;line-height:1.35;margin-top:3px}
+  .v13-flow[data-set] .v13-node{margin-top:33px}
+  .v13-flow[data-set] .v13-rail{top:40px;bottom:calc(var(--rail-b,26px) - 11px)}
+  /* badge visuals (main page) sit at the right of their card; only those cards get extra right padding */
+  .v13-flow[data-set] .v13-one{position:absolute;right:20px;top:50%;margin:0;translate:0 -50%}
+  .v13-flow[data-set] .v13-merge{position:absolute;right:14px;top:50%;margin:0;translate:0 -50%;scale:.72;transform-origin:right center;grid-column:auto;height:44px}
+  .v13-flow[data-set] .v13-step .v13-step-body:not(:has(.v13-one,.v13-merge)){padding-right:20px}
+  .v13-flow[data-set] .v13-step .v13-step-body:has(.v13-one){padding-right:64px}
+  .v13-flow[data-set] .v13-step .v13-step-body:has(.v13-merge){padding-right:96px}
+}
+/* narrowest phones */
+@media (max-width:359px){
+  .v13-flow[data-set] .v13-flow-pin{padding:12px 0}
+  .v13-flow[data-set] h2{margin-bottom:22px}
+  .v13-flow[data-set] .v13-steps{gap:8px}
+  .v13-flow[data-set] .v13-step-body{padding:14px 16px;min-height:76px}
+  .v13-flow[data-set] .v13-node{margin-top:29px}
+  .v13-flow[data-set] .v13-rail{top:36px;bottom:calc(var(--rail-b,26px) - 7px)}
+  .v13-flow[data-set] .v13-one{right:14px;scale:.85;transform-origin:right center}
+  .v13-flow[data-set] .v13-step .v13-step-body:not(:has(.v13-one,.v13-merge)){padding-right:16px}
+  .v13-flow[data-set] .v13-step .v13-step-body:has(.v13-one){padding-right:50px}
+  /* the seal stands in for the icon tile on the last card, so it can stay at the right */
+  .v13-flow[data-set] .v13-step .v13-step-body:has(.v13-merge){grid-template-columns:1fr;padding-right:88px}
+  .v13-flow[data-set] .v13-step .v13-step-body:has(.v13-merge) .v13-step-top{display:none}
+  .v13-flow[data-set] .v13-step .v13-step-body:has(.v13-merge) :is(h3,.v13-step-line){grid-column:1}
+}
+@media (max-width:359px){
+  .v13-flow[data-set] .v13-steps{gap:7px}
+  .v13-flow[data-set] .v13-step-body{padding-top:12px;padding-bottom:12px;min-height:72px}
+  .v13-flow[data-set] .v13-step-line{font-size:14px}
+  .v13-flow[data-set] .v13-node{margin-top:27px}
+  .v13-flow[data-set] .v13-rail{top:34px;bottom:calc(var(--rail-b,26px) - 5px)}
+}
