@@ -20,7 +20,6 @@ export default function Enterprises() {
       <section className="hero paper hero-full ent-hero hero-lb"><div className="wrap">
         <BackLink />
         <RotatingHero />
-        <p className="lead hero-sm">Domain-specific AI workflows and certified courses, built around the work each team already does.</p>
         <div className="ctas"><Btn href={TEST}>Take your team's free AI fluency test</Btn></div>
       </div></section>
 
