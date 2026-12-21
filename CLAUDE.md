@@ -42,6 +42,7 @@ Owner: Shruti Phad (AI Business Developer). Final public deploy is done by MASSI
 6. **"AI" must be visible** in the main message (Sandeep's feedback).
 7. Never use the word "campus".
 8. Mobile check with a real browser before saying a change is done (see the `mobile-check` skill).
+9. **Laptop and phone are separate designs.** Laptop (≥960px) big, phone (≤959px) compact. A phone fix never changes laptop, and the reverse. Follow the `responsive-split` skill on every visual change.
 
 ## Copy guardrails (never on the site, not even as a denial)
 | Never say or imply |
@@ -53,6 +54,17 @@ Owner: Shruti Phad (AI Business Developer). Final public deploy is done by MASSI
 | Faculty sessions "in the subjects they already teach" (we teach AI in general) |
 
 Approved numbers: 5,000+ professionals trained · 32 micro-credentials · 14 certifications · 3 industry awards (Singapore Business Awards 2026; CorporateLiveWire 2024/25; Carbon Management Supplier, The Matcha Initiative). Education partners: NTUC LearningHub, Asia e University, TÜV NORD, NOCN Group.
+
+## How to think about every change (Shruti's brief, 21 Dec)
+Load the `massivue-website-strategist` skill for any website task. In short:
+| Rule | Detail |
+|---|---|
+| Evaluate before building | Business problem → audience → what they should think, feel, do → friction → strongest option → then code |
+| Push back | Challenge weak or confusing ideas and offer a stronger one; improve good ideas, don't change them for show |
+| Recommendation format | What → why → behaviour or outcome it improves → how to execute |
+| Evidence | Never invent data, insights or competitor findings; mark evidence vs hypothesis |
+| Two journeys | B2B enquiry (enterprise, university) and individual course purchase are separate funnels with separate CTAs |
+| Design | Clarity first, purposeful CTAs, no generic AI look, no extra sections or decorative motion |
 
 ## How Shruti likes answers
 Tables and short lines, plain English, no paragraphs. Ask the open questions first, then build.
