@@ -1298,3 +1298,6 @@
 .v13-climb .v13-climb-after .btn.p:hover{background:#fff;transform:translateY(-2px);box-shadow:0 16px 32px -14px rgba(14,31,47,.6)}
 @keyframes v13-ring-d{0%{box-shadow:0 0 0 0 rgba(14,31,47,.45)}70%{box-shadow:0 0 0 14px rgba(14,31,47,0)}100%{box-shadow:0 0 0 0 rgba(14,31,47,0)}}
 @media (prefers-reduced-motion:reduce){.v13-climb .v13-climb-after .btn.p::after{animation:none}}
+
+/* FINAL-1i (laptop only): flow cards always fill their column, so the main page's four cards are equal like on the other pages */
+@media (min-width:960px){.v13-flow .v13-step-body{align-self:stretch}}
