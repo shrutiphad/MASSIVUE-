@@ -11,7 +11,7 @@ import { LEVELS, type Level } from "../../lib/home";
    Without JS, with reduced motion or on very short screens, all four cards simply show. */
 const SPRING = { stiffness: 38, damping: 18, mass: 1, restDelta: 0.0005 };   // soft: the walker lags gently behind the scroll
 const ARRIVE = [0.02, 0.34, 0.63, 0.92];       // progress at which the figure stands on each node
-const PIN = "(min-width: 960px) and (min-height: 640px), (max-width: 959px) and (min-height: 560px)";
+const PIN = "(min-width: 960px) and (min-height: 640px), (max-width: 959px) and (min-height: 600px)";
 type Pt = { x: number; y: number };
 
 const easeIO = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -132,7 +132,7 @@ export default function Levels({
               <motion.li key={l.name} ref={(el) => { cards.current[i] = el; }}
                 className={`v13-lcard${live && i === reached - 1 ? " is-here" : ""}`}
                 style={{ ["--i" as string]: i, ...(live ? anim[i] : {}) }}>
-                <h3>{!ready && <span className="v13-lcard-dot" aria-hidden="true">{l.n}</span>}{l.name}{l.year && <span className="v13-lcard-yr"> · {l.year}</span>}</h3>
+                <h3>{!ready && <span className="v13-lcard-dot" aria-hidden="true">{l.n}</span>}{l.name}{l.year && <span className="v13-lcard-yr"><span className="v13-lcard-sep"> · </span>{l.year}</span>}</h3>
                 <p>{l.does}</p>
                 {l.course && (
                   <a className="v13-lcard-course" href={l.course.url} target="_blank" rel="noopener">
