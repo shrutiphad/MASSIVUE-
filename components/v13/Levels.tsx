@@ -1,9 +1,9 @@
 "use client";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
-import { TrendingUp } from "lucide-react";
+import { TrendingUp, BookOpen } from "lucide-react";
 import { useArmed, useMedia } from "./motion";
-import { LEVELS } from "../../lib/home";
+import { LEVELS, type Level } from "../../lib/home";
 
 /* The four pathway stages as floating cards that rise to the right, joined by a dotted trail.
    The section pins while you scroll; a walking figure carries a briefcase up the trail,
@@ -31,11 +31,11 @@ function useCard(p: MotionValue<number>, i: number) {
   };
 }
 
-type Props = { heading?: ReactNode; sub?: ReactNode };
+type Props = { heading?: ReactNode; sub?: ReactNode; levels?: Level[] };
 
 export default function Levels({
   heading = <>AI learning that fits your work, <span className="soft">wherever you are in your career.</span></>,
-  sub = null }: Props) {
+  sub = null, levels = LEVELS }: Props) {
   const sec = useRef<HTMLElement | null>(null);
   const stage = useRef<HTMLDivElement | null>(null);
   const cards = useRef<(HTMLLIElement | null)[]>([]);
@@ -128,12 +128,17 @@ export default function Levels({
             <span key={i} aria-hidden="true" className={`v13-tnode${i < reached ? " is-on" : ""}`} style={{ left: q.x, top: q.y }}>{i + 1}</span>
           ))}
           <ol className="v13-climb-cards">
-            {LEVELS.map((l, i) => (
+            {levels.map((l, i) => (
               <motion.li key={l.name} ref={(el) => { cards.current[i] = el; }}
                 className={`v13-lcard${live && i === reached - 1 ? " is-here" : ""}`}
                 style={{ ["--i" as string]: i, ...(live ? anim[i] : {}) }}>
-                <h3>{!ready && <span className="v13-lcard-dot" aria-hidden="true">{l.n}</span>}{l.name}</h3>
+                <h3>{!ready && <span className="v13-lcard-dot" aria-hidden="true">{l.n}</span>}{l.name}{l.year && <span className="v13-lcard-yr"> · {l.year}</span>}</h3>
                 <p>{l.does}</p>
+                {l.course && (
+                  <a className="v13-lcard-course" href={l.course.url} target="_blank" rel="noopener">
+                    <BookOpen size={16} strokeWidth={1.9} aria-hidden="true" /><span>{l.course.name}</span>
+                  </a>
+                )}
               </motion.li>
             ))}
           </ol>

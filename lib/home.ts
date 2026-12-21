@@ -5,7 +5,7 @@ import { BookOpen, Wrench, BadgeCheck, Award, Cpu, Leaf, Boxes, ChartGantt, Comp
 
 export type Stat = { value: string; label: string };
 export type Step = { title: string; line: string; detail?: string; Icon: LucideIcon };
-export type Level = { n: number; name: string; does: string; scope?: string };
+export type Level = { n: number; name: string; does: string; scope?: string; year?: string; course?: { name: string; url: string } };
 export type Theme = { name: string; Icon: LucideIcon; area: string; line?: string };
 
 /* Numbers live in lib/site.js (one place for the whole site) */

@@ -6,6 +6,7 @@ import { CAL, TEST } from "../../../lib/site";
 import Offer from "../../../components/v13/ent/Offer";
 import CourseFlow from "../../../components/v13/CourseFlow";
 import Levels from "../../../components/v13/Levels";
+import { UNI_LEVELS } from "../../../lib/university";
 
 export const metadata = {
   title: "AI upskilling for universities and institutions | MASSIVUE Academy",
@@ -51,7 +52,7 @@ export default function Universities() {
 
       <div className="v13-cta-wrap"><div className="wrap v13-cta-pop"><BrowseBtn /></div></div>
 
-      <Levels heading={<>A learning path for faculty and students, <span className="soft">from first steps to leading AI.</span></>} />
+      <Levels levels={UNI_LEVELS} heading={<>A learning path for your students, <span className="soft">from first year to postgraduate.</span></>} />
 
       <section className="ent-call"><div className="wrap ent-call-in">
         <Reveal><h2>Let's look at one department <span className="it">and what a first pilot could be.</span></h2></Reveal>
