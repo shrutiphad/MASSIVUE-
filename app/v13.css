@@ -1021,3 +1021,10 @@
   .v13-flow[data-set=home] .v13-flow-pin{min-height:calc(100svh - 68px);display:flex;align-items:center}
   .v13-flow[data-set=home] .v13-flow-pin>.wrap{width:100%}
 }
+@media(max-width:959px){
+  .v13-flow[data-set=home] .v13-step:nth-last-child(2) .v13-step-body{padding-right:62px}
+}
+@media(max-width:389px){
+  .v13-flow[data-set=home] .v13-step:last-child .v13-step-body{padding-right:14px}
+  .v13-flow[data-set=home] .v13-merge{position:relative;right:auto;top:auto;translate:none;grid-column:2;margin-top:8px;height:56px}
+}
