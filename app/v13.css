@@ -1290,3 +1290,11 @@
 @keyframes v13-pump{0%,100%{transform:scale(1)}14%{transform:scale(1.045)}28%{transform:scale(1)}42%{transform:scale(1.025)}56%{transform:scale(1)}}
 @keyframes v13-ring{0%{box-shadow:0 0 0 0 rgba(42,130,194,.55)}70%{box-shadow:0 0 0 16px rgba(42,130,194,0)}100%{box-shadow:0 0 0 0 rgba(42,130,194,0)}}
 @media (prefers-reduced-motion:reduce){.v13-climb-uni .v13-climb-after .btn.p,.v13-climb-uni .v13-climb-after .btn.p::after{animation:none}}
+/* FINAL-1h: Browse button white, dark text and border; the pop is a navy ring pulsing out from the border (no fill colour) */
+.v13-climb-uni .v13-climb-after .btn.p{background:#fff;color:var(--deep);border:2px solid var(--deep);
+  box-shadow:0 12px 28px -16px rgba(14,31,47,.55);animation:none}
+.v13-climb-uni .v13-climb-after .btn.p .ar{background:var(--deep);color:#fff}
+.v13-climb-uni .v13-climb-after .btn.p::after{inset:-2px;animation:v13-ring-d 2s ease-out infinite}
+.v13-climb-uni .v13-climb-after .btn.p:hover{background:#fff;transform:translateY(-2px);box-shadow:0 16px 32px -14px rgba(14,31,47,.6)}
+@keyframes v13-ring-d{0%{box-shadow:0 0 0 0 rgba(14,31,47,.45)}70%{box-shadow:0 0 0 14px rgba(14,31,47,0)}100%{box-shadow:0 0 0 0 rgba(14,31,47,0)}}
+@media (prefers-reduced-motion:reduce){.v13-climb-uni .v13-climb-after .btn.p::after{animation:none}}
