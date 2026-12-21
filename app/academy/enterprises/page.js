@@ -5,13 +5,14 @@ import RotatingHero from "../../../components/v13/ent/RotatingHero";
 import Offer from "../../../components/v13/ent/Offer";
 import CourseFlow from "../../../components/v13/CourseFlow";
 import Levels from "../../../components/v13/Levels";
+import CallSection from "../../../components/v13/CallSection";
 
 export const metadata = {
   title: "AI training for enterprise teams | MASSIVUE Academy",
   description: "Role-based AI training for sales, finance, HR, operations and leadership, on the AI tools your teams already use. Start with one team.",
 };
 
-/* Order: Hero → Stats + How we train → Start with one team → Learning path (+ Browse) → Call → FAQ + newsletter */
+/* Order: Hero → Stats + How we train → Start with one team → Learning path (+ Browse) → FAQ → Call (agenda card) → newsletter */
 export default function Enterprises() {
   return (
     <>
@@ -28,11 +29,6 @@ export default function Enterprises() {
       <Levels heading={<>A learning path for every role, <span className="soft">from new joiners to leaders.</span></>}
         after={<BrowseBtn />} />
 
-      <section className="ent-call"><div className="wrap ent-call-in">
-        <Reveal><h2>Let's start with one team <span className="it">and one workflow.</span></h2></Reveal>
-        <Reveal className="ent-call-btn"><Btn kind="w" href={CAL + "enterprise"}>Book a call</Btn></Reveal>
-      </div></section>
-
       <section className="sec"><div className="wrap">
         <Reveal className="head c"><h2>FAQ</h2></Reveal>
         <Faq items={[
@@ -42,8 +38,14 @@ export default function Enterprises() {
           ["How is pricing set?", "By team size and format. We agree it after a short discovery call."],
           ["What happens to our data?", "We work within your IT and data rules. Exercises use approved tools, and sample or anonymised material where needed."],
         ]} />
-        <Newsletter text="Practical notes on AI adoption for business teams. About once a month." />
       </div></section>
+
+      <CallSection href={CAL + "enterprise"} heading={<>Let's start with one team <span className="it">and one workflow.</span></>}
+        agenda={["Pick the team and the workflow", "Agree how we measure before and after", "Leave with a 10-person pilot plan"]} />
+
+      <div className="call-nl"><div className="wrap">
+        <Newsletter text="Practical notes on AI adoption for business teams. About once a month." />
+      </div></div>
     </>
   );
 }

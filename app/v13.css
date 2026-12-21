@@ -1301,3 +1301,62 @@
 
 /* FINAL-1i (laptop only): flow cards always fill their column, so the main page's four cards are equal like on the other pages */
 @media (min-width:960px){.v13-flow .v13-step-body{align-self:stretch}}
+
+/* ===== FINAL-1j: closing call section (enterprises + universities): heading + invite card with the call agenda ===== */
+.call-sec{position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(70% 120% at 100% 0%,rgba(47,123,180,.35),transparent 60%),linear-gradient(160deg,var(--deep2),var(--deep))}
+.call-sec h2{margin:0;color:#fff;font-weight:700;letter-spacing:-.03em;line-height:1.12;text-wrap:balance}
+.call-sec h2 .it{color:var(--sky)}
+.call-card{background:#fff;color:var(--ink);border-radius:20px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6),0 2px 0 rgba(255,255,255,.4) inset}
+.call-head{display:flex;align-items:center;gap:10px;margin:0;font-weight:600;color:var(--ink)}
+.call-head svg{color:#1F6FA8;flex:none}
+.call-agenda{list-style:none;margin:0;padding:0;display:grid}
+.call-agenda li{display:grid;grid-template-columns:30px 1fr;gap:14px;align-items:center;color:#33475C;line-height:1.4}
+.call-agenda li + li{border-top:1px solid #E6ECF2}
+.call-n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.85rem;font-weight:700;background:#1F6FA8;color:#fff;border:2px solid #1F6FA8}
+.call-btn{width:100%}
+.call-btn .ar{background:rgba(255,255,255,.16)}
+.call-test{display:inline-block;color:#CFE2F3;font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(207,226,243,.45)}
+.call-test:hover{color:#fff}
+/* motion, only once JS is up and motion is allowed */
+.call-sec.is-armed .call-card{transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.call-sec.is-armed:not(.is-in) .call-card{opacity:0;transform:translateY(24px)}
+.call-sec.is-armed .call-n{transition:background .35s,color .35s;transition-delay:calc(.45s + var(--i) * var(--tick,150ms))}
+.call-sec.is-armed:not(.is-in) .call-n{background:#fff;color:#1F6FA8}
+.call-sec.is-armed.is-in .call-btn .ar{animation:call-nudge .7s 1.1s ease-in-out 1}
+@keyframes call-nudge{0%,100%{transform:translateX(0)}40%{transform:translateX(5px)}70%{transform:translateX(-1px)}}
+.call-nl{padding:8px 0 72px}
+.call-nl .nl{margin:0 auto}
+
+@media (min-width:960px){
+  .call-sec{padding:120px 0}
+  .call-in{display:grid;grid-template-columns:repeat(12,1fr);column-gap:28px;align-items:center}
+  .call-sec h2{grid-column:1 / span 5;font-size:2.9rem}
+  .call-side{grid-column:7 / span 6}
+  .call-card{padding:30px 32px 32px}
+  .call-head{font-size:1rem;padding-bottom:18px;border-bottom:1px solid #E6ECF2}
+  .call-agenda li{padding:16px 0;font-size:1.02rem}
+  .call-btn{margin-top:20px;min-height:58px;font-size:1.05rem}
+  .call-test{margin-top:18px}
+  .call-nl{padding:56px 0 88px}
+  .call-nl .nl{max-width:860px;grid-template-columns:1fr 1.1fr;align-items:center;gap:28px;padding:26px 30px}
+}
+@media (max-width:959px){
+  .call-sec{padding:40px 0;--tick:120ms}
+  .call-in{display:flex;flex-direction:column;gap:24px}
+  .call-sec h2{font-size:min(2rem,calc((100vw - 40px) / 11));text-align:left}
+  .call-card{padding:20px}
+  .call-head{font-size:.95rem;padding-bottom:14px;border-bottom:1px solid #E6ECF2}
+  .call-agenda li{padding:13px 0;font-size:15px}
+  .call-btn{margin-top:14px;min-height:52px}
+  .call-test{margin-top:16px;font-size:.95rem;text-align:center;display:block}
+  .call-nl{padding:28px 0 48px}
+  .call-nl .nl{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){.call-sec .call-card,.call-sec .call-n,.call-sec .call-btn .ar{transition:none;animation:none}}
+@media (min-width:960px){
+  .call-sec h2{grid-column:1 / span 6;font-size:2.3rem}
+  .call-sec h2 .it{display:block}
+  .call-side{grid-column:8 / span 5}
+}
+@media (min-width:1280px){.call-side{grid-column:7 / span 6}.call-sec h2{grid-column:1 / span 6}}

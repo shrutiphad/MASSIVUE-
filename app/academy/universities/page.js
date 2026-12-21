@@ -4,6 +4,7 @@ import { CAL, TEST } from "../../../lib/site";
 import Offer from "../../../components/v13/ent/Offer";
 import CourseFlow from "../../../components/v13/CourseFlow";
 import Levels from "../../../components/v13/Levels";
+import CallSection from "../../../components/v13/CallSection";
 import { UNI_LEVELS } from "../../../lib/university";
 
 export const metadata = {
@@ -13,7 +14,7 @@ export const metadata = {
 
 /* Never: campus, classroom, placement, job-ready, industry-ready, "real industry projects". */
 
-/* Order: Hero → Stats + Three ways (on the photo) → Start with one department → Learning path (+ Browse) → Call → FAQ + newsletter */
+/* Order: Hero → Stats + Three ways (on the photo) → Start with one department → Learning path (+ Browse) → FAQ → Call (agenda card) → newsletter */
 export default function Universities() {
   return (
     <>
@@ -33,11 +34,6 @@ export default function Universities() {
         className="v13-climb-uni" heading={<>An AI learning path for students and faculty</>}
         after={<BrowseBtn />} />
 
-      <section className="ent-call"><div className="wrap ent-call-in">
-        <Reveal><h2>Let's look at one department <span className="it">and what a first pilot could be.</span></h2></Reveal>
-        <Reveal className="ent-call-btn"><Btn kind="w" href={CAL + "university"}>Book a call</Btn></Reveal>
-      </div></section>
-
       <section className="sec"><div className="wrap">
         <Reveal className="head c"><h2>FAQ</h2></Reveal>
         <Faq items={[
@@ -47,8 +43,14 @@ export default function Universities() {
           ["Can the certificate carry our name?", "Yes. Co-branded tracks carry your institution's name and ours."],
           ["How long does a pilot take?", "Usually one term, with reviews at 30 and 60 days."],
         ]} />
-        <Newsletter text="Notes for academic leaders on AI and industry skills. About once a month." />
       </div></section>
+
+      <CallSection href={CAL + "university"} heading={<>Let's look at one department <span className="it">and what a first pilot could be.</span></>}
+        agenda={["Pick the department and who joins", "Choose faculty sessions, a student batch, or both", "Leave with a one-term pilot plan with 30/60-day reviews"]} />
+
+      <div className="call-nl"><div className="wrap">
+        <Newsletter text="Notes for academic leaders on AI and industry skills. About once a month." />
+      </div></div>
     </>
   );
 }
