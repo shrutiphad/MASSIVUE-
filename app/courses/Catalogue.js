@@ -53,7 +53,7 @@ export default function Catalogue() {
 
       <section className="sec" style={{ paddingTop: 28 }}><div className="wrap">
         <div className="chips" style={{ marginTop: 0 }}>{AREAS.map(([k, t]) => <button key={k} className={`chip${area === k ? " on" : ""}`} onClick={() => setArea(k)}>{t}</button>)}</div>
-        <div className="chips">{LEVELS.map((l) => <button key={l} className={`chip${level === l ? " on" : ""}`} onClick={() => setLevel(l)}>{l === "all" ? "All levels" : l}</button>)}</div>
+        <div className="chips">{LEVELS.map((l) => <button key={l} className={`chip${level === l ? " on" : ""}`} onClick={() => setLevel(l)}>{l === "all" ? "All pathways" : l}</button>)}</div>
         <p className="mut" style={{ marginTop: 18, fontSize: ".92rem" }}>{note} {items.length} course{items.length === 1 ? "" : "s"}.</p>
 
         <div className="clist">

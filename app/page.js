@@ -57,7 +57,7 @@ export default function Home() {
         <Reveal className="head c"><h2>FAQ</h2></Reveal>
         <Faq items={[
           ["What is MASSIVUE Academy?", "The learning arm of MASSIVUE, an AI and sustainability consulting firm. We train people to use AI in the work they already do, through short courses and live sessions."],
-          ["What is the difference between a course, a badge and a certification?", "A course (micro-credential) teaches one skill in about 80 minutes. Finish its capstone project and pass our review, and you earn a verified badge. Earn 2 to 4 badges at one level and they stack into a certification."],
+          ["What is the difference between a course, a badge and a certification?", "A course (micro-credential) teaches one skill in about 80 minutes. Finish its capstone project and pass our review, and you earn a verified badge. Earn 2 to 4 badges in one pathway and they stack into a certification."],
           ["Do I need a technical background?", "No. The starter courses assume no coding and no AI background."],
           ["Can my company or institution arrange training?", "Yes. We run programmes for enterprise teams and for universities and institutions. Book a call and we will look at what fits."],
           ["What does it cost?", "Each course page shows its price. Team and university programmes are priced by size and format."],

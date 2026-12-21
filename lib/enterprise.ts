@@ -15,7 +15,7 @@ export type Tone = "blue" | "green" | "amber" | "coral";
 export type Offer = { title: string; line: string; tone: Tone; formats?: string[] };
 
 export const OFFERS: Offer[] = [
-  { title: "Courses by role and level", line: "Self-paced micro-credentials, each with a capstone on your team's own work.", tone: "blue" },
+  { title: "Courses for every role", line: "Self-paced micro-credentials, each with a capstone on your team's own work.", tone: "blue" },
   { title: "Live workshops and masterclasses", line: "Hands-on sessions on the AI tools your teams already use.", tone: "green" },
   { title: "Advisory for leaders", line: "Help department heads decide where AI fits and how to roll it out.", tone: "amber" },
 ];

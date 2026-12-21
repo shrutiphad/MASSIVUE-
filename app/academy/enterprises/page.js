@@ -42,7 +42,7 @@ export default function Enterprises() {
         <Reveal className="head c"><h2>FAQ</h2></Reveal>
         <Faq items={[
           ["Will it work with our AI tools?", "Yes. We train on the tools you already use, such as Microsoft Copilot, ChatGPT Enterprise, Claude or Gemini, and on your approved internal tools."],
-          ["Do people need a technical background?", "No. The programme is built for non-technical teams. Technical teams can go further at Practitioner level."],
+          ["Do people need a technical background?", "No. The programme is built for non-technical teams. Technical teams can go further with the Practitioner courses."],
           ["How long is a pilot?", "Usually a few weeks: a short check, training on one workflow, then a before-and-after measure."],
           ["How is pricing set?", "By team size and format. We agree it after a short discovery call."],
           ["What happens to our data?", "We work within your IT and data rules. Exercises use approved tools, and sample or anonymised material where needed."],

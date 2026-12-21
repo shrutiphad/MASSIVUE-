@@ -5,7 +5,7 @@ import { TrendingUp } from "lucide-react";
 import { useArmed, useMedia } from "./motion";
 import { LEVELS } from "../../lib/home";
 
-/* Four levels as floating cards that rise to the right, joined by a dotted trail.
+/* The four pathway stages as floating cards that rise to the right, joined by a dotted trail.
    The section pins while you scroll; a walking figure carries a briefcase up the trail,
    and each card appears as the figure reaches it. Scroll back and it walks back down.
    Without JS, with reduced motion or on very short screens, all four cards simply show. */
@@ -125,15 +125,14 @@ export default function Levels({
             </svg>
           )}
           {ready && nodes.map((q, i) => (
-            <span key={i} aria-hidden="true" className={`v13-tnode${i < reached ? " is-on" : ""}`} style={{ left: q.x, top: q.y }} />
+            <span key={i} aria-hidden="true" className={`v13-tnode${i < reached ? " is-on" : ""}`} style={{ left: q.x, top: q.y }}>{i + 1}</span>
           ))}
           <ol className="v13-climb-cards">
             {LEVELS.map((l, i) => (
               <motion.li key={l.name} ref={(el) => { cards.current[i] = el; }}
                 className={`v13-lcard${live && i === reached - 1 ? " is-here" : ""}`}
                 style={{ ["--i" as string]: i, ...(live ? anim[i] : {}) }}>
-                <span className="v13-lcard-n">Level {l.n}</span>
-                <h3>{l.name}</h3>
+                <h3>{!ready && <span className="v13-lcard-dot" aria-hidden="true">{l.n}</span>}{l.name}</h3>
                 <p>{l.does}</p>
               </motion.li>
             ))}

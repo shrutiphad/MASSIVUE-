@@ -34,7 +34,7 @@ export default function Flow() {
         <span className="bdg" aria-hidden><i><IBadge /></i><i><IBadge /></i><i><IBadge /></i></span>
         <span className="eq">=</span>
         <span className="crt"><ICheck />Certification</span>
-        <small>Stack 2 to 4 badges at one level.</small>
+        <small>Stack 2 to 4 badges in one pathway.</small>
       </motion.div>
     </div>
   );
