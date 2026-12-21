@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <>
       {/* 1 · HERO */}
-      <section className="hero paper hero-full"><div className="wrap">
+      <section className="hero paper hero-full home-hero"><div className="wrap">
         <Reveal><h1><span className="l1">AI is reshaping how work gets done.</span> <span className="l2">We train you to do it better.</span></h1></Reveal>
         <Reveal delay={0.08}><p className="lead">Short courses, real projects, verified badges.</p></Reveal>
         <Reveal delay={0.14} className="ctas"><Btn href={TEST}>Take the free AI fluency test</Btn></Reveal>

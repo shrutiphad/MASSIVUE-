@@ -991,3 +991,33 @@
 .v13-climb-link a:hover{color:var(--deep2)}
 @media(max-width:959px){.v13-climb.is-live h2{font-size:min(1.5rem,calc((100vw - 40px)/15))}}
 .v13-climb-link .nw{white-space:nowrap}
+
+/* ===== FINAL-1c: main page only ===== */
+/* Hero: the mild grid runs over the whole hero, same strength top to bottom */
+.home-hero.paper::before{-webkit-mask-image:none;mask-image:none;opacity:.45}
+
+@media(max-width:959px){
+  /* "Built by MASSIVUE": taller than the screen, so one glance is only the photo */
+  .v13-stats{min-height:calc(100svh + 8svh);display:flex;align-items:center}
+  .v13-stats .wrap{width:100%}
+
+  /* "From one course to a certification": compact cards, all four fit on one screen */
+  .v13-flow[data-set=home] .v13-flow-pin{padding:48px 0}
+  .v13-flow[data-set=home] h2{margin-bottom:26px}
+  .v13-flow[data-set=home] .v13-steps{gap:10px}
+  .v13-flow[data-set=home] .v13-step-body{display:grid;grid-template-columns:36px 1fr;column-gap:12px;align-items:center;padding:12px 14px;min-height:0}
+  .v13-flow[data-set=home] .v13-step-top{grid-row:1 / span 2;margin:0}
+  .v13-flow[data-set=home] .v13-step-i{width:36px;height:36px;border-radius:10px}
+  .v13-flow[data-set=home] .v13-step-n{display:none}
+  .v13-flow[data-set=home] .v13-step h3{grid-column:2;font-size:1.02rem;line-height:1.25}
+  .v13-flow[data-set=home] .v13-step-line{grid-column:2;margin-top:2px;font-size:.88rem;line-height:1.35}
+  .v13-flow[data-set=home] .v13-node{margin-top:25px}
+  .v13-flow[data-set=home] .v13-rail{top:32px}
+  .v13-flow[data-set=home] .v13-one,
+  .v13-flow[data-set=home] .v13-merge{position:absolute;right:14px;top:50%;margin:0;translate:0 -50%}
+  .v13-flow[data-set=home] .v13-step:nth-last-child(-n+2) .v13-step-body{padding-right:118px}
+}
+@media(max-width:959px){
+  .v13-flow[data-set=home] .v13-flow-pin{min-height:calc(100svh - 68px);display:flex;align-items:center}
+  .v13-flow[data-set=home] .v13-flow-pin>.wrap{width:100%}
+}
