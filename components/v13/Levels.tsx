@@ -34,7 +34,7 @@ function useCard(p: MotionValue<number>, i: number) {
 type Props = { heading?: ReactNode; sub?: ReactNode };
 
 export default function Levels({
-  heading = <>A learning path for everyone, <span className="soft">wherever you are in your career.</span></>,
+  heading = <>AI learning that fits your work, <span className="soft">wherever you are in your career.</span></>,
   sub = null }: Props) {
   const sec = useRef<HTMLElement | null>(null);
   const stage = useRef<HTMLDivElement | null>(null);

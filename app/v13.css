@@ -983,3 +983,11 @@
 
 /* Org card titles: always two lines, same break on both cards */
 .org-l{display:block}
+
+/* Learning path: small test link instead of the grey line; heading stays two lines down to 320px */
+.v13-climb h2{font-size:min(clamp(1.6rem,6vw,2.6rem),calc((100vw - 40px)/15))}
+.v13-climb-link{font-size:.95rem;color:#5A6B7E}
+.v13-climb-link a{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.v13-climb-link a:hover{color:var(--deep2)}
+@media(max-width:959px){.v13-climb.is-live h2{font-size:min(1.5rem,calc((100vw - 40px)/15))}}
+.v13-climb-link .nw{white-space:nowrap}

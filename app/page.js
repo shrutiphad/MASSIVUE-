@@ -28,7 +28,7 @@ export default function Home() {
       <Themes />
 
       {/* 5 · HOW DEEP IT GOES */}
-      <Levels sub="Whether you are new to AI, a practitioner, a specialist or a leader, there is a course for you." />
+      <Levels sub={<span className="v13-climb-link"><span className="nw">Not sure where you fit?</span> <a href={TEST} target="_blank" rel="noopener">Take the free AI test&nbsp;→</a></span>} />
 
       {/* 6 · TRAINING FOR ORGANISATIONS */}
       <section className="sec navy" id="organisations"><div className="wrap">
