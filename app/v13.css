@@ -1277,3 +1277,16 @@
 .ent-offer-photo [data-tone=amber]{--tone:#C2811F;--tone-bg:#FBF0DD}
 .ent-offer-photo .v13-icard::before{height:3px}
 .ent-offer-photo .v13-icard:hover{border-color:#fff;box-shadow:0 28px 50px -24px rgba(0,0,0,.75)}
+
+/* ===== FINAL-1g: university learning path — one-line heading (left on laptop, centred on phone), bright pulsing Browse button ===== */
+@media (min-width:960px){
+  .v13-climb-uni h2{text-align:left;margin-left:0;margin-right:auto;max-width:none}
+}
+@media (max-width:959px){.v13-climb-uni h2{text-align:center}}
+.v13-climb-uni .v13-climb-after .btn.p{position:relative;background:linear-gradient(135deg,#2A82C2,#1F6FA8);color:#fff;min-height:58px;padding:0 30px;font-size:1.05rem;
+  box-shadow:0 14px 34px -12px rgba(31,111,168,.75);animation:v13-pump 2.2s ease-in-out infinite}
+.v13-climb-uni .v13-climb-after .btn.p::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:v13-ring 2.2s ease-out infinite}
+.v13-climb-uni .v13-climb-after .btn.p:hover{animation-play-state:paused;transform:translateY(-2px) scale(1.03);background:linear-gradient(135deg,#3390D3,#2479B6)}
+@keyframes v13-pump{0%,100%{transform:scale(1)}14%{transform:scale(1.045)}28%{transform:scale(1)}42%{transform:scale(1.025)}56%{transform:scale(1)}}
+@keyframes v13-ring{0%{box-shadow:0 0 0 0 rgba(42,130,194,.55)}70%{box-shadow:0 0 0 16px rgba(42,130,194,0)}100%{box-shadow:0 0 0 0 rgba(42,130,194,0)}}
+@media (prefers-reduced-motion:reduce){.v13-climb-uni .v13-climb-after .btn.p,.v13-climb-uni .v13-climb-after .btn.p::after{animation:none}}

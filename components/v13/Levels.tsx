@@ -31,11 +31,11 @@ function useCard(p: MotionValue<number>, i: number) {
   };
 }
 
-type Props = { heading?: ReactNode; sub?: ReactNode; levels?: Level[]; after?: ReactNode };
+type Props = { heading?: ReactNode; sub?: ReactNode; levels?: Level[]; after?: ReactNode; className?: string };
 
 export default function Levels({
   heading = <>AI learning that fits your work, <span className="soft">wherever you are in your career.</span></>,
-  sub = null, levels = LEVELS, after = null }: Props) {
+  sub = null, levels = LEVELS, after = null, className = "" }: Props) {
   const sec = useRef<HTMLElement | null>(null);
   const stage = useRef<HTMLDivElement | null>(null);
   const cards = useRef<(HTMLLIElement | null)[]>([]);
@@ -113,7 +113,7 @@ export default function Levels({
   const ready = live && nodes.length === 4;
 
   return (
-    <section ref={sec} className={`v13-climb${live ? " is-live" : ""}`} aria-labelledby="v13-climb-h">
+    <section ref={sec} className={`v13-climb${live ? " is-live" : ""}${className ? " " + className : ""}`} aria-labelledby="v13-climb-h">
       <div className="v13-climb-pin"><div className="wrap v13-climb-inner">
         <h2 id="v13-climb-h">{heading}</h2>
         {sub && <p className="v13-climb-sub">{sub}</p>}

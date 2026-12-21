@@ -1,6 +1,5 @@
 import "../../v13.css";
-import { Timer, Clock, Briefcase } from "lucide-react";
-import { Reveal, Stagger, Btn, BrowseBtn, Faq, Newsletter } from "../../../components/ui";
+import { Reveal, Btn, BrowseBtn, Faq, Newsletter } from "../../../components/ui";
 import { CAL, TEST } from "../../../lib/site";
 import Offer from "../../../components/v13/ent/Offer";
 import CourseFlow from "../../../components/v13/CourseFlow";
@@ -12,15 +11,9 @@ export const metadata = {
   description: "Industry-led AI upskilling for universities and institutions: faculty sessions, industry AI courses for students, and tracks for your curriculum.",
 };
 
-/* Never: campus, classroom, placement, job-ready, industry-ready, "real industry projects".
-   Faculty sessions are general AI. Students get exposure to industry AI courses. */
-const WHY = [
-  { title: "AI tools change every term", line: "Course approvals take much longer.", tone: "blue", Icon: Timer },
-  { title: "Faculty have little time", line: "Experts in their subject, with little time to learn new tools.", tone: "green", Icon: Clock },
-  { title: "Employers look for applied skill", line: "They want to see AI used on real problems, not only theory.", tone: "amber", Icon: Briefcase },
-];
+/* Never: campus, classroom, placement, job-ready, industry-ready, "real industry projects". */
 
-/* Order: Hero → Stats + Three ways (on the photo) → Industry moves faster → Start with one department → Learning path (+ Browse) → Call → FAQ + newsletter */
+/* Order: Hero → Stats + Three ways (on the photo) → Start with one department → Learning path (+ Browse) → Call → FAQ + newsletter */
 export default function Universities() {
   return (
     <>
@@ -32,25 +25,12 @@ export default function Universities() {
 
       <Offer set="uni" />
 
-      <section className="v13-sec uni-why" aria-labelledby="uni-why-h"><div className="wrap">
-        <Reveal><h2 id="uni-why-h">Industry moves faster <span className="it">than a syllabus.</span></h2></Reveal>
-        <Stagger className="v13-icards c3">
-          {WHY.map(({ title, line, tone, Icon }) => (
-            <div className="v13-icard" data-tone={tone} key={title}>
-              <span className="v13-icard-i" aria-hidden="true"><Icon size={22} strokeWidth={1.8} /></span>
-              <h3>{title}</h3>
-              <p>{line}</p>
-            </div>
-          ))}
-        </Stagger>
-      </div></section>
-
       <CourseFlow set="uni" stack={false} id="uni-flow-h"
         heading={<>Start with one department. <span className="soft">Expand when it works.</span></>} />
 
       {/* once they know what we offer and to whom, the Browse button closes the learning path */}
       <Levels levels={UNI_LEVELS}
-        heading={<>An AI learning path for students and faculty, <span className="soft">from first year to postgraduate.</span></>}
+        className="v13-climb-uni" heading={<>An AI learning path for students and faculty</>}
         after={<BrowseBtn />} />
 
       <section className="ent-call"><div className="wrap ent-call-in">
