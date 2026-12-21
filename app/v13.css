@@ -1360,3 +1360,6 @@
   .call-side{grid-column:8 / span 5}
 }
 @media (min-width:1280px){.call-side{grid-column:7 / span 6}.call-sec h2{grid-column:1 / span 6}}
+
+/* FINAL-1k: no underline under the rotating team word (enterprise hero), both devices */
+.ent-hero .rot2-w::after{content:none;display:none;animation:none}
