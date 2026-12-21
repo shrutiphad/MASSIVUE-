@@ -4,17 +4,13 @@ import type { LucideIcon } from "lucide-react";
 import { BookOpen, Wrench, BadgeCheck, Award, Cpu, Leaf, Boxes, ChartGantt, Compass, ShieldCheck } from "lucide-react";
 
 export type Stat = { value: string; label: string };
-export type Step = { title: string; line: string; detail: string; Icon: LucideIcon };
+export type Step = { title: string; line: string; detail?: string; Icon: LucideIcon };
 export type Level = { n: number; name: string; does: string; scope?: string };
 export type Theme = { name: string; Icon: LucideIcon; area: string; line?: string };
 
-/* Unchanged from v11 */
-export const STATS: Stat[] = [
-  { value: "5,000+", label: "professionals trained" },
-  { value: "32", label: "micro-credentials" },
-  { value: "14", label: "certifications" },
-  { value: "3", label: "industry awards" },
-];
+/* Numbers live in lib/site.js (one place for the whole site) */
+import { STATS as SITE_STATS } from "./site";
+export const STATS: Stat[] = SITE_STATS;
 
 /* Titles and first lines unchanged from v11; details reuse the v11 FAQ and course-card copy */
 export const STEPS: Step[] = [
@@ -24,12 +20,12 @@ export const STEPS: Step[] = [
   { title: "Certification", line: "Stack 2 to 4 badges", detail: "Badges at one level stack into a certification.", Icon: Award },
 ];
 
-/* Level names and lines from the v11 enterprise page, made audience-neutral */
+/* Level names match the certifications. Lines from the final-1 brief (Dec 2026). */
 export const LEVELS: Level[] = [
-  { n: 1, name: "Associate", does: "Everyday tasks done faster, better and safely." },
-  { n: 2, name: "Practitioner", does: "AI built into real workflows and projects." },
-  { n: 3, name: "Specialist", does: "Deeper skill in one domain, such as HR, banking, ESG risk or net zero." },
-  { n: 4, name: "Enterprise Leader", does: "Lead how AI is used across your domain, strategy and governance." },
+  { n: 1, name: "Associate", does: "Use AI in everyday work, faster and safely." },
+  { n: 2, name: "Practitioner", does: "Build AI into real workflows and projects." },
+  { n: 3, name: "Specialist", does: "Go deep in one field, such as HR, banking, ESG risk or net zero." },
+  { n: 4, name: "Enterprise Leader", does: "Lead AI strategy and governance across your organisation." },
 ];
 
 /* Theme names unchanged from v11. Lead-card lines from the catalogue (lib/courses.js) and the Academy memo */

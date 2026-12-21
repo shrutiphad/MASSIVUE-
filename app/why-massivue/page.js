@@ -1,7 +1,8 @@
+import "../v13.css";
 import { Reveal, Stagger, Btn, Counter } from "../../components/ui";
 import { Crumb } from "../../components/Sections";
 import { ITrophy, ICheck } from "../../components/Icons";
-import { CAL } from "../../lib/site";
+import { CAL, NUM } from "../../lib/site";
 
 export const metadata = { title: "Why MASSIVUE | MASSIVUE Academy", description: "Award-winning AI and sustainability consulting since 2020. The Academy teaches what our consultants do for clients." };
 
@@ -27,11 +28,11 @@ export default function Why() {
       <section className="proof"><div className="wrap"><Stagger className="nums">
         <div className="num"><Counter value="30+" /><span>transformations delivered</span></div>
         <div className="num"><Counter value="8" /><span>industries served</span></div>
-        <div className="num"><Counter value="5,000+" /><span>professionals trained</span></div>
+        <div className="num"><Counter value={NUM.trained} /><span>professionals trained</span></div>
         <div className="num"><b>4.8/5</b><span>average learner rating</span></div>
       </Stagger></div></section>
 
-      <section className="sec"><div className="wrap">
+      <section className="sec v13-why"><div className="wrap">
         <Reveal className="head"><h2>Consulting, then frameworks, <span className="it">then the Academy.</span></h2></Reveal>
         <Stagger className="steps s3">
           <div className="st"><h3>Consulting</h3><p>Our consultants run AI and ESG work with banks, insurers, energy firms and manufacturers.</p></div>
@@ -49,7 +50,7 @@ export default function Why() {
         <Reveal className="partners"><small>Education partners</small><span>NTUC LearningHub</span><span>Asia e University</span><span>TÜV NORD</span><span>NOCN Group</span></Reveal>
       </div></section>
 
-      <section className="sec band"><div className="wrap">
+      <section className="sec band v13-why"><div className="wrap">
         <Reveal className="head"><h2>What our consulting work <span className="it">has delivered.</span></h2><p>Client names are kept private. Figures from MASSIVUE case studies.</p></Reveal>
         <Stagger className="cards c3">
           {RESULTS.map(([t, n, p]) => <div className="card" key={t + n}><span className="rtag">{t}</span><b style={{ display: "block", fontSize: "2.4rem", color: "var(--ink)", letterSpacing: "-.04em", lineHeight: 1 }}>{n}</b><p style={{ marginTop: 8 }}>{p}</p></div>)}
@@ -57,7 +58,7 @@ export default function Why() {
         <Reveal style={{ marginTop: 24 }}><a className="lnk" href="https://massivue.com/case-studies" target="_blank" rel="noopener">Read the case studies ↗</a></Reveal>
       </div></section>
 
-      <section className="sec"><div className="wrap">
+      <section className="sec v13-why"><div className="wrap">
         <Reveal className="head"><h2>Frameworks we built <span className="it">and teach.</span></h2></Reveal>
         <Stagger className="cards c3">
           <a className="card" href="https://massivue.com/protum" target="_blank" rel="noopener"><h3>Protum™</h3><p>Our operating model for making AI work with people: six business capabilities and a 9-minute decision framework.</p><p className="lnk" style={{ marginTop: 12 }}>Learn more ↗</p></a>

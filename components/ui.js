@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useScroll, useSpring, useInView, useReducedMotion, useTransform } from "framer-motion";
 import { IArrow } from "./Icons";
-import { CAL } from "../lib/site";
+import { CAL, NUM } from "../lib/site";
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -140,12 +140,12 @@ export function Faq({ items }) {
 const GateCtx = createContext(null);
 export function GateProvider({ children }) {
   const [open, setOpen] = useState(false);
-  const [title, setTitle] = useState("See all 32 courses");
+  const [title, setTitle] = useState(`See all ${NUM.courses} courses`);
   const [unlocked, setUnlocked] = useState(false);
   const after = useRef(null);
   useEffect(() => { try { setUnlocked(!!localStorage.getItem("mv8_email")); } catch (e) {} }, []);
   useEffect(() => { if (!open) return; const k = (e) => e.key === "Escape" && setOpen(false); window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [open]);
-  const ask = (t, cb) => { if (unlocked) { cb && cb(); return; } setTitle(t || "See all 32 courses"); after.current = cb || null; setOpen(true); };
+  const ask = (t, cb) => { if (unlocked) { cb && cb(); return; } setTitle(t || `See all ${NUM.courses} courses`); after.current = cb || null; setOpen(true); };
   const submit = (e) => {
     e.preventDefault(); const v = e.target.email.value.trim();
     try { localStorage.setItem("mv8_email", v); } catch (err) {}
@@ -174,9 +174,9 @@ export function GateProvider({ children }) {
 }
 export const useGate = () => useContext(GateCtx);
 
-/* "Browse all 32" button that asks for an email first */
-export function BrowseBtn({ label = "Browse all 32 micro-credentials", kind = "p" }) {
+/* "Browse all N" button that asks for an email first */
+export function BrowseBtn({ label = `Browse all ${NUM.courses} micro-credentials`, kind = "p" }) {
   const g = useGate();
   const go = () => { window.location.href = "/courses"; };
-  return <Btn kind={kind} onClick={() => g.ask("Browse all 32 micro-credentials", go)}>{label}</Btn>;
+  return <Btn kind={kind} onClick={() => g.ask(`Browse all ${NUM.courses} micro-credentials`, go)}>{label}</Btn>;
 }

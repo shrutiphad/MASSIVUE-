@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useScroll, useSpring, useTransform, useMotionValueEvent, type MotionValue } from "framer-motion";
-import { BadgeCheck } from "lucide-react";
+import { BadgeCheck, Award, Check } from "lucide-react";
 import { STEPS as HOME_STEPS } from "../../lib/home";
 import { ENT_STEPS } from "../../lib/enterprise";
+import { UNI_STEPS } from "../../lib/university";
 import { useArmed, useMedia } from "./motion";
 
 /* Desktop: the section is tall and its inner frame is sticky (pure CSS), so the page
@@ -30,11 +31,11 @@ function useStep(p: MotionValue<number>, t: number) {
   };
 }
 
-type Props = { set?: "home" | "ent"; heading?: ReactNode; id?: string; stack?: boolean };
+type Props = { set?: "home" | "ent" | "uni"; heading?: ReactNode; id?: string; stack?: boolean };
 
 export default function CourseFlow({ set = "home", id = "v13-flow-h", stack = true,
   heading = <>From one course <span className="soft">to a certification.</span></> }: Props) {
-  const STEPS = set === "ent" ? ENT_STEPS : HOME_STEPS;
+  const STEPS = set === "ent" ? ENT_STEPS : set === "uni" ? UNI_STEPS : HOME_STEPS;
   const sec = useRef<HTMLElement | null>(null);
   const list = useRef<HTMLOListElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -100,7 +101,7 @@ export default function CourseFlow({ set = "home", id = "v13-flow-h", stack = tr
             <motion.i className="y" style={{ scaleY: live ? railY : 1 }} />
           </span>
           <ol className="v13-steps" ref={list}>
-            {STEPS.map(({ title, line, detail, Icon }, i) => {
+            {STEPS.map(({ title, line, Icon }, i) => {
               const state = i < current ? "done" : i === current ? "on" : "next";
               const s = steps[i];
               return (
@@ -115,12 +116,15 @@ export default function CourseFlow({ set = "home", id = "v13-flow-h", stack = tr
                     </div>
                     <h3>{title}</h3>
                     <p className="v13-step-line">{line}</p>
-                    <p className="v13-step-detail">{detail}</p>
+                    {stack && i === STEPS.length - 2 && (
+                      <span className="v13-one" aria-hidden="true"><BadgeCheck size={18} strokeWidth={2} /></span>
+                    )}
                     {stack && i === STEPS.length - 1 && (
-                      <span className="v13-stack" aria-hidden="true">
-                        <i><BadgeCheck size={14} strokeWidth={2} /></i>
-                        <i><BadgeCheck size={14} strokeWidth={2} /></i>
-                        <i><BadgeCheck size={14} strokeWidth={2} /></i>
+                      <span className="v13-merge" aria-hidden="true">
+                        <i className="b1"><BadgeCheck size={14} strokeWidth={2} /></i>
+                        <i className="b2"><BadgeCheck size={14} strokeWidth={2} /></i>
+                        <i className="b3"><BadgeCheck size={14} strokeWidth={2} /></i>
+                        <b className="seal"><Award size={20} strokeWidth={1.9} /><em className="tick"><Check size={11} strokeWidth={3.2} /></em></b>
                       </span>
                     )}
                   </div>

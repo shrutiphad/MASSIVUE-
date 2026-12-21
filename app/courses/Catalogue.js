@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import MV from "../../lib/courses";
-import { CERT } from "../../lib/site";
+import { CERT, NUM } from "../../lib/site";
 import { useGate, Reveal } from "../../components/ui";
 import { ISearch } from "../../components/Icons";
 
@@ -39,7 +39,7 @@ export default function Catalogue() {
   return (
     <>
       <section className="hero paper" style={{ paddingBottom: 36 }}><div className="wrap">
-        <Reveal delay={0.05}><h1 style={{ fontSize: "clamp(2.1rem,6vw,3.8rem)" }}>32 micro-credentials. <span className="it">Find yours in seconds.</span></h1></Reveal>
+        <Reveal delay={0.05}><h1 style={{ fontSize: "clamp(2.1rem,6vw,3.8rem)" }}>{NUM.courses} micro-credentials. <span className="it">Find yours in seconds.</span></h1></Reveal>
         <Reveal delay={0.1}><p className="lead">Type your role or what you want to learn. We put the best matches first.</p></Reveal>
         <Reveal delay={0.15}>
           <form className="sbox" style={{ marginTop: 26 }} onSubmit={(e) => { e.preventDefault(); setQ(typed); }}>
@@ -74,7 +74,7 @@ export default function Catalogue() {
 
         {shut.length > 0 && (
           <Reveal className="gatebar"><h3>{shut.length} more courses</h3><p>Enter your email to see every course and get the course guide.</p>
-            <button className="btn p" onClick={() => gate.ask("See all 32 courses")}>Show all courses</button></Reveal>
+            <button className="btn p" onClick={() => gate.ask(`See all ${NUM.courses} courses`)}>Show all courses</button></Reveal>
         )}
       </div></section>
     </>

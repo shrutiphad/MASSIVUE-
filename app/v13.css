@@ -853,3 +853,124 @@
 @media(min-width:960px){.hero-lb h1 .l1,.hero-lb .ent-l2,.hero-lb h1 .l2{white-space:nowrap}}
 @media(min-width:960px){.hero-lb h1{font-size:min(4rem,calc((100vw - 60px) / 17.6))}}
 @media(max-width:959px){.ent-hero.hero-lb h1{font-size:min(2.6rem,calc((100vw - 44px) / 11.9))}.ent-hero.hero-lb .ent-l2{font-size:.68em}}
+
+/* ===== FINAL-1 (Dec 2026) ===== */
+/* Course flow: no grey detail line; one badge at step 3; three badges merge into a ticked seal at step 4 */
+.v13-step-detail{display:none}
+.v13-one{display:inline-grid;place-items:center;width:34px;height:34px;margin-top:12px;border-radius:50%;background:var(--deep2);color:#fff;border:2px solid rgba(141,184,221,.55)}
+.v13-flow.is-live .v13-step[data-state=on] .v13-one{animation:v13-pop .7s cubic-bezier(.22,1,.36,1) both}
+.v13-merge{position:relative;display:block;width:96px;height:44px;margin-top:12px}
+.v13-merge i{position:absolute;top:8px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--deep2);color:#fff;border:2px solid #fff;opacity:0}
+.v13-merge .b1{left:4px}.v13-merge .b2{left:34px}.v13-merge .b3{left:64px}
+.v13-merge .seal{position:absolute;left:26px;top:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:#fff;
+  box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(47,133,89,.45),0 10px 20px -10px rgba(14,31,47,.7)}
+.v13-merge .tick{position:absolute;right:-5px;bottom:-3px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#2F8559;color:#fff;border:2px solid #fff;font-style:normal}
+@media(prefers-reduced-motion:no-preference){
+  .v13-flow.is-live .v13-step[data-state=on] .v13-merge .b1{animation:v13-mg-l 1.5s cubic-bezier(.22,1,.36,1) both}
+  .v13-flow.is-live .v13-step[data-state=on] .v13-merge .b2{animation:v13-mg-c 1.5s cubic-bezier(.22,1,.36,1) both}
+  .v13-flow.is-live .v13-step[data-state=on] .v13-merge .b3{animation:v13-mg-r 1.5s cubic-bezier(.22,1,.36,1) both}
+  .v13-flow.is-live .v13-step[data-state=on] .v13-merge .seal{animation:v13-seal 1.5s cubic-bezier(.22,1,.36,1) both}
+  .v13-flow.is-live .v13-step[data-state=on] .v13-merge .tick{animation:v13-tick 1.5s cubic-bezier(.22,1,.36,1) both}
+}
+@keyframes v13-mg-l{0%{opacity:0;transform:translateX(-8px) scale(.7)}18%,38%{opacity:1;transform:none}62%,100%{opacity:0;transform:translateX(30px) scale(.5)}}
+@keyframes v13-mg-c{0%,6%{opacity:0;transform:translateY(6px) scale(.7)}24%,38%{opacity:1;transform:none}62%,100%{opacity:0;transform:scale(.5)}}
+@keyframes v13-mg-r{0%,12%{opacity:0;transform:translateX(8px) scale(.7)}30%,38%{opacity:1;transform:none}62%,100%{opacity:0;transform:translateX(-30px) scale(.5)}}
+@keyframes v13-seal{0%,52%{opacity:0;transform:scale(.3)}74%{opacity:1;transform:scale(1.12)}86%,100%{opacity:1;transform:scale(1)}}
+@keyframes v13-tick{0%,74%{opacity:0;transform:scale(0) rotate(-40deg)}90%{opacity:1;transform:scale(1.25)}100%{opacity:1;transform:none}}
+
+/* Browse button that pops: soft glow ring every 2.5s, lift and arrow nudge on hover */
+.v13-cta-pop{display:flex;justify-content:center}
+.v13-cta-pop .btn{position:relative;animation:none;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s,background .2s}
+.v13-cta-pop .btn:hover,.v13-cta-pop .btn:focus-visible{transform:translateY(-3px);box-shadow:0 18px 30px -14px rgba(14,42,71,.55)}
+.v13-cta-pop .btn .ar{transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.v13-cta-pop .btn:hover .ar,.v13-cta-pop .btn:focus-visible .ar{transform:translateX(5px)}
+@media(prefers-reduced-motion:no-preference){
+  .v13-cta-pop .btn::before{content:"";position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;animation:v13-glow 2.5s ease-out infinite}
+}
+@media(prefers-reduced-motion:reduce){.v13-cta-pop .btn,.v13-cta-pop .btn .ar{transition:none}.v13-cta-pop .btn:hover{transform:none}}
+@keyframes v13-glow{0%{box-shadow:0 0 0 0 rgba(31,111,168,.5)}70%{box-shadow:0 0 0 16px rgba(31,111,168,0)}100%{box-shadow:0 0 0 16px rgba(31,111,168,0)}}
+.v13-cta-wrap{padding:48px 0 8px}
+@media(min-width:960px){.v13-cta-wrap{padding:72px 0 16px}}
+
+/* Back link above sub-page heroes */
+.hero-back{display:flex;justify-content:center;margin:0 0 18px;font-size:.9rem}
+.hero-back a{color:var(--blue);font-weight:600}
+.hero-back a:hover{text-decoration:underline}
+
+/* Enterprise hero: line 1 is the statement (may wrap), line 2 smaller with a coloured rolling word */
+.ent-hero.hero-lb h1 .l1{white-space:normal;text-wrap:balance}
+.ent-hero.hero-lb .ent-l2{margin-top:.38em}
+@media(min-width:960px){
+  .ent-hero.hero-lb h1{font-size:min(3.9rem,calc((100vw - 60px) / 15.5))}
+  .ent-hero.hero-lb h1 .l1{max-width:15.5em;margin:0 auto}
+  .ent-hero.hero-lb .ent-l2{font-size:.6em}
+}
+@media(max-width:959px){.ent-hero.hero-lb h1{font-size:min(2.5rem,calc((100vw - 40px) / 11.4))}.ent-hero.hero-lb .ent-l2{font-size:.66em}}
+.ent-hero .rot2{height:1.32em}
+.ent-hero .rot2-w{line-height:1.2;bottom:.12em}
+.ent-hero .rot2-it{font-weight:650}
+.ent-hero .rot2-w::after{content:"";position:absolute;left:0;right:.12em;bottom:-.04em;height:.07em;min-height:2px;border-radius:2px;background:currentColor;transform-origin:left;transform:scaleX(1)}
+@media(prefers-reduced-motion:no-preference){.ent-hero .rot2-w::after{animation:v13-underline .6s .3s cubic-bezier(.22,1,.36,1) both}}
+@keyframes v13-underline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* Icon cards: white card, 1px border, tinted icon circle, hover lift */
+.v13-icards{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.v13-icard{height:100%;background:#fff;border:1px solid #DCE4EC;border-radius:18px;padding:24px 22px;color:var(--ink);
+  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s,border-color .35s}
+.v13-icard:hover{transform:translateY(-4px);border-color:#C3D2E0;box-shadow:0 18px 34px -22px rgba(14,42,71,.45)}
+.v13-icard-i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;margin-bottom:16px}
+.v13-icard h3{margin:0;font-size:1.18rem;font-weight:700;letter-spacing:-.015em;line-height:1.25;color:var(--ink)}
+.v13-icard p{margin:8px 0 0;font-size:.98rem;line-height:1.5;color:#4A5B6E}
+.v13-icard ul{margin:14px 0 0;padding:14px 0 0;border-top:1px solid #E6ECF2;list-style:none;display:grid;gap:7px}
+.v13-icard li{position:relative;padding-left:16px;font-size:.92rem;color:#3B4C5F;line-height:1.4}
+.v13-icard li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.45}
+[data-tone=blue] .v13-icard-i,.v13-icard-i[data-tone=blue]{background:#E3EEF7;color:#1F6FA8}
+[data-tone=green] .v13-icard-i,.v13-icard-i[data-tone=green]{background:#E2F1E8;color:#2F8559}
+[data-tone=amber] .v13-icard-i,.v13-icard-i[data-tone=amber]{background:#FBF0DD;color:#C2811F}
+[data-tone=coral] .v13-icard-i,.v13-icard-i[data-tone=coral]{background:#FDE7E0;color:#D65A3A}
+@media(min-width:960px){.v13-icards.c3{grid-template-columns:repeat(3,1fr);gap:20px}.v13-icard{padding:30px 28px}}
+.ent-offer .v13-icards{margin-top:4px}
+
+/* Plain light section used by the new parts */
+.v13-sec{padding:64px 0}
+.v13-sec h2{margin:0 0 28px;text-align:center;font-size:clamp(1.6rem,6vw,2.6rem);font-weight:700;letter-spacing:-.03em;line-height:1.12;color:var(--ink);text-wrap:balance}
+.v13-sec h2 .it,.v13-sec h2 .soft{display:block}
+@media(min-width:960px){.v13-sec{padding:100px 0}.v13-sec h2{margin-bottom:44px;font-size:2.7rem}}
+
+/* Departments: four cards, colours match the hero words */
+.ent-depts{background:var(--card)}
+.ent-dgrid{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+@media(min-width:430px){.ent-dgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.ent-dgrid{grid-template-columns:repeat(4,1fr);gap:18px}}
+.ent-dept{position:relative;height:100%;overflow:hidden;background:#fff;border:1px solid #DCE4EC;border-radius:18px;padding:22px 20px 22px 24px;
+  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+.ent-dept:hover{transform:translateY(-4px);box-shadow:0 18px 34px -22px rgba(14,42,71,.45)}
+.ent-dept::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--tone)}
+.ent-dept h3{margin:0;font-size:1.25rem;font-weight:700;color:var(--tone);letter-spacing:-.015em}
+.ent-dept p{margin:8px 0 0;font-size:.98rem;line-height:1.5;color:#3B4C5F}
+.ent-dept[data-tone=blue]{--tone:#1F6FA8}.ent-dept[data-tone=green]{--tone:#2F8559}.ent-dept[data-tone=amber]{--tone:#B0731A}.ent-dept[data-tone=coral]{--tone:#D65A3A}
+.ent-tools{margin:26px auto 0;max-width:760px;text-align:center;font-size:1rem;line-height:1.55;color:#4A5B6E;text-wrap:balance}
+.ent-depts .v13-cta-pop{margin-top:30px}
+.ent-depts .v13-cta-pop .btn,.v13-cta-wrap .btn{background:#fff;color:var(--ink);border:1.5px solid var(--ink);min-height:58px;padding:0 28px 0 32px;font-size:1.04rem;box-shadow:0 10px 24px -14px rgba(14,42,71,.45)}
+.ent-depts .v13-cta-pop .btn .ar,.v13-cta-wrap .btn .ar{background:var(--ink);color:#fff}
+@media(max-width:429px){.ent-depts .v13-cta-pop .btn,.v13-cta-wrap .btn{width:100%;white-space:normal;padding:12px 16px 12px 22px;line-height:1.3}}
+
+/* Levels: sub-line under the heading */
+.v13-climb-sub{margin:-14px auto 26px;max-width:640px;text-align:center;font-size:clamp(.95rem,3.6vw,1.08rem);line-height:1.5;color:#5A6B7E;text-wrap:balance}
+@media(max-width:959px){.v13-climb-sub{margin:-12px auto 18px}}
+
+/* University: "Industry moves faster" on a soft background */
+.uni-why{background:var(--card)}
+
+/* Why MASSIVUE: same card look as the enterprise cards */
+.v13-why .card,.v13-why .st{background:#fff;border:1px solid #DCE4EC;border-radius:18px;padding:26px 24px;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s,border-color .35s}
+.v13-why .card:hover,.v13-why .st:hover{transform:translateY(-4px);border-color:#C3D2E0;box-shadow:0 18px 34px -22px rgba(14,42,71,.45)}
+.v13-why .card .ic{width:48px;height:48px;border-radius:50%;margin-bottom:16px}
+.v13-why .card .ic svg{width:22px;height:22px}
+.v13-why .card h3,.v13-why .st h3{font-size:1.15rem;letter-spacing:-.015em}
+@media(prefers-reduced-motion:no-preference){.v13-flow.is-live .v13-step:not([data-state=on]) .v13-merge .seal,.v13-flow.is-live .v13-step:not([data-state=on]) .v13-merge .tick{opacity:0}}
+@media (max-width:959px) and (min-height:700px) and (prefers-reduced-motion:no-preference){
+  .v13-climb.is-live h2:has(+ .v13-climb-sub){margin-bottom:8px}
+  .v13-climb.is-live .v13-climb-sub{margin:0 auto 50px;font-size:.9rem;line-height:1.45}
+}
+#ent-flow-h .soft,#uni-flow-h .soft{display:block}

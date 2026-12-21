@@ -28,11 +28,11 @@ export default function Home() {
       <Themes />
 
       {/* 5 · HOW DEEP IT GOES */}
-      <Levels />
+      <Levels sub="Whether you are new to AI, a practitioner, a specialist or a leader, there is a course for you." />
 
-      {/* 6 · WITH ORGANISATIONS */}
+      {/* 6 · TRAINING FOR ORGANISATIONS */}
       <section className="sec navy" id="organisations"><div className="wrap">
-        <Reveal className="head c"><h2>With organisations</h2></Reveal>
+        <Reveal className="head c"><h2>Training for organisations</h2></Reveal>
         <Stagger className="ocards v13-orgs">
           <Link className="ocard v13-org" href="/academy/enterprises">
             <img className="v13-org-bg" src="/img/v13-org-ent.jpg" alt="" aria-hidden="true" />
@@ -44,8 +44,8 @@ export default function Home() {
           <Link className="ocard v13-org" href="/academy/universities">
             <img className="v13-org-bg" src="/img/v13-org-uni.jpg" alt="" aria-hidden="true" />
             <span className="v13-org-veil" aria-hidden="true" />
-            <h3>Universities &amp; colleges</h3>
-            <p>Upskill your faculty. Give your students real industry projects.</p>
+            <h3>Universities &amp; institutions</h3>
+            <p>Upskill your faculty. Give your students exposure to industry AI courses.</p>
             <span className="og">See how it works →</span>
           </Link>
         </Stagger>
@@ -59,7 +59,7 @@ export default function Home() {
           ["What is MASSIVUE Academy?", "The learning arm of MASSIVUE, an AI and sustainability consulting firm. We train people to use AI in the work they already do, through short courses and live sessions."],
           ["What is the difference between a course, a badge and a certification?", "A course (micro-credential) teaches one skill in about 80 minutes. Finish its capstone project and pass our review, and you earn a verified badge. Earn 2 to 4 badges at one level and they stack into a certification."],
           ["Do I need a technical background?", "No. The starter courses assume no coding and no AI background."],
-          ["Can my company or university arrange training?", "Yes. We run programmes for teams and for universities. Book a call and we will look at what fits."],
+          ["Can my company or institution arrange training?", "Yes. We run programmes for enterprise teams and for universities and institutions. Book a call and we will look at what fits."],
           ["What does it cost?", "Each course page shows its price. Team and university programmes are priced by size and format."],
         ]} />
         <Newsletter />

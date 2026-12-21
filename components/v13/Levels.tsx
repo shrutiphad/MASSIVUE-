@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { TrendingUp } from "lucide-react";
 import { useArmed, useMedia } from "./motion";
@@ -31,7 +31,11 @@ function useCard(p: MotionValue<number>, i: number) {
   };
 }
 
-export default function Levels() {
+type Props = { heading?: ReactNode; sub?: ReactNode };
+
+export default function Levels({
+  heading = <>A learning path for everyone, <span className="soft">wherever you are in your career.</span></>,
+  sub = null }: Props) {
   const sec = useRef<HTMLElement | null>(null);
   const stage = useRef<HTMLDivElement | null>(null);
   const cards = useRef<(HTMLLIElement | null)[]>([]);
@@ -111,7 +115,8 @@ export default function Levels() {
   return (
     <section ref={sec} className={`v13-climb${live ? " is-live" : ""}`} aria-labelledby="v13-climb-h">
       <div className="v13-climb-pin"><div className="wrap v13-climb-inner">
-        <h2 id="v13-climb-h">Four levels, <span className="soft">from everyday use to leading AI.</span></h2>
+        <h2 id="v13-climb-h">{heading}</h2>
+        {sub && <p className="v13-climb-sub">{sub}</p>}
         <div className="v13-climb-stage" ref={stage}>
           {ready && (
             <svg className="v13-trail" width={size.w} height={size.h} aria-hidden="true">

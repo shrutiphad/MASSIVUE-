@@ -21,7 +21,7 @@ export default function Themes() {
           </Rise>
         ))}
       </ul>
-      <div className="v13-themes-cta v13-pulse"><BrowseBtn label="Browse all 32 micro-credentials?" /></div>
+      <div className="v13-themes-cta v13-cta-pop"><BrowseBtn /></div>
     </div></section>
   );
 }

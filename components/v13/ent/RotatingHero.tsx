@@ -3,9 +3,10 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { TEAMS } from "../../../lib/enterprise";
 
-/* Same two-line hero as the main page. The last word of the italic line is the team:
-   one word at a time, the old one slides up and out as the new one slides in.
-   Its slot eases to each word's width, so there is never a gap. Screen readers get the full line once. */
+/* Line 1 says what we do. Line 2 is smaller and ends in a rolling team word:
+   each word has its own accent colour and a thin underline that draws in as it lands.
+   The slot eases to each word's width, so there is never a gap. With reduced motion
+   the word simply swaps. Screen readers get the full sentence once. */
 export default function RotatingHero() {
   const [i, setI] = useState(0);
   const [widths, setWidths] = useState<number[] | null>(null);
@@ -18,35 +19,35 @@ export default function RotatingHero() {
     document.fonts?.ready.then(read);
     const ro = new ResizeObserver(read);
     meas.current.forEach((el) => el && ro.observe(el));
-    const t = setInterval(() => setI((v) => (v + 1) % TEAMS.length), 2400);
+    const t = setInterval(() => setI((v) => (v + 1) % TEAMS.length), 2600);
     return () => { clearInterval(t); ro.disconnect(); };
   }, []);
 
-  const word = TEAMS[i];
+  const { word, color } = TEAMS[i];
   return (
     <h1>
-      <span className="sr">Your teams have AI tools. Make them work better and faster across sales, finance, HR and operations.</span>
+      <span className="sr">Get your teams working better and faster with AI. Role-based AI training for sales, finance, HR, operations and leadership.</span>
       <span aria-hidden="true">
-        <span className="l1">Your teams have AI tools.</span>{" "}
+        <span className="l1">Get your teams working better and faster with AI.</span>{" "}
         <span className="ent-l2 rot-line">
-          Make them work better and faster across{" "}
+          Role-based AI training for{" "}
           {widths ? (
             <span className="rot2" style={{ width: widths[i] }}>
               <AnimatePresence initial={false}>
-                <motion.span key={word} className="rot2-w rot2-it"
-                  initial={reduce ? { opacity: 0 } : { y: "100%", opacity: 0 }}
+                <motion.span key={word} className="rot2-w rot2-it" style={{ color }}
+                  initial={reduce ? { opacity: 1 } : { y: "100%", opacity: 0 }}
                   animate={{ y: "0%", opacity: 1 }}
-                  exit={reduce ? { opacity: 0 } : { y: "-100%", opacity: 0 }}
-                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
+                  exit={reduce ? { opacity: 0, transition: { duration: 0 } } : { y: "-100%", opacity: 0 }}
+                  transition={reduce ? { duration: 0 } : { duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
                   {word}.
                 </motion.span>
               </AnimatePresence>
             </span>
           ) : (
-            <span className="rot2-it">{TEAMS[0]}.</span>
+            <span className="rot2-it" style={{ color: TEAMS[0].color }}>{TEAMS[0].word}.</span>
           )}
           <span className="rot2-meas">
-            {TEAMS.map((w, k) => <span key={w} className="rot2-it" ref={(el) => { meas.current[k] = el; }}>{w}.</span>)}
+            {TEAMS.map((t, k) => <span key={t.word} className="rot2-it" ref={(el) => { meas.current[k] = el; }}>{t.word}.</span>)}
           </span>
         </span>
       </span>

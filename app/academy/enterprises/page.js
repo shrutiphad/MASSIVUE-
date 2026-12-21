@@ -1,40 +1,40 @@
 import "../../v13.css";
-import { Instrument_Serif } from "next/font/google";
 import { Reveal, Btn, Faq, Newsletter } from "../../../components/ui";
+import { BackLink } from "../../../components/Sections";
 import { CAL, TEST } from "../../../lib/site";
 import RotatingHero from "../../../components/v13/ent/RotatingHero";
 import Offer from "../../../components/v13/ent/Offer";
-import GapLine from "../../../components/v13/ent/GapLine";
+import Departments from "../../../components/v13/ent/Departments";
 import CourseFlow from "../../../components/v13/CourseFlow";
 import Levels from "../../../components/v13/Levels";
 
-const serif = Instrument_Serif({ weight: "400", style: "italic", subsets: ["latin"], variable: "--f-serif", display: "swap" });
-
 export const metadata = {
-  title: "AI training for teams | MASSIVUE Academy",
-  description: "AI training for non-technical teams, on the AI tools you already pay for, measured before and after. Start with one team.",
+  title: "AI training for enterprise teams | MASSIVUE Academy",
+  description: "Role-based AI training for sales, finance, HR, operations and leadership, on the AI tools your teams already use. Start with one team.",
 };
 
+/* Order: Hero → Stats + How we train → Start with one team → Departments (+ Browse) → Learning path → Call → FAQ + newsletter */
 export default function Enterprises() {
   return (
     <>
-      <section className={`hero paper hero-full ent-hero hero-lb ${serif.variable}`}><div className="wrap">
+      <section className="hero paper hero-full ent-hero hero-lb"><div className="wrap">
+        <BackLink />
         <RotatingHero />
-        <p className="lead hero-sm">Upskill every department with real-world AI workflows and certified training.</p>
+        <p className="lead hero-sm">Domain-specific AI workflows and certified courses, built around the work each team already does.</p>
         <div className="ctas"><Btn href={TEST}>Take your team's free AI fluency test</Btn></div>
       </div></section>
 
-      <Offer />
+      <Offer set="ent" />
 
       <CourseFlow set="ent" stack={false} id="ent-flow-h"
         heading={<>Start with one team. <span className="soft">Expand when it works.</span></>} />
 
-      <GapLine />
+      <Departments />
 
-      <Levels />
+      <Levels heading={<>A learning path for every role, <span className="soft">from new joiners to leaders.</span></>} />
 
       <section className="ent-call"><div className="wrap ent-call-in">
-        <Reveal><h2>Let's look at one team and <span className="it">one workflow at a time.</span></h2></Reveal>
+        <Reveal><h2>Let's start with one team <span className="it">and one workflow.</span></h2></Reveal>
         <Reveal className="ent-call-btn"><Btn kind="w" href={CAL + "enterprise"}>Book a call</Btn></Reveal>
       </div></section>
 
