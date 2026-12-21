@@ -48,9 +48,11 @@ export default function Universities() {
       </div></section>
 
       <CourseFlow set="uni" stack={false} id="uni-flow-h"
-        heading={<>Start with one department. <span className="soft">Expand when it works.</span></>} />
+        heading={<>Start with one department. <span className="soft">Expand when it works.</span></>}
+        after={<div className="v13-cta-pop"><BrowseBtn /></div>} />
 
-      <div className="v13-cta-wrap"><div className="wrap v13-cta-pop"><BrowseBtn /></div></div>
+      {/* laptop keeps the Browse button as its own band; on phones it sits inside the flow screen above */}
+      <div className="v13-cta-wrap only-desk"><div className="wrap v13-cta-pop"><BrowseBtn /></div></div>
 
       <Levels levels={UNI_LEVELS} heading={<>A learning path for your students, <span className="soft">from first year to postgraduate.</span></>} />
 

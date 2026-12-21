@@ -1139,3 +1139,27 @@
   .v13-flow[data-set] .v13-node{margin-top:27px}
   .v13-flow[data-set] .v13-rail{top:34px;bottom:calc(var(--rail-b,26px) - 5px)}
 }
+
+/* ===== FIX 3: device-only blocks, and every phone section fills the screen ===== */
+@media (min-width:960px){
+  .only-mob{display:none !important}
+}
+@media (max-width:959px){
+  .only-desk{display:none !important}
+  :root{--hdr:69px}  /* sticky header on phones: 68px + 1px border */
+  /* each top-level section is at least one screen tall, content centred (the pinned ladder keeps its own height) */
+  main > section:not(.v13-climb.is-live){min-height:calc(100svh - var(--hdr));display:flex;flex-direction:column;justify-content:center}
+  main > section:not(.v13-climb.is-live) > .wrap,
+  main > section:not(.v13-climb.is-live) > .v13-flow-pin{width:100%}
+  .v13-flow[data-set] .v13-flow-pin{min-height:calc(100svh - var(--hdr))}
+  .hero.hero-full{min-height:calc(100svh - var(--hdr))}
+  .v13-flow-after{display:flex;justify-content:center;margin-top:26px}
+}
+@media (max-width:959px){
+  /* "Built by MASSIVUE" stays a little taller than the screen (Shruti, 21 Dec) */
+  main > section.v13-stats.v13-stats{min-height:calc(100svh + 8svh)}
+}
+@media (max-width:959px){
+  .v13-flow-after .v13-cta-pop{width:100%}
+  .v13-flow-after .btn{width:100%;max-width:100%;justify-content:center}
+}

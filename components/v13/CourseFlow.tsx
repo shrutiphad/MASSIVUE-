@@ -31,10 +31,10 @@ function useStep(p: MotionValue<number>, t: number) {
   };
 }
 
-type Props = { set?: "home" | "ent" | "uni"; heading?: ReactNode; id?: string; stack?: boolean };
+type Props = { set?: "home" | "ent" | "uni"; heading?: ReactNode; id?: string; stack?: boolean; after?: ReactNode };
 
 export default function CourseFlow({ set = "home", id = "v13-flow-h", stack = true,
-  heading = <>From one course <span className="soft">to a certification.</span></> }: Props) {
+  heading = <>From one course <span className="soft">to a certification.</span></>, after = null }: Props) {
   const STEPS = set === "ent" ? ENT_STEPS : set === "uni" ? UNI_STEPS : HOME_STEPS;
   const sec = useRef<HTMLElement | null>(null);
   const list = useRef<HTMLOListElement | null>(null);
@@ -135,6 +135,8 @@ export default function CourseFlow({ set = "home", id = "v13-flow-h", stack = tr
             })}
           </ol>
         </div>
+        {/* phones only: content that belongs to this screen (e.g. the university Browse button) */}
+        {after && <div className="v13-flow-after only-mob">{after}</div>}
       </div></div>
     </section>
   );
