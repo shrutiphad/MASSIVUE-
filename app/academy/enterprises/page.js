@@ -1,6 +1,5 @@
 import "../../v13.css";
 import { Reveal, Btn, Faq, Newsletter } from "../../../components/ui";
-import { BackLink } from "../../../components/Sections";
 import { CAL, TEST } from "../../../lib/site";
 import RotatingHero from "../../../components/v13/ent/RotatingHero";
 import Offer from "../../../components/v13/ent/Offer";
@@ -18,7 +17,6 @@ export default function Enterprises() {
   return (
     <>
       <section className="hero paper hero-full ent-hero hero-lb"><div className="wrap">
-        <BackLink />
         <RotatingHero />
         <div className="ctas"><Btn href={TEST}>Take your team's free AI fluency test</Btn></div>
       </div></section>

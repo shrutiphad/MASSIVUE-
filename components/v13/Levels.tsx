@@ -31,11 +31,11 @@ function useCard(p: MotionValue<number>, i: number) {
   };
 }
 
-type Props = { heading?: ReactNode; sub?: ReactNode; levels?: Level[] };
+type Props = { heading?: ReactNode; sub?: ReactNode; levels?: Level[]; after?: ReactNode };
 
 export default function Levels({
   heading = <>AI learning that fits your work, <span className="soft">wherever you are in your career.</span></>,
-  sub = null, levels = LEVELS }: Props) {
+  sub = null, levels = LEVELS, after = null }: Props) {
   const sec = useRef<HTMLElement | null>(null);
   const stage = useRef<HTMLDivElement | null>(null);
   const cards = useRef<(HTMLLIElement | null)[]>([]);
@@ -158,6 +158,7 @@ export default function Levels({
             </motion.div>
           )}
         </div>
+        {after && <div className="v13-climb-after">{after}</div>}
       </div></div>
     </section>
   );

@@ -1203,3 +1203,65 @@
   .v13-climb.is-live:has(.v13-lcard-course) h2:not(:has(+ .v13-climb-sub)){margin-bottom:40px}
   .v13-climb.is-live:has(.v13-lcard-course) .v13-climb-cards{gap:6px}
 }
+
+/* ===== FINAL-1e: second section on enterprise + university — full photo, deeper veil, compact glass cards ===== */
+/* shared look (both devices, asked by Shruti 21 Dec): photo shows at the top, darkens toward the cards */
+.ent-offer-veil{background:
+  radial-gradient(120% 70% at 50% 0%,rgba(14,31,47,.5),transparent 70%),
+  linear-gradient(180deg,rgba(14,31,47,.62) 0%,rgba(14,31,47,.8) 48%,rgba(11,24,38,.94) 100%)}
+.ent-offer-photo[data-set=ent] .ent-offer-bg{object-position:50% 38%}
+.ent-offer-photo[data-set=uni] .ent-offer-bg{object-position:50% 30%}
+.ent-offer-photo .v13-icard{position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.04) 60%);
+  border:1px solid rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 24px 44px -28px rgba(0,0,0,.7)}
+.ent-offer-photo .v13-icard::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--tone,#8DB8DD);opacity:.9}
+.ent-offer-photo [data-tone=blue]{--tone:#5BA3D9;--tone-bg:rgba(91,163,217,.18)}
+.ent-offer-photo [data-tone=green]{--tone:#5FBF8A;--tone-bg:rgba(95,191,138,.18)}
+.ent-offer-photo [data-tone=amber]{--tone:#E3A94A;--tone-bg:rgba(227,169,74,.18)}
+.ent-offer-photo .v13-icard .v13-icard-i{background:var(--tone-bg);color:var(--tone);border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.ent-offer-photo .v13-icard h3{color:#fff}
+.ent-offer-photo .v13-icard p{color:rgba(214,228,241,.8)}
+.ent-offer-photo .v13-icard:hover{border-color:rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 28px 50px -26px rgba(0,0,0,.8)}
+
+/* laptop: numbers, line, heading and three cards fit one screen under the header */
+@media (min-width:960px){
+  .ent-offer.ent-offer-photo{min-height:calc(100svh - 69px);display:flex;align-items:center;padding:56px 0}
+  .ent-offer-photo .wrap{width:100%}
+  .ent-offer-photo .ent-num dd{font-size:3.6rem}
+  .ent-offer-photo .ent-num dt{font-size:1rem}
+  .ent-offer-photo .ent-rule{margin:36px 0 32px}
+  .ent-offer-photo h2{font-size:2.4rem;margin-bottom:26px}
+  .ent-offer-photo .v13-icards.c3{gap:18px}
+  .ent-offer-photo .v13-icard{padding:24px 26px 26px;display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto 1fr;column-gap:16px;align-items:start}
+  .ent-offer-photo .v13-icard .v13-icard-i{width:44px;height:44px;margin:0;grid-row:1 / span 2}
+  .ent-offer-photo .v13-icard h3{font-size:1.12rem;margin-top:2px}
+  .ent-offer-photo .v13-icard p{font-size:.94rem;line-height:1.5;margin-top:6px}
+}
+@media (min-width:960px) and (max-height:820px){
+  .ent-offer.ent-offer-photo{padding:36px 0}
+  .ent-offer-photo .ent-num dd{font-size:3.1rem}
+  .ent-offer-photo .ent-rule{margin:28px 0 24px}
+  .ent-offer-photo h2{font-size:2.1rem;margin-bottom:20px}
+}
+
+/* phone: smaller, darker glass cards (they stack over each other, so text below must not show through) */
+@media (max-width:959px){
+  .ent-offer-photo .v13-stack-m .v13-icard{min-height:0;padding:18px 18px 20px;display:grid;grid-template-columns:40px 1fr;column-gap:14px;align-items:center;
+    background:linear-gradient(155deg,rgba(36,64,92,.94),rgba(17,36,56,.96));border-color:rgba(255,255,255,.14)}
+  .ent-offer-photo .v13-icard .v13-icard-i{width:40px;height:40px;margin:0}
+  .ent-offer-photo .v13-icard h3{font-size:1.05rem}
+  .ent-offer-photo .v13-icard p{grid-column:1 / -1;margin-top:12px;font-size:.92rem;line-height:1.5}
+}
+
+/* learning path: Browse button closes the section */
+.v13-climb-after{display:flex;justify-content:center;margin-top:28px}
+@media (min-width:960px){.v13-climb-after{margin-top:36px}}
+@media (max-width:959px){.v13-climb-after .btn{width:100%;max-width:420px}}
+@media (max-width:959px) and (min-height:600px) and (prefers-reduced-motion:no-preference){.v13-climb.is-live .v13-climb-after{margin-top:16px}}
+@media (max-width:959px){
+  .ent-offer-photo .v13-stack-m>li{margin-bottom:26svh}
+  .ent-offer-photo .v13-stack-m>li:last-child{margin-bottom:0}
+  .ent-offer-photo .v13-stack-m::after{height:30svh}
+}

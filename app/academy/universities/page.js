@@ -1,7 +1,6 @@
 import "../../v13.css";
 import { Timer, Clock, Briefcase } from "lucide-react";
 import { Reveal, Stagger, Btn, BrowseBtn, Faq, Newsletter } from "../../../components/ui";
-import { BackLink } from "../../../components/Sections";
 import { CAL, TEST } from "../../../lib/site";
 import Offer from "../../../components/v13/ent/Offer";
 import CourseFlow from "../../../components/v13/CourseFlow";
@@ -21,12 +20,11 @@ const WHY = [
   { title: "Employers look for applied skill", line: "They want to see AI used on real problems, not only theory.", tone: "amber", Icon: Briefcase },
 ];
 
-/* Order: Hero → Stats + Three ways → Industry moves faster → Start with one department (+ Browse) → Learning path → Call → FAQ + newsletter */
+/* Order: Hero → Stats + Three ways (on the photo) → Industry moves faster → Start with one department → Learning path (+ Browse) → Call → FAQ + newsletter */
 export default function Universities() {
   return (
     <>
       <section className="hero paper hero-full hero-lb"><div className="wrap">
-        <BackLink />
         <h1><span className="l1">Bring industry&#8209;led AI expertise</span> <span className="l2">to your institution.</span></h1>
         <p className="lead hero-sm">Upskill your faculty and give your students exposure to industry AI courses.</p>
         <div className="ctas"><Btn href={TEST}>Take the free AI fluency test</Btn></div>
@@ -48,13 +46,12 @@ export default function Universities() {
       </div></section>
 
       <CourseFlow set="uni" stack={false} id="uni-flow-h"
-        heading={<>Start with one department. <span className="soft">Expand when it works.</span></>}
-        after={<div className="v13-cta-pop"><BrowseBtn /></div>} />
+        heading={<>Start with one department. <span className="soft">Expand when it works.</span></>} />
 
-      {/* laptop keeps the Browse button as its own band; on phones it sits inside the flow screen above */}
-      <div className="v13-cta-wrap only-desk"><div className="wrap v13-cta-pop"><BrowseBtn /></div></div>
-
-      <Levels levels={UNI_LEVELS} heading={<>A learning path for your students, <span className="soft">from first year to postgraduate.</span></>} />
+      {/* once they know what we offer and to whom, the Browse button closes the learning path */}
+      <Levels levels={UNI_LEVELS}
+        heading={<>An AI learning path for students and faculty, <span className="soft">from first year to postgraduate.</span></>}
+        after={<BrowseBtn />} />
 
       <section className="ent-call"><div className="wrap ent-call-in">
         <Reveal><h2>Let's look at one department <span className="it">and what a first pilot could be.</span></h2></Reveal>
