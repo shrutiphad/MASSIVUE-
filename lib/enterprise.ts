@@ -4,11 +4,11 @@ import type { Step } from "./home";
 
 /* Rotating hero word, each with its own accent colour */
 export const TEAMS: { word: string; color: string }[] = [
-  { word: "sales", color: "#1F6FA8" },
+  /* Order and colours from Shruti (Dec 2026): orange, green, yellow, red */
+  { word: "HR", color: "#D9731F" },
   { word: "finance", color: "#2F8559" },
-  { word: "HR", color: "#C2811F" },
-  { word: "operations", color: "#D65A3A" },
-  { word: "leadership", color: "#16324D" },
+  { word: "operations", color: "#B58300" },
+  { word: "leadership", color: "#C8402F" },
 ];
 
 export type Tone = "blue" | "green" | "amber" | "coral";

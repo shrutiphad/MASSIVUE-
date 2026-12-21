@@ -26,7 +26,7 @@ export default function RotatingHero() {
   const { word, color } = TEAMS[i];
   return (
     <h1>
-      <span className="sr">Get your teams working better and faster with AI. Role-based AI training for sales, finance, HR, operations and leadership.</span>
+      <span className="sr">Get your teams working better and faster with AI. Role-based AI training for HR, finance, operations and leadership.</span>
       <span aria-hidden="true">
         <span className="l1">Get your teams working better and faster with AI.</span>{" "}
         <span className="ent-l2 rot-line">
