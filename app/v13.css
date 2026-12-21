@@ -1283,18 +1283,18 @@
   .v13-climb-uni h2{text-align:left;margin-left:0;margin-right:auto;max-width:none}
 }
 @media (max-width:959px){.v13-climb-uni h2{text-align:center}}
-.v13-climb-uni .v13-climb-after .btn.p{position:relative;background:linear-gradient(135deg,#2A82C2,#1F6FA8);color:#fff;min-height:58px;padding:0 30px;font-size:1.05rem;
+.v13-climb .v13-climb-after .btn.p{position:relative;background:linear-gradient(135deg,#2A82C2,#1F6FA8);color:#fff;min-height:58px;padding:0 30px;font-size:1.05rem;
   box-shadow:0 14px 34px -12px rgba(31,111,168,.75);animation:v13-pump 2.2s ease-in-out infinite}
-.v13-climb-uni .v13-climb-after .btn.p::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:v13-ring 2.2s ease-out infinite}
-.v13-climb-uni .v13-climb-after .btn.p:hover{animation-play-state:paused;transform:translateY(-2px) scale(1.03);background:linear-gradient(135deg,#3390D3,#2479B6)}
+.v13-climb .v13-climb-after .btn.p::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:v13-ring 2.2s ease-out infinite}
+.v13-climb .v13-climb-after .btn.p:hover{animation-play-state:paused;transform:translateY(-2px) scale(1.03);background:linear-gradient(135deg,#3390D3,#2479B6)}
 @keyframes v13-pump{0%,100%{transform:scale(1)}14%{transform:scale(1.045)}28%{transform:scale(1)}42%{transform:scale(1.025)}56%{transform:scale(1)}}
 @keyframes v13-ring{0%{box-shadow:0 0 0 0 rgba(42,130,194,.55)}70%{box-shadow:0 0 0 16px rgba(42,130,194,0)}100%{box-shadow:0 0 0 0 rgba(42,130,194,0)}}
-@media (prefers-reduced-motion:reduce){.v13-climb-uni .v13-climb-after .btn.p,.v13-climb-uni .v13-climb-after .btn.p::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.v13-climb .v13-climb-after .btn.p,.v13-climb .v13-climb-after .btn.p::after{animation:none}}
 /* FINAL-1h: Browse button white, dark text and border; the pop is a navy ring pulsing out from the border (no fill colour) */
-.v13-climb-uni .v13-climb-after .btn.p{background:#fff;color:var(--deep);border:2px solid var(--deep);
+.v13-climb .v13-climb-after .btn.p{background:#fff;color:var(--deep);border:2px solid var(--deep);
   box-shadow:0 12px 28px -16px rgba(14,31,47,.55);animation:none}
-.v13-climb-uni .v13-climb-after .btn.p .ar{background:var(--deep);color:#fff}
-.v13-climb-uni .v13-climb-after .btn.p::after{inset:-2px;animation:v13-ring-d 2s ease-out infinite}
-.v13-climb-uni .v13-climb-after .btn.p:hover{background:#fff;transform:translateY(-2px);box-shadow:0 16px 32px -14px rgba(14,31,47,.6)}
+.v13-climb .v13-climb-after .btn.p .ar{background:var(--deep);color:#fff}
+.v13-climb .v13-climb-after .btn.p::after{inset:-2px;animation:v13-ring-d 2s ease-out infinite}
+.v13-climb .v13-climb-after .btn.p:hover{background:#fff;transform:translateY(-2px);box-shadow:0 16px 32px -14px rgba(14,31,47,.6)}
 @keyframes v13-ring-d{0%{box-shadow:0 0 0 0 rgba(14,31,47,.45)}70%{box-shadow:0 0 0 14px rgba(14,31,47,0)}100%{box-shadow:0 0 0 0 rgba(14,31,47,0)}}
-@media (prefers-reduced-motion:reduce){.v13-climb-uni .v13-climb-after .btn.p::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.v13-climb .v13-climb-after .btn.p::after{animation:none}}
