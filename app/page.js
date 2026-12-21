@@ -37,14 +37,14 @@ export default function Home() {
           <Link className="ocard v13-org" href="/academy/enterprises">
             <img className="v13-org-bg" src="/img/v13-org-ent.jpg" alt="" aria-hidden="true" />
             <span className="v13-org-veil" aria-hidden="true" />
-            <h3>Enterprises &amp; startups</h3>
+            <h3><span className="org-l">Enterprises &amp;</span> <span className="org-l">startups</span></h3>
             <p>Upskill your teams to do the work better and faster.</p>
             <span className="og">See how it works →</span>
           </Link>
           <Link className="ocard v13-org" href="/academy/universities">
             <img className="v13-org-bg" src="/img/v13-org-uni.jpg" alt="" aria-hidden="true" />
             <span className="v13-org-veil" aria-hidden="true" />
-            <h3>Universities &amp; institutions</h3>
+            <h3><span className="org-l">Universities &amp;</span> <span className="org-l">institutions</span></h3>
             <p>Upskill your faculty. Give your students exposure to industry AI courses.</p>
             <span className="og">See how it works →</span>
           </Link>

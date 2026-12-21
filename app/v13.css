@@ -980,3 +980,6 @@
 .v13-tnode.is-on{color:#fff}
 .v13-lcard-dot{display:inline-grid;place-items:center;width:1.5em;height:1.5em;margin-right:.45em;border-radius:50%;background:var(--blue);color:#fff;font-size:.7em;font-weight:700;vertical-align:.12em}
 .v13-lcard:nth-child(n+3) .v13-lcard-dot{background:#fff;color:var(--deep)}
+
+/* Org card titles: always two lines, same break on both cards */
+.org-l{display:block}
