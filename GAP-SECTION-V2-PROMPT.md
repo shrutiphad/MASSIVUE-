@@ -1,5 +1,7 @@
 # Gap section, version 2: enterprises + universities (final-1)
 
+> Superseded by GAP-SECTION-V3-PROMPT.md. Do not run this file.
+
 Replaces `GAP-SECTION-PROMPT.md` (version 1). Already built; use this file for any later change.
 Load skills: `responsive-split`, `mobile-check`, `massivue-website-strategist`, `massivue-copy`.
 
