@@ -1,6 +1,7 @@
 import "../../v13.css";
 import { Reveal, Btn, BrowseBtn, Faq, Newsletter } from "../../../components/ui";
 import { CAL, TEST } from "../../../lib/site";
+import GapSection from "../../../components/v13/GapSection";
 import Offer from "../../../components/v13/ent/Offer";
 import CourseFlow from "../../../components/v13/CourseFlow";
 import Levels from "../../../components/v13/Levels";
@@ -14,7 +15,7 @@ export const metadata = {
 
 /* Never: campus, classroom, placement, job-ready, industry-ready, "real industry projects". */
 
-/* Order: Hero → Stats + Three ways (on the photo) → Start with one department → Learning path (+ Browse) → FAQ → Call (agenda card) → newsletter */
+/* Order: Hero → Stats + Three ways (on the photo) → The gap in three statements → Start with one department → Learning path (+ Browse) → FAQ → Call (agenda card) → newsletter */
 export default function Universities() {
   return (
     <>
@@ -25,6 +26,8 @@ export default function Universities() {
       </div></section>
 
       <Offer set="uni" />
+
+      <GapSection set="uni" />
 
       <CourseFlow set="uni" stack={false} id="uni-flow-h"
         heading={<>Start with one department. <span className="soft">Expand when it works.</span></>} />

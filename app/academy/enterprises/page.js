@@ -2,6 +2,7 @@ import "../../v13.css";
 import { Reveal, Btn, BrowseBtn, Faq, Newsletter } from "../../../components/ui";
 import { CAL, TEST } from "../../../lib/site";
 import RotatingHero from "../../../components/v13/ent/RotatingHero";
+import GapSection from "../../../components/v13/GapSection";
 import Offer from "../../../components/v13/ent/Offer";
 import CourseFlow from "../../../components/v13/CourseFlow";
 import Levels from "../../../components/v13/Levels";
@@ -12,7 +13,7 @@ export const metadata = {
   description: "Role-based AI training for sales, finance, HR, operations and leadership, on the AI tools your teams already use. Start with one team.",
 };
 
-/* Order: Hero → Stats + How we train → Start with one team → Learning path (+ Browse) → FAQ → Call (agenda card) → newsletter */
+/* Order: Hero → Stats + How we train → The gap in three statements → Start with one team → Learning path (+ Browse) → FAQ → Call (agenda card) → newsletter */
 export default function Enterprises() {
   return (
     <>
@@ -22,6 +23,8 @@ export default function Enterprises() {
       </div></section>
 
       <Offer set="ent" />
+
+      <GapSection set="ent" />
 
       <CourseFlow set="ent" stack={false} id="ent-flow-h"
         heading={<>Start with one team. <span className="soft">Expand when it works.</span></>} />

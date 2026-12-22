@@ -1635,3 +1635,64 @@
   .cat-l1{white-space:nowrap}
 }
 @media (max-width:959px){.cat-sugg{width:100vw;margin:14px 0 0 calc(50% - 50vw);padding-left:max(16px,calc(50vw - 50%));padding-right:16px}}
+
+/* ===== The gap in three statements, enterprises + universities (GAP-SECTION-PROMPT.md, 22 Dec) =====
+   One statement at a time while the section is pinned. Below it, a line with a gap that widens, then closes.
+   When the gap closes, navy spreads out from that point and runs straight into the navy steps after it. */
+.gap-sec{position:relative;background:var(--card);--gap-l:var(--ink);--gap-b:#1F6FA8}
+.gap-say h2{margin:0;color:var(--gap-l);font-weight:700;letter-spacing:-.04em;line-height:1.06;text-wrap:balance}
+.gap-say h2>span{display:block}
+.gap-say h2 .gap-turn{color:var(--gap-b);margin-top:.16em}
+/* still version: no JS, reduced motion, very short screens */
+.gap-sec:not(.is-live){padding:72px 0}
+.gap-sec:not(.is-live) .gap-say{display:grid;gap:44px}
+.gap-sec:not(.is-live) .gap-line,.gap-sec:not(.is-live) .gap-wash{display:none}
+/* live version, both devices */
+.gap-sec.is-live[data-step="2"]{--gap-l:#fff;--gap-b:#8DB8DD}
+.gap-wash{position:absolute;inset:0;background:var(--deep);clip-path:circle(0 at 50% calc(100% - 100px));transition:clip-path .7s cubic-bezier(.5,0,.3,1)}
+[data-step="2"] .gap-wash{clip-path:circle(150% at 50% calc(100% - 100px));transition-duration:1s}
+.is-live .gap-pin{position:sticky;top:69px;height:calc(100svh - 69px);overflow:hidden}
+.is-live .gap-pin>.wrap{position:relative;height:100%;display:flex;flex-direction:column}
+.is-live .gap-say{flex:1;display:grid;align-items:center;min-height:0}
+.is-live .gap-beat{grid-area:1 / 1}
+.gap-w{display:inline-block}
+.is-live .gap-w{opacity:0;transform:translateY(.55em);transition:opacity .25s ease,transform .25s ease}
+.is-live .gap-beat.is-past .gap-w{transform:translateY(-.4em)}
+.is-live .gap-beat.is-on .gap-w{opacity:1;transform:none;transition:opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,1);transition-delay:calc(.15s + var(--w) * 34ms)}
+.is-live .gap-beat.is-on .gap-turn .gap-w{transition-delay:calc(.35s + var(--w) * 34ms)}
+/* statement 3 waits until the navy is behind it */
+.gap-sec.is-live[data-step="2"] .gap-beat.is-on .gap-w{transition-delay:calc(.6s + var(--w) * 34ms)}
+.gap-sec.is-live[data-step="2"] .gap-beat.is-on .gap-turn .gap-w{transition-delay:calc(.8s + var(--w) * 34ms)}
+.gap-line{position:relative;flex:none}
+.gap-track{position:relative;height:14px;overflow:hidden}
+.gap-half{position:absolute;top:0;width:50%;height:14px;color:var(--gap-l);transition:color .7s}
+.gap-half::before{content:"";position:absolute;left:0;right:0;top:5px;height:4px;background:currentColor}
+.gap-half::after{content:"";position:absolute;top:0;width:14px;height:14px;border-radius:50%;background:currentColor}
+.gap-half.l{left:0}.gap-half.l::after{right:0}
+.gap-half.r{right:0}.gap-half.r::after{left:0}
+.gap-fill{position:absolute;left:32%;width:36%;top:5px;height:4px;background:var(--gap-b);transform-origin:0 50%;transition:background-color .7s}
+.gap-ends{display:flex;justify-content:space-between;margin-top:12px;font-weight:600;color:var(--gap-l);transition:color .7s}
+.gap-mid{position:absolute;left:0;right:0;bottom:calc(100% + 10px);text-align:center;font-weight:700;color:var(--gap-b);opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s,color .7s}
+.gap-mid.is-on{opacity:1;transform:none}
+@media (min-width:960px){
+  .gap-say h2{font-size:clamp(3rem,5vw,4.7rem);max-width:15em}
+  .gap-sec:not(.is-live) .gap-say h2{font-size:3rem}
+  .gap-sec.is-live{height:270vh}
+  .is-live .gap-pin>.wrap{padding-bottom:clamp(44px,8vh,84px)}
+  .gap-ends,.gap-mid{font-size:1.1rem}
+}
+@media (max-width:959px){
+  .gap-say h2{font-size:min(3.2rem,calc((100vw - 40px) / 9.4))}
+  .gap-sec:not(.is-live) .gap-say h2{font-size:min(2.4rem,calc((100vw - 40px) / 10))}
+  main > section.gap-sec.is-live{display:block;min-height:0;height:250svh}
+  .is-live .gap-pin>.wrap{padding-bottom:36px}
+  .gap-track,.gap-half{height:12px}
+  .gap-half::before,.gap-fill{top:4px}
+  .gap-half::after{width:12px;height:12px}
+  .gap-ends,.gap-mid{font-size:15px}
+}
+/* small phones: keep statement and line clear of each other */
+@media (max-width:959px) and (max-height:600px){
+  .is-live .gap-say h2{font-size:min(1.95rem,calc((100vw - 40px) / 9.8))}
+  .is-live .gap-pin>.wrap{padding-bottom:22px}
+}
