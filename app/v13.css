@@ -1763,3 +1763,16 @@
   html:has(.v13-flow) main > section:not(.is-stepped),.v13-stops i{scroll-snap-align:start;scroll-snap-stop:always}
   html:has(.v13-flow) footer{scroll-snap-align:end}
 }
+/* ===== GAP-LAPTOP-FINE: laptop uses the phone's sleek look (small point, name in the label row) ===== */
+@media (min-width:960px){
+  .gap-sec{--endb:30px}
+  .gap-knot::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--ink);opacity:0;transform:scale(0);
+    transition:opacity .3s,transform .5s,background-color .6s,box-shadow .6s}
+  [data-step="1"] .gap-knot::before,[data-step="2"] .gap-knot::before{opacity:1;transform:none;transition:opacity .3s .2s,transform .7s .2s cubic-bezier(.2,1.4,.4,1),background-color .6s,box-shadow .6s}
+  [data-step="1"] .gap-knot::before{box-shadow:0 0 0 6px rgba(31,111,168,.14)}
+  [data-step="2"] .gap-knot::before{background:#fff;box-shadow:0 0 0 6px rgba(141,184,221,.2),0 0 34px 10px rgba(141,184,221,.55)}
+  .gap-knot i,[data-step="2"] .gap-knot i{position:absolute;bottom:calc(var(--endb) - var(--low));padding:0;background:none;box-shadow:none;color:var(--gap-l);font-size:1.1rem;line-height:1.5;transform:translateY(8px)}
+  [data-step="1"] .gap-knot i,[data-step="2"] .gap-knot i{transform:none;transition:opacity .4s .3s,transform .6s .3s cubic-bezier(.16,1,.3,1),color .6s}
+  .gap-end{line-height:1.5;font-weight:500;bottom:var(--endb);opacity:.72}
+  .gap-wash{background:radial-gradient(60% 34% at 50% calc(100% - var(--low)),#17395A 0%,transparent 72%),var(--deep)}
+}
