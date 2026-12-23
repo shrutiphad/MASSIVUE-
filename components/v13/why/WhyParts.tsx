@@ -13,7 +13,7 @@ export function HeroPromise() {
   const armed = useArmed();
   return (
     <div className={`wrap wst${armed ? " is-live" : ""}`}>
-      <h1><span className="a">We teach what we do</span> <span className="b">for clients.</span></h1>
+      <h1><span className="a">We teach what we do</span> <span className="b">for our clients.</span></h1>
       <p>MASSIVUE is an <b>award-winning</b> <b>AI</b> and <b>sustainability</b> consulting firm, founded in <b>Singapore</b> in 2020.</p>
     </div>
   );
