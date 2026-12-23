@@ -1712,3 +1712,54 @@
   .is-live .gap-say h2{font-size:min(1.8rem,calc((100vw - 40px) / 11.4))}
   .gap-sec[data-set=uni].is-live .b1 h2{font-size:min(1.6rem,calc((100vw - 40px) / 12.6))}
 }
+
+/* ===== Phones: one section fills the whole screen (23 Dec 2026) =====
+   iPhone Safari hides its address bar while scrolling, so the screen grows by --bar. Sections sized
+   in svh then leave a strip where the next section shows. Fill the large screen (lvh), and keep the
+   content inside the small one. Laptop is not touched by anything in this block. */
+@media (max-width:959px){
+  :root{--bar:calc(100lvh - 100svh)}
+  main > section:not(.v13-climb.is-live,.gap-sec.is-live,.hero,.v13-stats){min-height:calc(100lvh - var(--hdr))}
+  .v13-flow[data-set] .v13-flow-pin{min-height:calc(100lvh - var(--hdr))}
+  /* threads section: navy reaches the bottom edge, stream and labels stay above the address bar */
+  .is-live .gap-pin{height:calc(100lvh - 69px)}
+  .gap-sec{--low:calc(104px + var(--bar));--endb:calc(30px + var(--bar))}
+}
+@media (max-width:959px) and (max-height:620px){.gap-sec{--low:calc(80px + var(--bar));--endb:calc(18px + var(--bar))}}
+
+/* From one course to a certification: the screen holds still, one swipe = one card */
+@media (max-width:959px){
+  main > section.v13-flow.is-stepped{display:block;min-height:0;height:calc(100lvh - var(--hdr) + 210svh);background:var(--deep)}
+  .v13-flow.is-stepped .v13-flow-pin{position:sticky;top:var(--hdr);height:calc(100lvh - var(--hdr));min-height:0;padding:0 0 var(--bar);
+    background:radial-gradient(520px 420px at 50% 0%,rgba(31,111,168,.22),transparent 70%),var(--deep)}
+  .v13-flow.is-stepped .v13-steps{gap:18px}
+  .v13-stops{position:absolute;inset:0;pointer-events:none}
+  .v13-stops i{position:absolute;left:0;width:1px;height:calc(100svh - var(--hdr))}
+  .v13-stops i:nth-child(1){top:0}.v13-stops i:nth-child(2){top:70svh}.v13-stops i:nth-child(3){top:140svh}.v13-stops i:nth-child(4){top:210svh}
+  /* not reached yet: visible but quiet, so the eye stays on the white card */
+  .is-stepped .v13-step-body{transition:opacity .6s ease,background-color .6s ease,border-color .6s ease,box-shadow .6s ease}
+  .is-stepped .v13-step[data-state=next] .v13-step-body{opacity:.42}
+}
+/* short phones: spacing shrinks with the screen (svh, so it never jumps when the address bar hides) */
+@media (max-width:959px){
+  main .v13-flow.is-stepped .v13-steps{gap:clamp(11px,calc((100svh - 570px) * .22),18px)}
+  main .v13-flow.is-stepped h2{margin-bottom:clamp(12px,calc((100svh - 540px) * .28),28px)}
+  main .v13-flow.is-stepped .v13-step .v13-step-body{--pad:clamp(8px,calc((100svh - 540px) * .15),18px);padding-top:var(--pad);padding-bottom:var(--pad);min-height:clamp(62px,calc((100svh - 540px) * .7),84px)}
+}
+@media (max-width:959px) and (max-height:640px){main .v13-flow.is-stepped h2{font-size:1.5rem}main .v13-flow.is-stepped .v13-flow-after{margin-top:14px}}
+
+/* What we teach: short phones only, so the grid and the button fit one screen */
+@media (max-width:959px){
+  main .v13-themes{--t:clamp(6px,calc((100svh - 560px) * .1 + 6px),12px);padding:clamp(8px,calc((100svh - 540px) * .3),22px) 0}
+  main .v13-themes .v13-bento .lead{padding-top:var(--t);padding-bottom:var(--t)}
+  main .v13-themes .v13-bento .v13-tile:not(.lead){padding-top:min(10px,var(--t));padding-bottom:min(10px,var(--t))}
+  main .v13-themes .v13-themes-cta{margin-top:clamp(10px,calc((100svh - 540px) * .16),16px)}
+}
+
+/* Home, enterprises, universities: scrolling always settles on one full section, never between two */
+@media (max-width:959px) and (min-height:540px) and (orientation:portrait) and (prefers-reduced-motion:no-preference){
+  html:has(.v13-flow){scroll-snap-type:y mandatory;scroll-padding-top:var(--hdr)}
+  html:has(.v13-flow):has(input:focus,textarea:focus){scroll-snap-type:none}
+  html:has(.v13-flow) main > section:not(.is-stepped),.v13-stops i{scroll-snap-align:start;scroll-snap-stop:always}
+  html:has(.v13-flow) footer{scroll-snap-align:end}
+}

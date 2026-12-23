@@ -37,7 +37,9 @@ description: Use before ANY visual change on the MASSIVUE Academy site (main, en
 
 ## Phone section rule (all three pages)
 Each full section on phones fills the screen edge to edge, like the hero:
-- `min-height: calc(100svh - var(--hdr, 64px))`, content centred vertically, background runs full width and full height.
+- `min-height: calc(100lvh - var(--hdr))`, content centred vertically, background runs full width and full height. Use `lvh`, not `svh`: iPhone Safari hides its address bar while scrolling, and an `svh` section then leaves a strip where the next section shows. Keep content inside the small screen with `--bar` (= 100lvh - 100svh).
+- Home, enterprises and universities use firm scroll snapping on phones (end of `app/v13.css`). Scrolling must always settle on one full section. Never remove it.
+- Step-by-step sections hold still on screen: one swipe = one card (`.v13-stops` in `CourseFlow.tsx`). Never tie the highlight to the section arriving.
 - When a section's top reaches the header, no strip of the previous or next section is visible.
 - Short sections: centre the content; long sections (FAQ, catalogue) simply grow.
 - Adjacent sections with the same background must not show a seam.

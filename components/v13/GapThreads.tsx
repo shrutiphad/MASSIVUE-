@@ -25,7 +25,7 @@ export default function GapThreads({ progress, step, knot, reach }:
   useEffect(() => {
     const c = cv.current, g = c?.getContext("2d");
     if (!c || !g) return;
-    let W = 0, H = 0, cx = 0, cy = 0, phone = false, raf = 0, last = 0, clock = 0, light = 0;
+    let W = 0, H = 0, cx = 0, cy = 0, floor = 0, phone = false, raf = 0, last = 0, clock = 0, light = 0;
     const fit = () => {
       const r = c.getBoundingClientRect(), k = knot.current?.getBoundingClientRect();
       const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -34,6 +34,8 @@ export default function GapThreads({ progress, step, knot, reach }:
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       cx = k ? k.left - r.left + k.width / 2 : W / 2;
       cy = k ? k.top - r.top + k.height / 2 : H * 0.8;
+      const end = c.parentElement?.querySelector(".gap-end")?.getBoundingClientRect();
+      floor = phone && end ? end.top - r.top - 6 : H - 72;   // top of the labels under the threads
     };
     const draw = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; clock += dt;
@@ -44,7 +46,7 @@ export default function GapThreads({ progress, step, knot, reach }:
       const N = phone ? 15 : 44, P = phone ? 64 : 72;
       const wild = phone ? Math.min(84, H * 0.14) : Math.min(240, H * 0.28);
       const fanL = phone ? 30 : 84, fanR = phone ? 15 : 52, mid = cx / W;
-      const room = clamp((H - cy - (phone ? 56 : 72)) / (wild * 0.85));
+      const room = clamp((floor - cy) / (wild * 0.85));
       g.clearRect(0, 0, W, H);
       g.lineCap = "round"; g.lineJoin = "round";
       for (let i = 0; i < N; i++) {

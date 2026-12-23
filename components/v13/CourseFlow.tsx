@@ -8,10 +8,12 @@ import { UNI_STEPS } from "../../lib/university";
 import { useArmed, useMedia } from "./motion";
 
 /* Desktop: the section is tall and its inner frame is sticky (pure CSS), so the page
-   scrolls natively while each step arrives in turn. Mobile: a vertical list whose line
-   fills as it passes. Scroll progress runs through a soft spring so everything glides.
+   scrolls natively while each step arrives in turn. Phone: the section fills the screen and
+   holds still; one swipe moves the highlight one card on (snap stops, see .v13-stops in v13.css).
+   Very short phones: a plain list whose line fills as it passes. Scroll progress runs through a soft spring so everything glides.
    Without JS, or with reduced motion, the whole flow is shown at once. */
 const DESK = "(min-width: 960px) and (prefers-reduced-motion: no-preference)";
+const PHONE_PIN = "(max-width: 959px) and (min-height: 540px)";
 const T_DESK = [0, 0.24, 0.48, 0.72];      // section progress at which each step lands
 const T_MOB = [0, 1 / 3, 2 / 3, 1];         // list progress at which each step lands
 const WIN = 0.16;                            // how long a step takes to arrive
@@ -57,6 +59,8 @@ export default function CourseFlow({ set = "home", id = "v13-flow-h", stack = tr
   }, []);
   const armed = useArmed();
   const desk = useMedia(DESK);
+  const phonePin = useMedia(PHONE_PIN);
+  const stepped = armed && phonePin;         // phone: pinned, one card per swipe
   const T = desk ? T_DESK : T_MOB;
 
   const { scrollYProgress: secRaw } = useScroll({ target: sec, offset: ["start start", "end end"] });
@@ -65,13 +69,17 @@ export default function CourseFlow({ set = "home", id = "v13-flow-h", stack = tr
   const { scrollYProgress: listHome } = useScroll({ target: list, offset: ["start 88%", "end 100%"] });
   const secP = useSpring(secRaw, SPRING);
   const listP = useSpring(listHome, SPRING);
+  const { scrollYProgress: stepRaw } = useScroll({ target: sec, offset: ["start 69px", "end end"] });
+  const stepP = useSpring(stepRaw, SPRING);
 
   const deskSteps = [useStep(secP, T_DESK[0]), useStep(secP, T_DESK[1]), useStep(secP, T_DESK[2]), useStep(secP, T_DESK[3])];
   const mobSteps = [useStep(listP, T_MOB[0]), useStep(listP, T_MOB[1]), useStep(listP, T_MOB[2]), useStep(listP, T_MOB[3])];
 
   /* line fill, the travelling light at its tip, and the glow behind the active step */
   const railX = useTransform(secP, [0, T_DESK[3], 1], [0, 1, 1]);
-  const railY = useTransform(listP, [0, 1], [0, 1]);
+  const railList = useTransform(listP, [0, 1], [0, 1]);
+  const railStep = useTransform(stepP, [0, 0.95], [0, 1]);
+  const railY = stepped ? railStep : railList;
   const glowX = useTransform(railX, (v) => `${12.5 + v * 75}%`);
   const glowY = useTransform(railY, (v) => `${6 + v * 88}%`);
 
@@ -82,14 +90,17 @@ export default function CourseFlow({ set = "home", id = "v13-flow-h", stack = tr
     setActive((prev) => (prev === a ? prev : a));
   };
   useMotionValueEvent(secP, "change", (v) => desk && track(v));
-  useMotionValueEvent(listP, "change", (v) => !desk && track(v));
+  useMotionValueEvent(listP, "change", (v) => !desk && !stepped && track(v));
+  /* the highlight changes halfway between two cards, then plays on its own clock */
+  useMotionValueEvent(stepRaw, "change", (v) => stepped && setActive(v < 0.16 ? 0 : v < 0.48 ? 1 : v < 0.8 ? 2 : 3));
 
   const live = armed;                       // animate only when JS runs and motion is allowed
   const current = live ? active : STEPS.length - 1;
   const steps = desk ? deskSteps : mobSteps;
 
   return (
-    <section className={`v13-flow${live ? " is-live" : ""}`} data-set={set} ref={sec} aria-labelledby={id}>
+    <section className={`v13-flow${live ? " is-live" : ""}${stepped ? " is-stepped" : ""}`} data-set={set} ref={sec} aria-labelledby={id}>
+      {stepped && <span className="v13-stops" aria-hidden="true"><i /><i /><i /><i /></span>}
       <div className="v13-flow-pin"><div className="wrap">
         <h2 id={id}>{heading}</h2>
 
@@ -108,7 +119,7 @@ export default function CourseFlow({ set = "home", id = "v13-flow-h", stack = tr
               const s = steps[i];
               return (
                 <motion.li key={title} className="v13-step" data-state={state}
-                  style={live ? { opacity: s.opacity, y: s.y, scale: s.scale, filter: s.filter } : undefined}
+                  style={stepped ? { opacity: 1, y: 0, scale: 1, filter: "none" } : live ? { opacity: s.opacity, y: s.y, scale: s.scale, filter: s.filter } : undefined}
                   aria-current={live && i === current ? "step" : undefined}>
                   <span className="v13-node" aria-hidden="true" />
                   <div className="v13-step-body">
