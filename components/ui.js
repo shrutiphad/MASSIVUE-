@@ -145,6 +145,7 @@ export function GateProvider({ children }) {
   const after = useRef(null);
   useEffect(() => { try { setUnlocked(!!localStorage.getItem("mv8_email")); } catch (e) {} }, []);
   useEffect(() => { if (!open) return; const k = (e) => e.key === "Escape" && setOpen(false); window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [open]);
+  const unlock = (v) => { try { localStorage.setItem("mv8_email", v); } catch (e) {} setUnlocked(true); };
   const ask = (t, cb) => { if (unlocked) { cb && cb(); return; } setTitle(t || `See all ${NUM.courses} courses`); after.current = cb || null; setOpen(true); };
   const submit = (e) => {
     e.preventDefault(); const v = e.target.email.value.trim();
@@ -152,14 +153,14 @@ export function GateProvider({ children }) {
     setUnlocked(true); setOpen(false); after.current && after.current(); after.current = null;
   };
   return (
-    <GateCtx.Provider value={{ ask, unlocked }}>
+    <GateCtx.Provider value={{ ask, unlock, unlocked }}>
       {children}
       {open && (
         <div className="modal" role="dialog" aria-modal="true" aria-labelledby="gate-t" onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
           <motion.div className="mbox" initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.35, ease }}>
             <button className="mx" aria-label="Close" onClick={() => setOpen(false)}>×</button>
             <h3 id="gate-t">{title}</h3>
-            <p>Enter your email to see every course. We will also send you the course guide.</p>
+            <p>Enter your email to see every course.</p>
             <form onSubmit={submit}>
               <label className="sr" htmlFor="gate-e">Email</label>
               <input id="gate-e" name="email" className="field" type="email" required autoFocus placeholder="you@company.com" />
@@ -174,9 +175,7 @@ export function GateProvider({ children }) {
 }
 export const useGate = () => useContext(GateCtx);
 
-/* "Browse all N" button that asks for an email first */
+/* "Browse all N" goes straight to the catalogue. The email is asked there, after the visitor has seen real courses (23 Dec). */
 export function BrowseBtn({ label = `Browse all ${NUM.courses} micro-credentials`, kind = "p" }) {
-  const g = useGate();
-  const go = () => { window.location.href = "/courses"; };
-  return <Btn kind={kind} onClick={() => g.ask(`Browse all ${NUM.courses} micro-credentials`, go)}>{label}</Btn>;
+  return <Btn kind={kind} href="/courses">{label}</Btn>;
 }

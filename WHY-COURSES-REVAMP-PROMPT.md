@@ -1,3 +1,5 @@
+> Superseded by WHY-COURSES-V3-PROMPT.md. Do not run this file.
+
 # Prompt: premium revamp of /why-massivue and /courses (final-1)
 
 Load skills first: `responsive-split`, `mobile-check`, `massivue-website-strategist`, `massivue-copy`.

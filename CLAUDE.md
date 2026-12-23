@@ -25,8 +25,8 @@ Owner: Shruti Phad (AI Business Developer). Final public deploy is done by MASSI
 | Main page | `app/page.js` |
 | For enterprises | `app/academy/enterprises/page.js` |
 | For universities | `app/academy/universities/page.js` |
-| Course catalogue (search + email gate) | `app/courses/Catalogue.js` |
-| Why MASSIVUE | `app/why-massivue/page.js` |
+| Explore courses (sentence → path, search, email box) | `app/courses/Catalogue.js`, `app/courses/courses.css`, `lib/paths.js` |
+| Why MASSIVUE | `app/why-massivue/page.js`, `why.css`, `components/v13/why/WhyParts.tsx`. Spec: `WHY-COURSES-V3-PROMPT.md` |
 | Nav, buttons, Reveal/Stagger animations, email gate, newsletter, FAQ | `components/ui.js` |
 | Numbers section, breadcrumb | `components/Sections.js` |
 | Icons (inline SVG) | `components/Icons.js` |
@@ -37,7 +37,7 @@ Owner: Shruti Phad (AI Business Developer). Final public deploy is done by MASSI
 1. **Mobile first.** Most visitors are on phones. Every change must look right at 320, 375, 390 and 430 px with no sideways scroll. If something can't fit on mobile, remove it.
 2. **No small label text** above headings (no "WHAT YOU GET", "FOR ORGANISATIONS" eyebrows) and no filler captions. It must read like a website, not a presentation.
 3. **Hierarchy (Sahil's rule):** the biggest thing on screen is the main message; the CTA is the highlight; nothing animated in the hero competes with the headline.
-4. **Lead captures stay:** Take the free AI fluency test · Browse all 32 (email gate) · Book a call (Calendly) · Subscribe.
+4. **Lead captures stay:** Take the free AI fluency test · Browse all 32 (opens /courses directly; 4 courses open, then the email box on that page opens the rest) · Book a call (Calendly) · Subscribe.
 5. **Colours:** MASSIVUE navy (`--deep #0E1F2F`, `--deep2 #16324D`, text `--ink #0E2A47`), blue `#1F6FA8`. Accents only: green `#2F8559`, amber `#C2811F`, coral `#D65A3A`. **No purple.** No bright blue text on blue backgrounds.
 6. **"AI" must be visible** in the main message (Sandeep's feedback).
 7. Never use the word "campus".
@@ -53,7 +53,7 @@ Owner: Shruti Phad (AI Business Developer). Final public deploy is done by MASSI
 | The "78% got a bigger role" survey figure |
 | Faculty sessions "in the subjects they already teach" (we teach AI in general) |
 
-Approved numbers: 5,000+ professionals trained · 32 micro-credentials · 14 certifications · 3 industry awards (Singapore Business Awards 2026; CorporateLiveWire 2024/25; Carbon Management Supplier, The Matcha Initiative). Education partners: NTUC LearningHub, Asia e University, TÜV NORD, NOCN Group.
+Approved numbers: 5,000+ professionals trained · 32 micro-credentials · 14 certifications · 3 industry awards (Singapore Business Awards 2026; CorporateLiveWire 2024/25; Carbon Management Supplier, The Matcha Initiative). Logo trail on Why MASSIVUE: always headed "Partners and platforms we work with" (massivue.com wording), never "clients". Education partners: NTUC LearningHub, Asia e University, TÜV NORD, NOCN Group.
 
 ## How to think about every change (Shruti's brief, 21 Dec)
 Load the `massivue-website-strategist` skill for any website task. In short:
