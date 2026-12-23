@@ -78,11 +78,11 @@ Why both: threads follow the finger, which feels alive. Words play on their own 
 ## 7. Threads (canvas)
 | | Laptop | Phone |
 |---|---|---|
-| Threads | 44 | 22 |
-| Points per thread | 72 | 40 |
-| Line width | 1.9 → 1.5px | 1.5 → 1.3px |
-| Loose height | 28% of the screen, max 240px | 20%, max 120px |
-| Fan at the left / right when in order | ±84 / ±52px | ±40 / ±26px |
+| Threads | 44 | 15 |
+| Points per thread | 72 | 64 |
+| Line width | 1.9 → 1.5px | 1px hairline, fading out at both screen edges |
+| Loose height | 28% of the screen, max 240px | 14%, max 84px |
+| Fan at the left / right when in order | ±84 / ±52px | ±30 / ±15px, meeting in one point |
 
 - Loose: each thread = two slow sine waves with its own frequency, start and direction. Quieter on the left, wilder on the right.
 - Colours when loose: navy `#0E2A47`, blue `#1F6FA8`, amber `#C2811F`, coral `#D65A3A`, green `#2F8559`. In order: all blue. On navy: light blue `#8DB8DD`, every fourth white. No purple.
@@ -103,10 +103,19 @@ Why both: threads follow the finger, which feels alive. Words play on their own 
 | Section height | 310vh | 280svh |
 | Statement size | 2.7–4.2rem, max 16.5em wide | about 34px at 390px wide |
 | Universities statement 2 (longest) | 2.4–3.7rem | about 30px |
-| Pill distance from bottom | 20vh (130–178px) | 112px; 92px on short phones |
-| End labels | 1.1rem, on the page grid | 15px, 20px gutters |
+| Pill distance from bottom | 20vh (130–178px) | 104px; 80px on short phones |
+| End labels | 1.1rem, on the page grid | 14px (13px under 360px wide), 20px gutters |
 
 Phone rules sit only in `@media (max-width:959px)`. Use `svh`, never `vh`, on phones, so the iPhone address bar does not cut it.
+
+**Phone bottom area (redesigned 23 Dec: the pill version looked clumsy)**
+- No pill on phones. A 9px point sits where the lines meet: navy with a soft blue ring, white with a glow on navy.
+- One quiet row underneath, all on one line: left end, **MASSIVUE Academy**, right end. The ends are lighter in weight and colour.
+- Lines use one blue family only (navy, blue, light blue). No amber, coral or green on phones.
+- Longer, calmer waves. They come into order faster: scroll 0.27 – 0.44.
+- Enterprises: no dots. Universities: tiny 1.8px dots, and the two lines that reach "Industry" are darker and 1.5px.
+- On navy: five soft streaks of light instead of round dots.
+- Never bring the pill, thicker lines or extra colours back on phones.
 
 ## 10. Performance and access
 - Draw only while the section is on screen (IntersectionObserver). Stop completely outside it.
