@@ -1,5 +1,5 @@
 import "../../v13.css";
-import { Reveal, Btn, BrowseBtn, Faq, Newsletter } from "../../../components/ui";
+import { Reveal, Btn, BrowseBtn, Faq } from "../../../components/ui";
 import { CAL, TEST } from "../../../lib/site";
 import RotatingHero from "../../../components/v13/ent/RotatingHero";
 import GapSection from "../../../components/v13/GapSection";
@@ -13,7 +13,7 @@ export const metadata = {
   description: "Role-based AI training for sales, finance, HR, operations and leadership, on the AI tools your teams already use. Start with one team.",
 };
 
-/* Order: Hero → Stats + How we train → The gap in three statements → Start with one team → Learning path (+ Browse) → FAQ → Call (agenda card) → newsletter */
+/* Order: Hero → Stats + How we train → The gap in three statements → Start with one team → Learning path (+ Browse) → FAQ (with a call nudge) → Call (with the newsletter row) → footer */
 export default function Enterprises() {
   return (
     <>
@@ -32,8 +32,9 @@ export default function Enterprises() {
       <Levels heading={<>A learning path for every role, <span className="soft">from new joiners to leaders.</span></>}
         after={<BrowseBtn />} />
 
-      <section className="sec"><div className="wrap">
-        <Reveal className="head c"><h2>FAQ</h2></Reveal>
+      <section className="sec faq2"><div className="wrap faq2-in">
+        <Reveal className="faq2-head"><h2>Questions <span className="soft">before you book.</span></h2>
+          <p>Anything else? <a href={CAL + "enterprise"} target="_blank" rel="noopener">Ask us on a call →</a></p></Reveal>
         <Faq items={[
           ["Will it work with our AI tools?", "Yes. We train on the tools you already use, such as Microsoft Copilot, ChatGPT Enterprise, Claude or Gemini, and on your approved internal tools."],
           ["Do people need a technical background?", "No. The programme is built for non-technical teams. Technical teams can go further with the Practitioner courses."],
@@ -44,11 +45,8 @@ export default function Enterprises() {
       </div></section>
 
       <CallSection href={CAL + "enterprise"} heading={<>Let's start with one team <span className="it">and one workflow.</span></>}
-        agenda={["Pick the team and the workflow", "Agree how we measure before and after", "Leave with a 10-person pilot plan"]} />
-
-      <div className="call-nl"><div className="wrap">
-        <Newsletter text="Practical notes on AI adoption for business teams. About once a month." />
-      </div></div>
+        line="A free 30-minute video call. You leave with a plan for a 10-person pilot."
+        nl="One practical note a month on AI adoption for business teams." />
     </>
   );
 }

@@ -1776,3 +1776,65 @@
   .gap-end{line-height:1.5;font-weight:500;bottom:var(--endb);opacity:.72}
   .gap-wash{background:radial-gradient(60% 34% at 50% calc(100% - var(--low)),#17395A 0%,transparent 72%),var(--deep)}
 }
+/* ===== CLOSE-2 (enterprises + universities): FAQ with a call nudge → one navy close (call + newsletter row) → footer ===== */
+.faq2-head h2{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.1;text-wrap:balance}
+.faq2-head h2 .soft{display:block}
+.faq2-head p{margin:14px 0 0;color:#4A5D72;line-height:1.5}
+.faq2-head a{color:#1F6FA8;font-weight:600;white-space:nowrap}
+.faq2-head a:hover{text-decoration:underline;text-underline-offset:4px}
+.faq2 .faq{margin:0;max-width:none}
+.call2{background:radial-gradient(60% 90% at 85% 0%,rgba(47,123,180,.32),transparent 62%),linear-gradient(180deg,var(--deep2) 0%,var(--deep) 78%)}
+.call2-line{margin:0;color:#C9D9E8;line-height:1.5}
+.call2-act{display:flex;align-items:center}
+.call2-btn{font-weight:700}
+.call2-nl{border-top:1px solid rgba(255,255,255,.12)}
+.call2-nl p{margin:0;color:#AFC2D5;line-height:1.5}
+.call2-nl strong{color:#fff;font-weight:600}
+.call2-nl form{display:flex;gap:10px}
+.call2-nl input{flex:1;min-width:0;height:48px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;font:inherit}
+.call2-nl input::placeholder{color:#8FA6BC}
+.call2-nl input:focus{outline:none;border-color:#8DB8DD;background:rgba(255,255,255,.1)}
+.call2-nl button{height:48px;padding:0 24px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:inherit;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+.call2-nl button:hover{background:#fff;color:var(--ink)}
+.call2-ok{color:#fff!important;font-weight:600}
+.call2.is-armed .call2-main{transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.call2.is-armed:not(.is-in) .call2-main{opacity:0;transform:translateY(24px)}
+.call2.is-armed.is-in .call2-btn .ar{animation:call-nudge .7s .9s ease-in-out 1}
+@media (prefers-reduced-motion:reduce){.call2 .call2-main{transition:none!important;opacity:1!important;transform:none!important}.call2 .call2-btn .ar{animation:none}}
+@media (min-width:960px){
+  .faq2-in{display:grid;grid-template-columns:repeat(12,1fr);column-gap:28px;align-items:start}
+  .faq2-head{grid-column:1 / span 4;position:sticky;top:110px}
+  .faq2-head h2{font-size:2.6rem}
+  .faq2-head p{font-size:1.05rem}
+  .faq2 .faq{grid-column:6 / span 7}
+  .call2{padding:128px 0 0}
+  .call2 h2{font-size:3.4rem;max-width:15em}
+  .call2 h2 .it{display:block}
+  .call2-line{margin-top:20px;font-size:1.2rem;max-width:36em}
+  .call2-act{gap:28px;margin-top:36px}
+  .call2-btn{min-height:60px;padding:0 34px;font-size:1.08rem}
+  .call2 .call-test{margin:0}
+  .call2-nl{margin-top:112px;padding:34px 0 38px;display:flex;align-items:center;justify-content:space-between;gap:40px}
+  .call2-nl p{font-size:1.02rem}
+  .call2-nl form,.call2-ok{flex:0 0 440px}
+}
+@media (max-width:959px){
+  .faq2-head{margin-bottom:22px}
+  .faq2-head h2{font-size:min(2.1rem,calc((100vw - 40px) / 10))}
+  .faq2-head p{font-size:15px}
+  main > section.call2{justify-content:stretch;padding:0}
+  .call2 > .wrap{flex:1;display:flex;flex-direction:column}
+  .call2-main{margin:auto 0;padding:48px 0 36px}
+  .call2 h2{font-size:min(2.3rem,calc((100vw - 40px) / 9.6))}
+  .call2-line{margin-top:14px;font-size:16px}
+  .call2-act{flex-direction:column;align-items:stretch;gap:18px;margin-top:26px}
+  .call2-btn{width:100%;min-height:54px}
+  .call2 .call-test{margin:0;text-align:center;font-size:.95rem}
+  .call2-nl{padding:24px 0 28px}
+  .call2-nl p{font-size:15px}
+  .call2-nl form{margin-top:14px;flex-direction:column}
+  .call2-nl input{flex:none;width:100%}
+  .call2-nl button{width:100%}
+  .call2-ok{margin-top:12px!important}
+}
+@media (max-width:359px){.call2 .call-test{font-size:13.5px;letter-spacing:-.01em}}
