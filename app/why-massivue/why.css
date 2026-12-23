@@ -10,8 +10,8 @@ main > section.st-hero.st-hero.st-hero{display:flex;align-items:center;padding:0
 .wst h1 .a{color:#1F6FA8}
 .wst h1 span{display:block}
 .wst h1 .b{font-family:var(--serif,"Fraunces",Georgia,serif);font-style:italic;font-weight:500;letter-spacing:-.03em;color:#4C97CC}
-.wst p{margin:0 auto;color:#54677B;font-weight:400;line-height:1.5;text-wrap:balance}
-.wst p b{font-weight:inherit;color:var(--deep)}   /* key words: black, same weight (23 Dec) */
+.wst p{margin:0 auto;color:#111;font-weight:400;letter-spacing:-.012em;line-height:1.5;text-wrap:balance}
+.wst p b{font-weight:500;color:var(--deep)}   /* key words: darkest navy, medium weight; rest of the sentence black (23 Dec) */
 @keyframes hero-in{from{opacity:0;transform:translateY(24px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
 @media (prefers-reduced-motion:no-preference){
   .wst .a{animation:hero-in .9s cubic-bezier(.16,1,.3,1) both}
@@ -166,7 +166,7 @@ main > section.st-hero.st-hero.st-hero{display:flex;align-items:center;padding:0
   .wst{padding-top:26px;padding-bottom:26px}
   .wst h1{font-size:min(2.75rem,calc((100vw - 40px) / 9.7))}
   .wst h1 span{display:block}
-  .wst p{margin-top:18px;font-size:min(1.16rem,4.7vw);max-width:21em}
+  .wst p{margin-top:16px;font-size:min(1.06rem,4.4vw);max-width:22em}
   .lg{padding:22px 0 24px}.lg h2{font-size:15px;margin-bottom:16px}
   .lg-view + .lg-view{margin-top:18px}
   .lg-track{animation-duration:44s}.lg-row li{padding:0 18px}.lg-row img{width:calc(var(--w) * .76)}
