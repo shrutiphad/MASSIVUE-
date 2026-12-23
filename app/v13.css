@@ -995,6 +995,8 @@
 /* ===== FINAL-1c: main page only ===== */
 /* Hero: the mild grid runs over the whole hero, same strength top to bottom */
 .home-hero.paper::before{-webkit-mask-image:none;mask-image:none;opacity:.45}
+/* 23 Dec: the same even grid over the whole first section of every page (enterprises, universities, Why MASSIVUE, courses) */
+main > section.hero.paper:first-child::before,main > section.cs.paper:first-child::before{-webkit-mask-image:none;mask-image:none;opacity:.45}
 
 @media(max-width:959px){
   /* "Built by MASSIVUE": taller than the screen, so one glance is only the photo */
