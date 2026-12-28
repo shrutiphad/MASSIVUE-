@@ -1,6 +1,6 @@
 # Explore courses, version 4 (28 Dec 2026, final-1)
 
-**Not built yet. Build this.** It replaces section 4 of `WHY-COURSES-V3-PROMPT.md`.
+**Replaced by `EXPLORE-COURSES-V5-PROMPT.md`. Do not build from this file.** It replaces section 4 of `WHY-COURSES-V3-PROMPT.md`.
 Page: `/courses`. Load skills first: `responsive-split`, `mobile-check`, `massivue-website-strategist`, `massivue-copy`.
 
 ---

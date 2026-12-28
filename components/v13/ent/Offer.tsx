@@ -28,6 +28,7 @@ export default function Offer({ set = "ent" }: { set?: "ent" | "uni" }) {
       <div className="wrap">
         <div className="ent-nums-wrap"><StatsRow /></div>
         <hr className="ent-rule" />
+        <div className="ent-ways">
         <Rise as="header"><h2 id={id}>{heading}</h2></Rise>
         <ul className="v13-icards c3 v13-stack-m">
           {items.map(({ title, line, tone, formats }, i) => {
@@ -44,6 +45,7 @@ export default function Offer({ set = "ent" }: { set?: "ent" | "uni" }) {
             );
           })}
         </ul>
+        </div>
       </div>
     </section>
   );

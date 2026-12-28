@@ -23,6 +23,7 @@
 
 | Branch | Live link (Vercel) |
 |---|---|
+| final-version (the live site) | https://massivue-academy-final-version.vercel.app |
 | v13 | https://massivue-academy-v13.vercel.app |
 | v11 | https://massivue-academy-v11.vercel.app |
 | v10 | https://massivue-academy-v10.vercel.app |

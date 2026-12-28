@@ -88,7 +88,7 @@ I want to learn → `/courses` · I lead a team → `/academy/enterprises` · I 
 Slim rows with thin lines (1.9rem laptop, 20px phone). On hover or tap the row fills navy. Then "Not sure yet? Book a call".
 
 ## 4. Explore courses (SUPERSEDED, 28 Dec)
-**Replaced by `EXPLORE-COURSES-V4-PROMPT.md`.** Kept below only as history; do not build from it.
+**Replaced by `EXPLORE-COURSES-V5-PROMPT.md`.** Kept below only as history; do not build from it.
 
 Idea: visitors do not want 32 courses. They want the right one.
 

@@ -86,7 +86,7 @@ export function Awards({ heading, line }: { heading: ReactNode; line: string }) 
       <ul ref={ref} className={`aw-set${!armed || seen ? " is-in" : ""}`}>
         {AWARDS.map((a, i) => (
           <li key={a.name} className={i ? "sm" : "lead"} style={{ ["--n" as string]: i } as CSSProperties}>
-            <Laurel /><div><h3>{a.name}</h3><p>{a.by}{a.year && <b> {a.year}</b>}</p></div>
+            <Laurel /><div><h3>{a.name}</h3><p>{a.by === "CorporateLiveWire Global Awards" ? <>Corporate<wbr />LiveWire Global Awards</> : a.by}{a.year && <b> {a.year}</b>}</p></div>
           </li>
         ))}
       </ul>

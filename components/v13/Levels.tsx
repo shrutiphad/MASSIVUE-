@@ -114,6 +114,7 @@ export default function Levels({
 
   return (
     <section ref={sec} className={`v13-climb${live ? " is-live" : ""}${className ? " " + className : ""}`} aria-labelledby="v13-climb-h">
+      {live && !desk && <div className="v13-cstops" aria-hidden="true"><i /><i /><i /><i /></div>}
       <div className="v13-climb-pin"><div className="wrap v13-climb-inner">
         <h2 id="v13-climb-h">{heading}</h2>
         {sub && <p className="v13-climb-sub">{sub}</p>}

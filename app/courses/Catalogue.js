@@ -3,19 +3,16 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Search, Lock, ChevronDown, X, ArrowUpRight, BookOpen, Award, Check } from "lucide-react";
 import MV from "../../lib/courses";
-import { FIELDS, STAGES } from "../../lib/paths";
+import { FIELDS, STAGES, pickCourses } from "../../lib/paths";
 import { CERT, NUM } from "../../lib/site";
 import { useGate } from "../../components/ui";
 
-/* Explore courses (v4, 28 Dec). Pick your role (ten visible buttons) and how much you use AI (a three-part switch)
-   → an even grid of four real courses for that role, the one to start with marked "Start here".
-   Below: all 32, the best four open, the rest named but locked behind one email box.
-   Styles: courses.css. Spec: EXPLORE-COURSES-V4-PROMPT.md */
+/* Explore courses (v5, 28 Dec). Two numbered questions, nothing chosen for the visitor: what do you work in,
+   how much do you use AI. Each answer changes the four courses below. Below that: all 32, the best four open,
+   the rest named but locked behind one email box. Styles: courses.css. Spec: EXPLORE-COURSES-V5-PROMPT.md */
 const FREE = 4;
 const AREAS = [["all", "All subjects"], [MV.AI, "AI & Digital Transformation"], [MV.SUS, "Sustainability & Green Finance"], [MV.SA, "Standalone"]];
 const LEVELS = ["Associate", "Practitioner", "Specialist", "Enterprise Leader", "Standalone"];
-const STARTER = ["ai-for-non-tech-professionals", "generative-ai-prompt-engineering", "applied-ai-hr-talent-management", "esg-sustainability-fundamentals"];
-const SWITCH = ["New to AI", "Using it already", "Going deeper"];   // STAGES 0, 1, 2
 const EASE = [0.16, 1, 0.3, 1];
 const by = (s) => MV.C.find((c) => c.s === s);
 
@@ -23,7 +20,7 @@ function Card({ c, start }) {
   return (
     <a className={`cs-card${start ? " is-start" : ""}`} href={c.url} target="_blank" rel="noopener">
       {start && <span className="cs-start">Start here</span>}
-      <span className="cs-kind"><BookOpen size={17} strokeWidth={2} aria-hidden="true" />Course · {c.m} min</span>
+      <span className="cs-kind"><BookOpen size={17} strokeWidth={2} aria-hidden="true" />{c.l === "Standalone" ? "Short course" : c.l} · {c.m} min</span>
       <h3>{c.n}</h3>
       <p>{c.d}</p>
       {CERT[c.s] && <span className="cs-cert"><Award size={17} strokeWidth={2} aria-hidden="true" /><span>Counts toward {CERT[c.s]}</span></span>}
@@ -32,11 +29,24 @@ function Card({ c, start }) {
   );
 }
 
+/* One question: number (a tick once answered), the question, and a plain "Choose one" */
+function Ask({ n, id, done, next, title, help, children, refEl }) {
+  return (
+    <div className={`cs-ask${done ? " is-done" : ""}${next ? " is-next" : ""}`} ref={refEl}>
+      <div className="cs-ask-h">
+        <span className="cs-n" aria-hidden="true">{done ? <Check size={18} strokeWidth={3} /> : n}</span>
+        <div><h2 id={id}>{title}</h2><p>{help}</p></div>
+      </div>
+      {children}
+    </div>
+  );
+}
+
 export default function Catalogue() {
   const gate = useGate();
   const reduce = useReducedMotion();
-  const mail = useRef(null), resH = useRef(null), sw = useRef([]);
-  const [role, setRole] = useState(null), [stage, setStage] = useState(0);
+  const mail = useRef(null), res = useRef(null), q1 = useRef(null), q2 = useRef(null);
+  const [role, setRole] = useState(null), [stage, setStage] = useState(null);   // both start empty: the visitor chooses
   const [anim, setAnim] = useState(false);            // first load is still; only the visitor's own choices animate
   const [q, setQ] = useState(""), [typed, setTyped] = useState("");
   const [area, setArea] = useState("all"), [level, setLevel] = useState("all");
@@ -45,31 +55,39 @@ export default function Catalogue() {
     const u = new URLSearchParams(window.location.search);
     const v = u.get("q"); if (v) { setQ(v); setTyped(v); }
     const r = u.get("role"); if (r && FIELDS.some((f) => f.k === r)) setRole(r);
+    const l = STAGES.findIndex((x) => x.k === u.get("level")); if (l >= 0) setStage(l);
   }, []);
 
   const F = role ? FIELDS.find((f) => f.k === role) : null;
-  const shown = (F ? F.p : STARTER).map(by);
-  const at = F ? STAGES[stage].at : -1;
-  const heading = F ? `4 courses for ${F.r}` : "Good courses to start with";
+  const S = stage === null ? null : STAGES[stage];
+  const both = !!F && !!S;
+  const shown = pickCourses(role, stage).map(by);
+  const head = F ? `4 courses for ${F.r}` : S ? "4 courses" : "Good courses to start with";
+  const tail = S ? ` ${S.h}` : "";
+  const sub = both ? "Change either answer and the four courses change with it."
+    : F ? "Now answer question 2 to match them to your level."
+    : S ? "Now answer question 1 to match them to your work."
+    : "Answer both questions above to get the four that fit you.";
 
-  const pick = (k) => {
-    const next = role === k ? null : k;
-    setAnim(true); setRole(next);
-    const u = new URL(window.location.href);
-    if (next) u.searchParams.set("role", next); else u.searchParams.delete("role");
+  /* after an answer, make sure the change can be seen. Phone: question 2, then the courses.
+     Laptop: slide down just enough to show the cards, with the questions still on screen. */
+  const follow = (el, room) => requestAnimationFrame(() => {
+    if (!el) return;
+    if (window.innerWidth >= 960) {
+      const y = window.scrollY, low = res.current.getBoundingClientRect().bottom + y - window.innerHeight + 24;
+      const cap = q1.current.getBoundingClientRect().top + y - 69 - 44, to = Math.min(low, cap);
+      if (to > y + 8) window.scrollTo({ top: to, behavior: reduce ? "auto" : "smooth" });
+      return;
+    }
+    const b = el.getBoundingClientRect();
+    if (b.top + Math.min(room, b.height) > window.innerHeight) window.scrollTo({ top: b.top + window.scrollY - 69 - 18, behavior: reduce ? "auto" : "smooth" });
+  });
+  const save = (key, v) => {
+    const u = new URL(window.location.href); u.searchParams.set(key, v);
     window.history.replaceState(null, "", u.pathname + u.search + u.hash);
-    /* phone: bring the results heading into view if it is below the screen */
-    requestAnimationFrame(() => {
-      const h = resH.current; if (!h || window.innerWidth >= 960) return;
-      const top = h.getBoundingClientRect().top;
-      if (top > window.innerHeight - 60) window.scrollTo({ top: top + window.scrollY - 69 - 20, behavior: reduce ? "auto" : "smooth" });
-    });
   };
-  const choose = (i) => { setStage(i); sw.current[i]?.focus(); };
-  const onSwKey = (e) => {
-    const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
-    if (d) { e.preventDefault(); choose((stage + d + 3) % 3); }
-  };
+  const pickRole = (k) => { setAnim(true); setRole(k); save("role", k); if (S) follow(res.current, 260); else follow(q2.current, 999); };
+  const pickStage = (i) => { setAnim(true); setStage(i); save("level", STAGES[i].k); follow(F || window.innerWidth >= 960 ? res.current : null, 260); };
 
   const { items, note, on } = useMemo(() => {
     const on = !!q.trim() || area !== "all" || level !== "all";
@@ -101,37 +119,33 @@ export default function Catalogue() {
     <>
       <section className="cs paper" aria-labelledby="cs-h"><div className="wrap">
         <h1 id="cs-h">Find the right course <span className="soft">for your work.</span></h1>
-        <p className="cs-lead">Short courses in AI and sustainability, about 80 minutes each. Pick your role to see yours.</p>
+        <p className="cs-lead">Short courses in AI and sustainability, about 80 minutes each. <span className="nw">Answer two questions to see yours.</span></p>
 
         <div className="cs-q">
-          <div className="cs-q-role">
-            <h2 id="cs-role-h">What do you work in?</h2>
-            <div className="cs-roles" role="group" aria-labelledby="cs-role-h">
+          <Ask n={1} id="cs-role-h" title="What do you work in?" help="Choose one." done={!!F} next={!F} refEl={q1}>
+            <div className="cs-opts cs-roles" role="group" aria-labelledby="cs-role-h">
               {FIELDS.map((f) => (
-                <button key={f.k} type="button" className="cs-role" aria-pressed={role === f.k} onClick={() => pick(f.k)}>
-                  <Check size={16} strokeWidth={3} aria-hidden="true" />{f.c}
-                </button>
+                <button key={f.k} type="button" className="cs-opt" aria-pressed={role === f.k} onClick={() => pickRole(f.k)}>{f.c}</button>
               ))}
             </div>
-          </div>
-          <div className="cs-q-ai">
-            <h2 id="cs-ai-h">How much do you use AI?</h2>
-            <div className="cs-sw" role="radiogroup" aria-labelledby="cs-ai-h" style={{ "--i": stage }} onKeyDown={onSwKey}>
-              <span className="cs-thumb" aria-hidden="true" />
-              {SWITCH.map((t, i) => (
-                <button key={t} ref={(el) => { sw.current[i] = el; }} type="button" role="radio" aria-checked={stage === i}
-                  tabIndex={stage === i ? 0 : -1} onClick={() => choose(i)}>{t}</button>
+          </Ask>
+          <Ask n={2} id="cs-ai-h" title="How much do you use AI?" help={F && !S ? "Now choose one here." : "Choose one."} done={!!S} next={!!F && !S} refEl={q2}>
+            <div className="cs-opts cs-levels" role="group" aria-labelledby="cs-ai-h">
+              {STAGES.map((x, i) => (
+                <button key={x.k} type="button" className="cs-opt" aria-pressed={stage === i} onClick={() => pickStage(i)}><b>{x.t}</b><span>{x.d}</span></button>
               ))}
             </div>
-          </div>
+          </Ask>
         </div>
 
-        <div className="cs-res">
-          <motion.h2 ref={resH} key={heading} aria-live="polite" initial={move ? { opacity: 0 } : false} animate={{ opacity: 1 }} transition={{ duration: 0.25 }}>{heading}</motion.h2>
-          <motion.ul className="cs-grid" key={role || "start"} initial={move ? "h" : false} animate="s" variants={{ s: { transition: { staggerChildren: 0.06 } } }}>
+        <div className="cs-res" ref={res}>
+          <motion.div className="cs-res-h" key={head + tail} aria-live="polite" initial={move ? { opacity: 0 } : false} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+            <h2>{head}{tail && <span className="soft">{tail}</span>}</h2><p>{sub}</p>
+          </motion.div>
+          <motion.ul className="cs-grid" key={`${role}-${stage}`} initial={move ? "h" : false} animate="s" variants={{ s: { transition: { staggerChildren: 0.07 } } }}>
             {shown.map((c, i) => (
               <motion.li key={c.s} variants={{ h: { opacity: 0, y: 16 }, s: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } } }}>
-                <Card c={c} start={i === at} />
+                <Card c={c} start={both && i === 0} />
               </motion.li>
             ))}
           </motion.ul>
