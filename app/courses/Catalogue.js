@@ -1,42 +1,75 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Search, Lock, ChevronDown, X, ArrowUpRight } from "lucide-react";
+import { Search, Lock, ChevronDown, X, ArrowUpRight, BookOpen, Award, Check } from "lucide-react";
 import MV from "../../lib/courses";
 import { FIELDS, STAGES } from "../../lib/paths";
 import { CERT, NUM } from "../../lib/site";
 import { useGate } from "../../components/ui";
 
-/* Explore courses (v3, 23 Dec). One sentence → a path of four real courses, open to everyone.
-   Everything else sits below: search and filter show the best four, the rest is blurred behind one email box.
-   Styles: courses.css. Spec: WHY-COURSES-V3-PROMPT.md */
+/* Explore courses (v4, 28 Dec). Pick your role (ten visible buttons) and how much you use AI (a three-part switch)
+   → an even grid of four real courses for that role, the one to start with marked "Start here".
+   Below: all 32, the best four open, the rest named but locked behind one email box.
+   Styles: courses.css. Spec: EXPLORE-COURSES-V4-PROMPT.md */
 const FREE = 4;
 const AREAS = [["all", "All subjects"], [MV.AI, "AI & Digital Transformation"], [MV.SUS, "Sustainability & Green Finance"], [MV.SA, "Standalone"]];
 const LEVELS = ["Associate", "Practitioner", "Specialist", "Enterprise Leader", "Standalone"];
+const STARTER = ["ai-for-non-tech-professionals", "generative-ai-prompt-engineering", "applied-ai-hr-talent-management", "esg-sustainability-fundamentals"];
+const SWITCH = ["New to AI", "Using it already", "Going deeper"];   // STAGES 0, 1, 2
+const EASE = [0.16, 1, 0.3, 1];
 const by = (s) => MV.C.find((c) => c.s === s);
 
-/* a phrase in the sentence: looks like text, opens the phone's or laptop's own picker */
-function Pick({ label, value, onChange, options }) {
-  const cur = options.find((o) => o.k === value);
+function Card({ c, start }) {
   return (
-    <span className="cs-pick"><span aria-hidden="true">{cur.t}<ChevronDown strokeWidth={2.6} /></span>
-      <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)}>{options.map((o) => <option key={o.k} value={o.k}>{o.t}</option>)}</select>
-    </span>
+    <a className={`cs-card${start ? " is-start" : ""}`} href={c.url} target="_blank" rel="noopener">
+      {start && <span className="cs-start">Start here</span>}
+      <span className="cs-kind"><BookOpen size={17} strokeWidth={2} aria-hidden="true" />Course · {c.m} min</span>
+      <h3>{c.n}</h3>
+      <p>{c.d}</p>
+      {CERT[c.s] && <span className="cs-cert"><Award size={17} strokeWidth={2} aria-hidden="true" /><span>Counts toward {CERT[c.s]}</span></span>}
+      <span className="cs-go">View course <ArrowUpRight size={17} aria-hidden="true" /></span>
+    </a>
   );
 }
 
 export default function Catalogue() {
   const gate = useGate();
   const reduce = useReducedMotion();
-  const mail = useRef(null);
-  const [field, setField] = useState("hr"), [stage, setStage] = useState("new");
+  const mail = useRef(null), resH = useRef(null), sw = useRef([]);
+  const [role, setRole] = useState(null), [stage, setStage] = useState(0);
+  const [anim, setAnim] = useState(false);            // first load is still; only the visitor's own choices animate
   const [q, setQ] = useState(""), [typed, setTyped] = useState("");
   const [area, setArea] = useState("all"), [level, setLevel] = useState("all");
-  const [ready, setReady] = useState(false);          // first paint is still; later choices animate in
-  useEffect(() => { setReady(true); const v = new URLSearchParams(window.location.search).get("q"); if (v) { setQ(v); setTyped(v); } }, []);
 
-  const F = FIELDS.find((f) => f.k === field), at = STAGES.find((s) => s.k === stage).at;
-  const path = F.p.map(by);
+  useEffect(() => {
+    const u = new URLSearchParams(window.location.search);
+    const v = u.get("q"); if (v) { setQ(v); setTyped(v); }
+    const r = u.get("role"); if (r && FIELDS.some((f) => f.k === r)) setRole(r);
+  }, []);
+
+  const F = role ? FIELDS.find((f) => f.k === role) : null;
+  const shown = (F ? F.p : STARTER).map(by);
+  const at = F ? STAGES[stage].at : -1;
+  const heading = F ? `4 courses for ${F.r}` : "Good courses to start with";
+
+  const pick = (k) => {
+    const next = role === k ? null : k;
+    setAnim(true); setRole(next);
+    const u = new URL(window.location.href);
+    if (next) u.searchParams.set("role", next); else u.searchParams.delete("role");
+    window.history.replaceState(null, "", u.pathname + u.search + u.hash);
+    /* phone: bring the results heading into view if it is below the screen */
+    requestAnimationFrame(() => {
+      const h = resH.current; if (!h || window.innerWidth >= 960) return;
+      const top = h.getBoundingClientRect().top;
+      if (top > window.innerHeight - 60) window.scrollTo({ top: top + window.scrollY - 69 - 20, behavior: reduce ? "auto" : "smooth" });
+    });
+  };
+  const choose = (i) => { setStage(i); sw.current[i]?.focus(); };
+  const onSwKey = (e) => {
+    const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+    if (d) { e.preventDefault(); choose((stage + d + 3) % 3); }
+  };
 
   const { items, note, on } = useMemo(() => {
     const on = !!q.trim() || area !== "all" || level !== "all";
@@ -49,8 +82,9 @@ export default function Catalogue() {
     return { items: list, note, on };
   }, [q, area, level]);
 
-  /* nothing searched yet: the four on the path are already open, so the list holds the other 28 */
-  const rest = !gate.unlocked && !on ? items.filter((c) => !F.p.includes(c.s)) : items;
+  /* nothing searched yet: the four in the grid above are already open, so the list holds the other 28 */
+  const ids = shown.map((c) => c.s);
+  const rest = !gate.unlocked && !on ? items.filter((c) => !ids.includes(c.s)) : items;
   const open = gate.unlocked ? rest : on ? rest.slice(0, FREE) : [];
   const shut = gate.unlocked ? [] : rest.slice(open.length);
   const clear = () => { setArea("all"); setLevel("all"); setQ(""); setTyped(""); };
@@ -61,32 +95,55 @@ export default function Catalogue() {
     </a></li>
   );
   const groups = gate.unlocked && !q.trim() ? LEVELS.map((l) => [l, open.filter((c) => c.l === l)]).filter(([, g]) => g.length) : null;
+  const move = anim && !reduce;
 
   return (
     <>
       <section className="cs paper" aria-labelledby="cs-h"><div className="wrap">
-        <h1 id="cs-h">Find your course <span className="soft">in one sentence.</span></h1>
-        <p className="cs-say">{F.lead || "I work in"} <Pick label="Your field" value={field} onChange={setField} options={FIELDS} /> and I&apos;m <Pick label="Your experience with AI" value={stage} onChange={setStage} options={STAGES} />.</p>
+        <h1 id="cs-h">Find the right course <span className="soft">for your work.</span></h1>
+        <p className="cs-lead">Short courses in AI and sustainability, about 80 minutes each. Pick your role to see yours.</p>
 
-        <motion.ol className="cs-path" key={field} aria-label="Your suggested path" style={{ "--at": at }}
-          initial={reduce || !ready ? false : "h"} animate="s" variants={{ s: { transition: { staggerChildren: 0.09 } } }}>
-          {path.map((c, i) => (
-            <motion.li key={c.s} className={i === at ? "now" : i < at ? "past" : "next"} variants={{ h: { opacity: 0, y: 26 }, s: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } } }}>
-              <a href={c.url} target="_blank" rel="noopener">
-                <span className="cs-tag">{i === at ? "Start here" : i < at ? "Skip if you know this" : c.l}</span>
-                <h2>{c.n}</h2>
-                <div className="cs-more"><div><p>{c.d}</p>
-                  <small>About {c.m} minutes{CERT[c.s] ? `, counts toward ${CERT[c.s]}` : ""}</small></div></div>
-                <span className="cs-go">View course <ArrowUpRight size={18} aria-hidden="true" /></span>
-              </a>
-            </motion.li>
-          ))}
-        </motion.ol>
+        <div className="cs-q">
+          <div className="cs-q-role">
+            <h2 id="cs-role-h">What do you work in?</h2>
+            <div className="cs-roles" role="group" aria-labelledby="cs-role-h">
+              {FIELDS.map((f) => (
+                <button key={f.k} type="button" className="cs-role" aria-pressed={role === f.k} onClick={() => pick(f.k)}>
+                  <Check size={16} strokeWidth={3} aria-hidden="true" />{f.c}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="cs-q-ai">
+            <h2 id="cs-ai-h">How much do you use AI?</h2>
+            <div className="cs-sw" role="radiogroup" aria-labelledby="cs-ai-h" style={{ "--i": stage }} onKeyDown={onSwKey}>
+              <span className="cs-thumb" aria-hidden="true" />
+              {SWITCH.map((t, i) => (
+                <button key={t} ref={(el) => { sw.current[i] = el; }} type="button" role="radio" aria-checked={stage === i}
+                  tabIndex={stage === i ? 0 : -1} onClick={() => choose(i)}>{t}</button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="cs-res">
+          <motion.h2 ref={resH} key={heading} aria-live="polite" initial={move ? { opacity: 0 } : false} animate={{ opacity: 1 }} transition={{ duration: 0.25 }}>{heading}</motion.h2>
+          <motion.ul className="cs-grid" key={role || "start"} initial={move ? "h" : false} animate="s" variants={{ s: { transition: { staggerChildren: 0.06 } } }}>
+            {shown.map((c, i) => (
+              <motion.li key={c.s} variants={{ h: { opacity: 0, y: 16 }, s: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } } }}>
+                <Card c={c} start={i === at} />
+              </motion.li>
+            ))}
+          </motion.ul>
+        </div>
       </div></section>
 
       <section className="cl" aria-labelledby="cl-h"><div className="wrap">
         <header>
-          <h2 id="cl-h">{gate.unlocked ? `All ${NUM.courses} courses` : <>Or look for <span className="soft">something specific.</span></>}</h2>
+          <div className="cl-t">
+            <h2 id="cl-h">All {NUM.courses} courses</h2>
+            <p>Search by topic, or filter by subject and pathway.</p>
+          </div>
           <form role="search" onSubmit={(e) => { e.preventDefault(); setQ(typed); }}>
             <Search size={20} aria-hidden="true" />
             <label className="sr" htmlFor="cq">Search courses</label>
@@ -108,8 +165,11 @@ export default function Catalogue() {
 
         {shut.length > 0 && (
           <div className="cl-shut">
-            <ul aria-hidden="true" onClick={() => mail.current?.focus()}>
-              {shut.slice(0, 6).map((c) => <li key={c.s} className="cl-row"><span className="cl-l">{c.l}</span><b>{c.n}</b><p>{c.d}</p><small>{c.m} min</small></li>)}
+            {/* names stay readable so it is clear real courses are behind the box; only the description is blurred */}
+            <ul onClick={() => mail.current?.focus()}>
+              {shut.slice(0, 6).map((c) => (
+                <li key={c.s} className="cl-row is-locked"><span className="cl-l">{c.l}</span><b>{c.n}</b><p aria-hidden="true">{c.d}</p><small>{c.m} min</small><i><Lock size={17} aria-label="Locked" /></i></li>
+              ))}
             </ul>
             <div className="cl-gate">
               <Lock size={22} aria-hidden="true" />
