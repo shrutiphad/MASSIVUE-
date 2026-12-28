@@ -52,8 +52,8 @@ export default function Home() {
         <Reveal className="callrow v13-callbig"><Btn kind="w" href={CAL + "home-organisations"}>Book a call</Btn></Reveal>
       </div></section>
 
-      {/* 7 · FAQ, then newsletter */}
-      <section className="sec"><div className="wrap">
+      {/* 7 · FAQ */}
+      <section className="sec sec-faq"><div className="wrap">
         <Reveal className="head c"><h2>FAQ</h2></Reveal>
         <Faq items={[
           ["What is MASSIVUE Academy?", "The learning arm of MASSIVUE, an AI and sustainability consulting firm. We train people to use AI in the work they already do, through short courses and live sessions."],
@@ -62,8 +62,10 @@ export default function Home() {
           ["Can my company or institution arrange training?", "Yes. We run programmes for enterprise teams and for universities and institutions. Book a call and we will look at what fits."],
           ["What does it cost?", "Each course page shows its price. Team and university programmes are priced by size and format."],
         ]} />
-        <Newsletter />
       </div></section>
+
+      {/* 8 · NEWSLETTER: own section so it is a full screen on phones; on laptop it reads as the end of the FAQ */}
+      <section className="sec sec-nl" aria-label="Newsletter"><div className="wrap"><Newsletter /></div></section>
     </>
   );
 }

@@ -25,7 +25,7 @@ Owner: Shruti Phad (AI Business Developer). Final public deploy is done by MASSI
 | Main page | `app/page.js` |
 | For enterprises | `app/academy/enterprises/page.js` |
 | For universities | `app/academy/universities/page.js` |
-| Explore courses (sentence → path, search, email box) | `app/courses/Catalogue.js`, `app/courses/courses.css`, `lib/paths.js` |
+| Explore courses, and phone rules for all five pages | `app/courses/Catalogue.js`, `courses.css`, `lib/paths.js` (check with `node scripts/check-paths.mjs`). Spec: `EXPLORE-COURSES-V5-PROMPT.md` |
 | Why MASSIVUE | `app/why-massivue/page.js`, `why.css`, `components/v13/why/WhyParts.tsx`. Spec: `WHY-COURSES-V3-PROMPT.md` |
 | Nav, buttons, Reveal/Stagger animations, email gate, newsletter, FAQ | `components/ui.js` |
 | Numbers section, breadcrumb | `components/Sections.js` |
