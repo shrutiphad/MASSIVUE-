@@ -16,6 +16,8 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&display=swap" rel="stylesheet" />
+        {/* without JavaScript the fade-ins never run: show their content as it is */}
+        <noscript><style>{"[data-rv],[data-rv] .si{opacity:1!important;transform:none!important;filter:none!important}"}</style></noscript>
       </head>
       <body>
         <GateProvider>

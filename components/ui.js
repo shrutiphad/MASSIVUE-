@@ -13,7 +13,7 @@ export function Reveal({ children, delay = 0, y = 26, className, as = "div", sty
   const reduce = useReducedMotion();
   const M = motion[as];
   return (
-    <M className={className} style={style}
+    <M className={className} style={style} data-rv=""
       initial={reduce ? false : { opacity: 0, y, filter: "blur(6px)" }}
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
@@ -27,7 +27,7 @@ export function Reveal({ children, delay = 0, y = 26, className, as = "div", sty
 export function Stagger({ children, className, gap = 0.09 }) {
   const reduce = useReducedMotion();
   return (
-    <motion.div className={className} initial={reduce ? false : "h"} whileInView="s" viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+    <motion.div className={className} data-rv="" initial={reduce ? false : "h"} whileInView="s" viewport={{ once: true, margin: "0px 0px -8% 0px" }}
       variants={{ s: { transition: { staggerChildren: gap } } }}>
       {Children.map(children, (c) => (
         <motion.div className="si" variants={item}>{c}</motion.div>
