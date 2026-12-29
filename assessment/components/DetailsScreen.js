@@ -2,19 +2,18 @@ import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { EMAIL, PRIVACY } from "../lib/site";
 import BackLink from "./BackLink";
+import Bloom from "./Bloom";
 
-export default function DetailsScreen({ student, details, onStart, onBack }) {
+export default function DetailsScreen({ details, onStart, onBack }) {
   const [form, setForm] = useState(details);
   const [errors, setErrors] = useState({});
-  const third = student ? "Course and year" : "Designation";
   const fields = [
     { k: "name", label: "Name", type: "text", auto: "name", bad: (x) => !x && "Please add your name." },
     { k: "email", label: "Email", type: "email", auto: "email", bad: (x) => !EMAIL.test(x) && "Please check this email address." },
-    { k: "designation", label: third, type: "text", auto: student ? "off" : "organization-title", bad: (x) => !x && `Please add your ${third.toLowerCase()}.` },
   ];
   const submit = (e) => {
     e.preventDefault();
-    const clean = { ...form, name: form.name.trim(), email: form.email.trim(), designation: form.designation.trim() };
+    const clean = { ...form, name: form.name.trim(), email: form.email.trim() };
     const found = Object.fromEntries(fields.map((f) => [f.k, f.bad(clean[f.k])]).filter(([, m]) => m));
     setErrors(found);
     const first = fields.find((f) => found[f.k]);
@@ -26,7 +25,9 @@ export default function DetailsScreen({ student, details, onStart, onBack }) {
     <div className="screen details">
       <div>
         <BackLink onClick={onBack} />
-        <h1 tabIndex={-1} data-focus>A few details, <span className="nw">then we start</span></h1>
+        <h1 tabIndex={-1} data-focus>Who is this <span className="soft nw">result for?</span></h1>
+        <p className="lead">You&apos;ll see your AI type, what could trip you up, and a four-week plan made for you.</p>
+        <Bloom className="deco" grow values={{ knowledge: 0.8, daily: 1, checking: 0.55, safe: 0.9, growth: 0.7 }} />
       </div>
       <form className="card" method="post" noValidate onSubmit={submit}>
         {fields.map((f) => (

@@ -13,7 +13,7 @@ import ResultScreen from "./ResultScreen";
 const newId = () => globalThis.crypto?.randomUUID?.() ??
   "xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx".replace(/x/g, () => Math.floor(Math.random() * 16).toString(16));
 const FIRST = { s: "role" };
-const fresh = (link) => ({ run: newId(), link, role: null, own: null, details: { name: "", email: "", designation: "", trap: "" }, questions: null, answers: {}, sent: {}, v: FIRST, idx: 0 });
+const fresh = (link) => ({ run: newId(), link, role: null, own: null, details: { name: "", email: "", trap: "" }, questions: null, answers: {}, sent: {}, v: FIRST, idx: 0 });
 
 /* The screen asked for, or the furthest one that makes sense with what we know */
 function allowed(v, d) {
@@ -139,11 +139,13 @@ export default function Test() {
     <MotionConfig reducedMotion="user">
       {v.s === "role" && <RoleScreen chosen={d?.role} onPick={pickRole} />}
       {v.s === "own" && <OwnScreen role={role} chosen={d.own} list={ownList(role)} onPick={pickOwn} onBack={back} />}
-      {v.s === "details" && <DetailsScreen student={role.key === "student"} details={d.details} onStart={start} onBack={back} />}
-      {v.s === "q" && <QuestionScreen n={v.n} all={d.questions.length} question={d.questions[v.n]} picked={d.answers[d.questions[v.n].id] ? d.picked?.[d.questions[v.n].id] : undefined} onAnswer={answer} onNext={next} onBack={back} />}
-      {v.s === "result" && <ResultScreen result={result} onAgain={again} />}
+      {v.s === "details" && <DetailsScreen details={d.details} onStart={start} onBack={back} />}
+      {v.s === "q" && <QuestionScreen n={v.n} all={d.questions.length} question={d.questions[v.n]} filled={filled(d)} picked={d.answers[d.questions[v.n].id] ? d.picked?.[d.questions[v.n].id] : undefined} onAnswer={answer} onNext={next} onBack={back} />}
+      {v.s === "result" && <ResultScreen result={result} role={role} name={d.details.name} questions={d.questions} answers={d.answers} picked={d.picked} onAgain={again} />}
     </MotionConfig>
   );
 }
 
+/* how full each petal is during the test: one of two questions answered = half */
+const filled = (d) => d.questions.reduce((o, q) => { if (d.answers[q.id]) o[q.area] = o[q.area] ? 1 : 0.6; return o; }, {});
 const ownRole = (key) => (key && roleOf(key) ? key : null);

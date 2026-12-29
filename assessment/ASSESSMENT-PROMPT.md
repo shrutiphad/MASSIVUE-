@@ -1,5 +1,16 @@
 # Build the MASSIVUE AI fluency test
 
+> **Changed on 29 Dec (version 2). Where this box and the text below differ, this box wins.**
+> | Part | Now |
+> |---|---|
+> | Details | Name and email only. The role is saved as the designation |
+> | Questions | A tap on an answer moves on by itself. Keyboard users and the last question use the button |
+> | Scores | Never show "/8" or "/40". One score out of 100, and words for each area: Strong, Getting there, Work on this |
+> | Result | AI type, the bloom (five petals, one per area), what you do well, what could trip you up, five skills, four-week plan, courses, share picture |
+> | Removed | "Answers worth another look", the radar chart |
+> | Files | Types, risks and plan: `lib/profile.js`. Bloom: `components/Bloom.js`. Share picture: `lib/share.js`. Result styles: `app/result.css` |
+> | Going live | Branch `assessment-live` holds only this folder and is what Vercel builds |
+
 Build a small, separate website in this folder (`assessment/`). A visitor picks a role, gets 10 questions written for that role, and sees a result that tells them where they stand in AI, what to fix first and which courses fit.
 
 Before you start, read `../CLAUDE.md` and load these skills: `massivue-website-strategist`, `massivue-copy`, `responsive-split`, `mobile-check`.

@@ -1,13 +1,14 @@
 import { Inter, Fraunces } from "next/font/google";
 import { ACADEMY, BASE, PRIVACY, STORE } from "../lib/site";
 import "./test.css";
+import "./result.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--inter", display: "swap" });
 const fraunces = Fraunces({ subsets: ["latin"], style: "italic", axes: ["opsz"], variable: "--fraunces", display: "swap" });
 
 export const metadata = {
   title: "AI fluency test | MASSIVUE Academy",
-  description: "10 questions about your own work or studies. It takes about 4 minutes.",
+  description: "Find out your AI type, what could trip you up and what to do next. 10 questions, about 4 minutes.",
   robots: { index: false, follow: false },
 };
 export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#F4F1EA" };
