@@ -10,11 +10,11 @@ const whole = (x, min, max) => Number.isInteger(x) && x >= min && x <= max;
 function clean(b) {
   if (!b || typeof b !== "object") return null;
   const role = typeof b.role === "string" ? roleOf(b.role) : null;
-  const lead = { id: text(b.id, 36), stage: b.stage, name: text(b.name), email: text(b.email), designation: text(b.designation) };
-  if (!role || !/^[0-9a-f-]{36}$/.test(lead.id ?? "") || !["start", "done"].includes(b.stage) || !lead.name || !lead.designation || !EMAIL.test(lead.email ?? "")) return null;
+  const lead = { id: text(b.id, 36), stage: b.stage, name: text(b.name), email: text(b.email) };
+  if (!role || !/^[0-9a-f-]{36}$/.test(lead.id ?? "") || !["start", "done"].includes(b.stage) || !lead.name || !EMAIL.test(lead.email ?? "")) return null;
   const list = ownList(role);
   if (list ? !list.some((x) => x.key === b.own) : b.own != null) return null;
-  Object.assign(lead, { role: role.key, own: b.own ?? null, total: null, level: null, areas: null, lowest: null, courses: null });
+  Object.assign(lead, { designation: role.name, role: role.key, own: b.own ?? null, total: null, level: null, areas: null, lowest: null, courses: null });
   if (b.stage === "done") {
     const areas = Object.fromEntries(AREAS.map((a) => [a.key, b.areas?.[a.key]]));
     const sum = Object.values(areas).reduce((n, x) => n + x, 0);
