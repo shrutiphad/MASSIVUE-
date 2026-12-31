@@ -19,7 +19,8 @@ export default function DetailsScreen({ details, onStart, onBack }) {
     const first = fields.find((f) => found[f.k]);
     if (first) document.getElementById(`f-${first.k}`).focus(); else onStart(clean);
   };
-  const type = (k) => (e) => { setForm({ ...form, [k]: e.target.value }); if (errors[k]) setErrors({ ...errors, [k]: undefined }); };
+  /* updates build on the latest state: password managers fill both fields at the same moment */
+  const type = (k) => (e) => { const v = e.target.value; setForm((f) => ({ ...f, [k]: v })); setErrors((x) => (x[k] ? { ...x, [k]: undefined } : x)); };
 
   return (
     <div className="screen details">
