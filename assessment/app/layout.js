@@ -9,6 +9,10 @@ const fraunces = Fraunces({ subsets: ["latin"], style: "italic", axes: ["opsz"],
 export const metadata = {
   title: "AI fluency test | MASSIVUE Academy",
   description: "Find out your AI type, what could trip you up and what to do next. 10 questions, about 4 minutes.",
+  /* preview when the link is shared (picture: app/opengraph-image.jpg) */
+  metadataBase: new URL(process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
+  openGraph: { type: "website", siteName: "MASSIVUE Academy", title: "How fluent are you in AI?", description: "10 questions made for your role. Find out your AI type, what could trip you up and what to do next." },
+  twitter: { card: "summary_large_image" },
   robots: { index: false, follow: false },
 };
 export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#F4F1EA" };

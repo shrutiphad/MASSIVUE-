@@ -140,12 +140,13 @@ export default function Test() {
       {v.s === "role" && <RoleScreen chosen={d?.role} onPick={pickRole} />}
       {v.s === "own" && <OwnScreen role={role} chosen={d.own} list={ownList(role)} onPick={pickOwn} onBack={back} />}
       {v.s === "details" && <DetailsScreen details={d.details} onStart={start} onBack={back} />}
-      {v.s === "q" && <QuestionScreen n={v.n} all={d.questions.length} question={d.questions[v.n]} filled={filled(d)} picked={d.answers[d.questions[v.n].id] ? d.picked?.[d.questions[v.n].id] : undefined} onAnswer={answer} onNext={next} onBack={back} />}
+      {v.s === "q" && <QuestionScreen who={whoOf(d)} n={v.n} all={d.questions.length} question={d.questions[v.n]} filled={filled(d)} picked={d.answers[d.questions[v.n].id] ? d.picked?.[d.questions[v.n].id] : undefined} onAnswer={answer} onNext={next} onBack={back} />}
       {v.s === "result" && <ResultScreen result={result} role={role} name={d.details.name} questions={d.questions} answers={d.answers} picked={d.picked} onAgain={again} />}
     </MotionConfig>
   );
 }
 
+const whoOf = (d) => { const r = roleOf(d.role), o = ownList(r)?.find((x) => x.key === d.own); return o && o.key !== "other" ? `${r.name}, ${o.name}` : r.name; };
 /* how full each petal is during the test: one of two questions answered = half */
 const filled = (d) => d.questions.reduce((o, q) => { if (d.answers[q.id]) o[q.area] = o[q.area] ? 1 : 0.6; return o; }, {});
 const ownRole = (key) => (key && roleOf(key) ? key : null);

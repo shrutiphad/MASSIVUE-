@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import Bloom from "./Bloom";
 import { AREAS } from "../lib/engine";
 
-export default function QuestionScreen({ n, all, question, filled, picked, onAnswer, onNext, onBack }) {
+export default function QuestionScreen({ n, all, question, who, filled, picked, onAnswer, onNext, onBack }) {
   const area = AREAS.find((a) => a.key === question.area).name;
   const last = n === all - 1, done = picked !== undefined;
   /* a tap on an answer moves on by itself; with the keyboard, and on the last question, the button does it */
@@ -21,6 +21,7 @@ export default function QuestionScreen({ n, all, question, filled, picked, onAns
     <form className="screen quiz" onSubmit={(e) => { e.preventDefault(); if (done) onNext(); }}>
       <div className="quiz-top"><Bloom values={filled} /><span>{area}</span><span>{n + 1} of {all}</span></div>
       <div className="track" aria-hidden="true"><i style={{ width: `${((n + 1) / all) * 100}%` }} /></div>
+      <p className="who">Questions for: <b>{who}</b></p>
       <motion.div key={question.id} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.25 }}>
         <fieldset className="card">
           <legend><h1 tabIndex={-1} data-focus>{question.q}</h1></legend>

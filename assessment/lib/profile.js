@@ -13,7 +13,7 @@ const TYPES = {
   safe: { name: "the Guardian", high: "You think about people, data and rules before you press send.", mid: "You are careful about what you share with AI." },
   growth: { name: "the Builder", high: "You learn by making things, and you can show what changed.", mid: "You are actively learning and trying things out." },
 };
-const FRESH = { name: "the Fresh Start", line: "You are at the beginning, and that is a good place to be: no bad habits to undo." };
+const FRESH = { name: "the Fresh Start", line: "You are at the beginning. A few simple habits will take you a long way from here." };
 const ALL = { name: "the All-rounder", line: "You understand AI, use it, check it and keep it safe. That mix is what makes people trust your work." };
 const EVEN = { name: "the Steady One", line: "No area stands out, high or low. You have a base you can build on in any direction." };
 
@@ -60,8 +60,9 @@ export function getProfile({ result: r, role, questions, answers, picked = {} })
   const said = (area, dir) => {
     const q = questions.filter((x) => x.area === area).sort((a, b) => dir * (answers[b.id] - answers[a.id]))[0];
     const a = q.a.find((x) => x.i === picked[q.id]) ?? q.a.find((x) => x.s === answers[q.id]);
-    return { q: q.q, a: a.t };
+    return { q: q.q, a: a.t, best: a.s === 4, why: q.why };
   };
+  const good = said(best.key, 1);
   const course = r.courses[2];
   /* a strong result everywhere needs a harder plan, not the basics */
   const steps = r.strongAll ? [
@@ -72,9 +73,9 @@ export function getProfile({ result: r, role, questions, answers, picked = {} })
     { area: second.key, title: STEP[second.key], text: second.next },
   ];
   return {
-    type, score: Math.round((r.total / r.max) * 100), fresh, best,
+    type, score: r.total, fresh, best,
     spot: r.strongAll || fresh || even ? null : SPOT[r.lowest.key],
-    strength: { area: best, title: fresh ? "Your best area so far" : "What you do well", text: fresh ? `${SHORT[best.key]} is where you scored highest. Build from there.` : best.band === "mid" ? t.mid : best.meaning, said: said(best.key, 1) },
+    strength: { area: best, title: fresh ? "Your best area so far" : "What you do well", text: fresh ? `${SHORT[best.key]} is where you scored highest. Build from there.` : best.band === "mid" ? t.mid : best.meaning, said: { ...good, why: good.best ? good.why : null } },
     risk: { area: r.lowest, title: r.strongAll ? "Where to go next" : "What could trip you up", text: r.strongAll ? "You scored high everywhere. Your next gain is helping other people get there: teach it, or set the standard where you work or study." : RISK[r.lowest.key][role.group], said: r.strongAll ? null : said(r.lowest.key, -1) },
     plan: [
       ...steps,
