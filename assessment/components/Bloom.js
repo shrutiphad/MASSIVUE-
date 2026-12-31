@@ -1,7 +1,7 @@
 /* The bloom: five petals, one for each area. During the test they fill as you answer; on the result their length is your score. */
 import { motion } from "framer-motion";
-import { AREAS } from "../lib/engine";
-import { COLOR, SHORT } from "../lib/profile";
+import { SKILLS as AREAS } from "../lib/engine";
+import { COLOR, SHORT } from "../lib/site";
 
 export const petal = (l, w = l * 0.5) => `M0 0C${w * 0.95} ${-l * 0.3} ${w * 1.1} ${-l} 0 ${-l}C${-w * 1.1} ${-l} ${-w * 0.95} ${-l * 0.3} 0 0Z`;
 const EASE = [0.16, 1, 0.3, 1];

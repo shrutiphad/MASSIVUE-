@@ -67,12 +67,25 @@ b{font-weight:600;color:var(--ink)}
 .opt:hover,.opt.on{background:#EAF3FA}
 .both{color:var(--mut);text-wrap:pretty}
 
-/* 2 stream or field */
-.pills{display:flex;flex-wrap:wrap}
-.pill{border:1px solid var(--line2);border-radius:999px;background:#fff;color:var(--head);font-weight:500;line-height:1.25;transition:background-color .2s,border-color .2s}
-.pill.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.hi{color:var(--ink);font-weight:600}
+.both button,.menu-b{color:var(--blue);font-weight:600}
+.both button{text-decoration:underline;text-underline-offset:4px;min-height:44px}
+.known p{color:var(--ink)}
+.sides button{display:flex;align-items:center;justify-content:space-between;width:100%;background:#fff;border:1px solid var(--line2);border-radius:16px;color:var(--ink);font-weight:600;text-align:left}
+.sides svg{color:var(--blue)}
+.menu-b{display:flex;align-items:center;gap:6px;width:100%;min-height:48px;padding:0 14px}
 
-/* 3 details */
+/* 2 your work */
+.work fieldset{min-width:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pills{display:flex;flex-wrap:wrap}
+.pill{position:relative;display:inline-flex;align-items:center;border:1px solid var(--line2);border-radius:999px;background:#fff;color:var(--head);font-weight:500;line-height:1.25;cursor:pointer;transition:background-color .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
+.pill input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.pill.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.pill:has(:focus-visible){outline:3px solid var(--blue);outline-offset:3px}
+.chosen{display:none}
+
+/* 3 score, name and email */
 .field label{display:block;margin-bottom:6px;font-weight:600;color:var(--ink)}
 .field input{display:block;width:100%;height:52px;border:1px solid var(--field);border-radius:12px;background:#fff;color:var(--ink);font-size:16px;padding:0 16px}
 .field input:focus{outline:3px solid var(--blue);outline-offset:0;border-color:var(--blue)}
@@ -82,7 +95,19 @@ b{font-weight:600;color:var(--ink)}
 .fine{color:var(--mut);font-size:.9rem;line-height:1.5}
 .fine a{color:var(--blue);font-weight:600}
 
+.tick{display:flex;gap:12px;align-items:center;min-height:44px;color:var(--ink);cursor:pointer}
+.tick input{appearance:none;flex:none;width:24px;height:24px;border:2px solid var(--field);border-radius:7px;background:#fff;cursor:pointer}
+.tick input:checked{border-color:var(--blue);background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 10.500 4 4 8-9'/%3E%3C/svg%3E") center/16px no-repeat}
+.nums{display:flex}
+.nums p{display:flex;flex-direction:column}
+h1 b{color:inherit;font-weight:inherit}
+.nums b{color:var(--blue);font-weight:700;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.nums .t b{color:var(--coral)}
+.nums span{color:var(--ink);font-weight:600;line-height:1.35}
+
 /* 4 questions */
+.tip{color:var(--ink);background:var(--pale);border-radius:14px;line-height:1.45}
+.story{display:block;color:var(--mut);line-height:1.45}
 .quiz-top{display:flex;justify-content:space-between;gap:16px;color:var(--ink);font-weight:600}
 .quiz-top span:last-child{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
 .track{height:6px;border-radius:3px;background:#D9DEE2;overflow:hidden}
@@ -118,20 +143,36 @@ b{font-weight:600;color:var(--ink)}
   .opt small{font-size:.92rem}
   .both{margin-top:18px;max-width:34em}
 
-  .own .backlink,.details .backlink{margin-bottom:12px}
-  .pills{gap:12px;margin-top:32px;padding:32px}
-  .pill{min-height:52px;padding:0 24px;font-size:1.05rem}
+  .hi{font-size:1.3rem;margin-bottom:8px}
+  .sides{display:none}
+  .known{margin-top:32px}.known p{font-size:1.15rem}.known div{display:flex;gap:12px;margin-top:18px}
+  .work .backlink{margin-bottom:12px}
+  .work h1{font-size:3rem}
+  .lists{display:grid;gap:24px;margin-top:30px}
+  .two-lists .lists{grid-template-columns:1fr 1fr}
+  .work fieldset{padding:30px 32px 34px;transition:opacity .3s}
+  .work .later{opacity:.5}
+  .work legend:not(.sr){float:left;width:100%;font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:18px}
+  .pills{clear:both;gap:10px}
+  .pill{min-height:50px;padding:0 22px;font-size:1.03rem}
   .pill:hover{border-color:var(--blue);background:#F2F8FC}
   .pill.on:hover{background:var(--blue)}
+  .work .bar{margin-top:28px;justify-content:flex-start}
 
-  .details{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
-  .details form{padding:34px;display:grid;gap:22px}
 
-  .quiz{max-width:860px;margin:0 auto;padding-top:44px}
+  .score{display:grid;grid-template-columns:1.1fr 1fr;gap:72px;align-items:center;min-height:min(calc(100svh - 124px),680px)}
+  .score form{padding:34px;display:grid;gap:20px}
+  .score h1{font-size:3.2rem}.score h1 .soft{display:block}
+  .nums{gap:56px;margin-top:30px}.nums b{font-size:5.4rem}.nums span{margin-top:8px;max-width:9em}
+  .score .lead{margin-top:26px}.score .backlink{margin-top:18px}
+
+  .quiz{max-width:760px;margin:0 auto;padding-top:44px}
   .quiz-top{font-size:1.05rem}
   .track{margin:12px 0 26px}
   .quiz fieldset{padding:36px 38px 38px;gap:12px}
-  .quiz h1{font-size:1.7rem;margin-bottom:12px}
+  .quiz h1{font-size:1.65rem;margin-bottom:12px}
+  .story{font-size:1.08rem;margin-bottom:8px}
+  .tip{padding:14px 20px;margin:-8px 0 18px}
   .answer{gap:16px;min-height:60px;padding:12px 20px;font-size:1.06rem}
   .answer:hover{border-color:var(--blue)}
   .bar{display:flex;justify-content:space-between;margin-top:24px}
@@ -156,17 +197,38 @@ b{font-weight:600;color:var(--ink)}
   .opt small{font-size:.92rem}
   .both{margin-top:16px}
 
-  .own .backlink,.details .backlink{margin-top:-12px}
-  .pills{gap:10px;margin-top:20px;padding:0;background:none;border:0}
-  .pill{min-height:48px;padding:8px 18px;text-align:left}
+  .hi{font-size:1.1rem;margin-bottom:4px}
+  .arrow{display:none!important}
+  .sides{display:grid;gap:10px;margin-top:14px}
+  .sides button{min-height:60px;padding:0 14px 0 18px;font-size:1.05rem}
+  .known{margin-top:22px}.known div{display:grid;gap:10px;margin-top:16px}
+  .menu-b+#titles .opt:first-child{border-top:1px solid #E8EEF3}
+  .work{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+  .work .backlink{margin-top:-12px}
+  .work .card{background:none;border:0}
+  .lists{display:grid;gap:18px;margin-top:18px}
+  .work legend:not(.sr){font-weight:700;color:var(--ink);font-size:1.1rem;margin-bottom:10px}
+  .work .shut .pills{display:none}
+  .work .shut.later{display:none}
+  .chosen{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 18px;background:#fff;border:1px solid var(--line2);border-radius:16px;text-align:left}
+  .chosen span{color:var(--blue);font-weight:600}
+  .pills{gap:10px}
+  .pill{min-height:48px;padding:8px 18px}
+  .two-lists fieldset:not(.shut) .pills{animation:slide .3s ease-out}
+  body:has(.work) .foot,body:has(.dock) .foot{display:none}
 
-  .details form{margin-top:20px;padding:20px 18px;display:grid;gap:16px}
-  .details .btn{width:100%}
+  .score form{margin-top:18px;padding:18px;display:grid;gap:14px}
+  .score .btn{width:100%}
+  .score{display:flex;flex-direction:column}.score h1{font-size:1.75rem}
+  .nums{gap:28px;margin-top:12px}.nums b{font-size:3rem}.nums p{flex:0 1 auto}.nums span{margin-top:4px;font-size:.95rem;max-width:9em}
+  .score .backlink{display:none}
 
   .quiz{padding:18px 0 calc(96px + env(safe-area-inset-bottom))}
   .track{margin:8px 0 14px}
   .quiz fieldset{padding:18px 16px 16px;gap:10px}
   .quiz h1{font-size:1.25rem;margin-bottom:4px}
+  .story{margin-bottom:4px;font-size:.98rem}
+  .tip{padding:10px 14px;margin-bottom:12px;font-size:.95rem}
   .answer{gap:12px;padding:10px 14px}
   .bar{position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;gap:10px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid rgba(11,26,48,.12)}
   .bar .btn{padding:0 22px}.bar .p{flex:1}
@@ -174,4 +236,5 @@ b{font-weight:600;color:var(--ink)}
   body:has(.quiz) .foot{display:none}
 }
 @media (max-width:359px){.wrap{padding:0 16px}.bar{padding-left:16px;padding-right:16px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@keyframes slide{from{opacity:0;transform:translateX(24px)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

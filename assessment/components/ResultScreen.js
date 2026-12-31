@@ -1,111 +1,100 @@
-import { useState } from "react";
+/* The result. Every line about the person comes from an answer they gave (lib/engine.js) */
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowRight, ArrowUpRight, Award, Check, ChevronDown, Link2, Printer, RotateCcw, Share2 } from "lucide-react";
-import data from "../lib/content.json";
-import { BASE, COURSES } from "../lib/site";
-import { COLOR, SHORT, WORD, getProfile } from "../lib/profile";
-import { shareResult } from "../lib/share";
+import { ArrowUpRight, ChevronDown, Download, RotateCcw, Share2 } from "lucide-react";
+import { CAL, COLOR, COURSES } from "../lib/site";
+import { FORMATS, LABEL } from "../lib/engine";
+import { download, message, share } from "../lib/send";
 import Bloom, { petal } from "./Bloom";
-import { Areas, Meter, Petal, Said, rise } from "./ResultParts";
 
-/* Course picture: one large petal in the course's colour, the other four faint behind it. Turned a little differently for every course */
-function Art({ slug, area }) {
-  const n = [...slug].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, 7), keys = Object.keys(COLOR);
+const rise = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "0px 0px -8% 0px" }, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } };
+export const Petal = ({ area }) => <svg className="mini" viewBox="-44 -103 88 106" aria-hidden="true"><path d={petal(100)} fill={COLOR[area]} /></svg>;
+
+function Tell({ q, fix }) {
   return (
-    <svg className="art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <g transform={`translate(128 ${158 + (n % 14)}) rotate(${22 + (n % 18) - keys.indexOf(area) * 72}) scale(1.55)`}>
-        {keys.map((k, i) => <path key={k} d={petal(100)} transform={`rotate(${i * 72})`} fill={k === area ? COLOR[k] : "#fff"} fillOpacity={k === area ? 1 : 0.09} />)}
-        <circle r="4" fill="#fff" />
-      </g>
-    </svg>
+    <div className={`tell${fix ? " fix" : ""}`} style={{ "--c": COLOR[q.skill] }}>
+      <Petal area={q.skill} /><h2>{q.head}</h2>
+      <p className="ask">{q.question}</p><p className="said">You said: “{q.said}”</p><p>{q.why}</p>
+      {(fix || q.points < 10) && <div className="good"><b>What good looks like</b><p>{q.good}</p></div>}
+    </div>
   );
 }
 
-export default function ResultScreen({ result: r, role, name, questions, answers, picked, onAgain }) {
-  const p = getProfile({ result: r, role, questions, answers, picked });
-  const [note, setNote] = useState("");
-  const first = name.trim().split(/\s+/)[0].slice(0, 18);
-  const say = (t) => { setNote(t); setTimeout(() => setNote(""), 3500); };
-  const share = async () => { try { if (await shareResult({ first, profile: p, result: r }) === "saved") say("Picture saved to your downloads"); } catch { say("That didn't work. Please try again."); } };
-  const copy = async () => { try { await navigator.clipboard.writeText(window.location.origin + BASE); say("Test link copied"); } catch { say(window.location.origin + BASE); } };
-  const [byLevel, byOwn, main] = r.courses;
-  const cards = [{ ...main, tag: `Helps most with ${SHORT[r.lowest.key].toLowerCase()}` }, { ...byOwn, tag: byOwn.why }, { ...byLevel, tag: `Fits your level, ${r.level.name}` }];
-
-  const tint = [...new Set([r.lowest.key, p.plan[1].area, p.best.key, ...Object.keys(COLOR)])];   // three different colours
+export default function ResultScreen({ d, r, role, onStep, onAgain }) {
+  const [note, setNote] = useState(""), [pdf, setPdf] = useState("");          // "" · busy · done · failed
+  const timer = useRef(0);
+  const say = (t) => { setNote(t); clearTimeout(timer.current); timer.current = setTimeout(() => setNote(""), 4000); };
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const save = async () => { if (pdf === "busy") return; setPdf("busy"); try { await download(d); setPdf("done"); say("Your report is downloaded."); onStep("downloaded"); } catch { setPdf("failed"); say("That didn’t work. Please try again."); } };
+  const send = async () => { const x = await share(message(role.key, r.level.name)); if (!x) return; onStep("shared"); if (x !== "shared") say(x === "copied" ? "Link copied. Paste it in a message." : x); };
+  const Report = ({ kind = "w" }) => <button type="button" className={`btn ${kind}`} onClick={save} aria-busy={pdf === "busy"}><Download size={18} aria-hidden="true" />{pdf === "busy" ? "Making your report…" : pdf === "done" ? "Download again" : "Download my report"}</button>;
+  const ShareB = ({ kind = "g" }) => <button type="button" className={`btn ${kind}`} onClick={send}><Share2 size={18} aria-hidden="true" />{r.leader ? "Send the test to my team" : "Share the test"}</button>;
+  const values = (k) => Object.fromEntries(r.skills.map((s) => [s.key, Math.max(0.14, s[k])]));
+  const steps = [["This week", r.week], ["This month", r.month], ["In 60 days", "Answer the questions again and see what moved. Your report has the link."]].filter((s) => s[1]);
 
   return (
     <div className="screen result">
-      <section className="hero" aria-labelledby="r-h"><div className="hero-in">
-        <h1 id="r-h" tabIndex={-1} data-focus>{first}, you&apos;re <span className="soft">{p.type.name}.</span></h1>
-        <Bloom className="hero-b" names grow values={Object.fromEntries(r.areas.map((a) => [a.key, Math.max(0.12, a.score / a.max)]))} label={r.areas.map((a) => `${a.name}: ${WORD[a.band]}`).join(", ")} />
-        <div className="hero-t">
-          <p className="hero-l">{p.type.line} {p.spot}</p>
-          <Meter total={r.total} level={r.level} name={r.level.name} names={data.levels.map((l) => l.name.replace("AI ", ""))} />
-          <div className="hero-c">
-            <button type="button" className="btn w" onClick={share}><Share2 size={18} aria-hidden="true" />Share my result</button>
-            <a className="btn g" href="#plan">See my plan<ArrowDown size={18} aria-hidden="true" /></a>
+      <section className={`hero${r.leader ? " lead-r" : ""}`} aria-labelledby="r-h"><div className="hero-in">
+        <div className="hero-h"><h1 id="r-h" tabIndex={-1} data-focus>{r.title}</h1><p className="hero-l">{r.line}</p></div>
+        {r.leader ? (
+          <div className="gap">
+            <div><Bloom grow values={values("v")} /><p><b>{r.main}</b><span>You<em>{r.level.name}</em></span></p></div>
+            <div><Bloom grow values={values("t")} /><p><b>{r.team}</b><span>Your {r.unit},<em className="see">as you see it</em></span></p></div>
           </div>
-        </div>
+        ) : (
+          <div className="one-s"><Bloom grow names values={values("v")} label={r.skills.map((s) => `${s.name}: ${LABEL[s.you]}`).join(", ")} /><p><b>{r.main}</b><span>out of 100<em>{r.level.name}</em></span></p></div>
+        )}
+        <div className="hero-c"><Report /><ShareB /></div>
       </div></section>
 
-      <motion.section className="two" {...rise}>
-        <div className="tell good" style={{ "--c": COLOR[p.strength.area.key] }}><Petal area={p.strength.area.key} /><h2>{p.strength.title}</h2><p>{p.strength.text}</p><Said said={p.strength.said} /></div>
-        <div className="tell risk" style={{ "--c": COLOR[p.risk.area.key] }}><Petal area={p.risk.area.key} /><h2>{p.risk.title}</h2><p>{p.risk.text}</p><Said said={p.risk.said} /></div>
+      <motion.section className={`two${r.well && r.fix ? "" : " single"}`} {...rise}>
+        {r.well && <Tell q={r.well} />}
+        {r.fix ? <Tell q={r.fix} fix /> : <div className="tell"><h2>Where to go next</h2><p>Teach one person how you do it.</p></div>}
+      </motion.section>
+
+      <motion.section className={`around${r.possible ? " pair" : ""}`} {...rise}>
+        <div><h2 className="h">The people <span className="soft">around you</span></h2><p>{r.around}</p></div>
+        {r.possible && <div><h2 className="h">What becomes <span className="soft">possible</span></h2><p>{r.possible}</p></div>}
       </motion.section>
 
       <motion.section {...rise}>
-        <h2 className="h">Your five AI skills</h2>
-        <Areas areas={r.areas} first={r.lowest.key} tip="Try this" />
-      </motion.section>
-
-      <motion.section id="plan" {...rise}>
-        <h2 className="h">Your next <span className="soft">four weeks</span></h2>
-        <ol className="plan">
-          {p.plan.map((s, i) => (
-            <li key={i}>
-              <span className="dot"><Petal area={s.area} /></span>
-              <p className="wk">Week {i + 1}</p><h3>{s.title}</h3>
-              {s.course && <a href={s.course.url} target="_blank" rel="noopener noreferrer">{s.course.name}</a>}
-              <p>{s.text}</p>
-            </li>
-          ))}
-        </ol>
-      </motion.section>
-
-      <motion.section {...rise}>
-        <h2 className="h">Courses that fit <span className="soft">your result</span></h2>
-        <ul className="courses">
-          {cards.map((c, i) => (
-            <li key={c.slug} className={i ? "" : "big"}>
-              <a className="course" href={c.url} target="_blank" rel="noopener noreferrer">
-                <span className="pic"><Art slug={c.slug} area={tint[i]} />{i === 0 && <span className="flag">Start with this one</span>}</span>
-                <span className="txt">
-                  <span className="tag"><Check size={16} strokeWidth={3} aria-hidden="true" />{c.tag}</span>
-                  <b>{c.name}</b><span className="d">{c.text}</span>
-                  <span className="view">View course<ArrowUpRight size={17} aria-hidden="true" /><small>{c.minutes} min</small></span>
-                </span>
-              </a>
+        <h2 className="h">Your <span className="soft">five skills</span></h2>
+        <ul className={`bars${r.leader ? " duo" : ""}`}>
+          {r.leader && <li className="bars-h" aria-hidden="true"><span /><span>You</span><span>Your {r.unit}</span></li>}
+          {r.skills.map((s) => (
+            <li key={s.key} style={{ "--c": COLOR[s.key] }}>
+              <b>{s.name}</b>
+              <div><small className="only-mob">{r.leader ? "You" : ""}</small><i style={{ "--v": Math.max(0.05, s.v) }} /><em>{LABEL[s.you]}</em></div>
+              {r.leader && <div><small className="only-mob">Your {r.unit}</small><i style={{ "--v": Math.max(0.05, s.t) }} /><em>{LABEL[s.team]}</em></div>}
             </li>
           ))}
         </ul>
-        <p className="cert"><Award size={26} strokeWidth={1.8} aria-hidden="true" /><span>Certification to aim for<b>{r.certification}</b></span></p>
+      </motion.section>
+
+      <motion.section id="plan" {...rise}>
+        <h2 className="h">Your <span className="soft">next steps</span></h2>
+        <ol className={`steps n${steps.length}`}>{steps.map(([when, what]) => <li key={when}><h3>{when}</h3><p>{what}</p></li>)}</ol>
       </motion.section>
 
       <motion.section className="end" {...rise}>
-        <h2>Ready to <span className="soft">move up?</span></h2><p>All 32 courses are short. Pick one and start this week, or see how a friend does on this test.</p>
-        <div><a className="btn w" href={COURSES}>See all 32 courses<ArrowRight size={18} aria-hidden="true" /></a><button type="button" className="btn g" onClick={copy}><Link2 size={18} aria-hidden="true" />Copy the test link</button></div>
+        {r.leader ? <>
+          <h2>How we <span className="soft">can help</span></h2><p>{FORMATS}</p>
+          <div><a className="btn w" href={CAL} target="_blank" rel="noopener noreferrer" onClick={() => onStep("booked")}>Book a call<ArrowUpRight size={18} aria-hidden="true" /></a><ShareB /></div>
+          <p className="under">We&apos;ll talk about your result. No preparation needed.</p>
+        </> : <>
+          <h2>{r.course ? <>A course <span className="soft">for this</span></> : <>Keep <span className="soft">learning</span></>}</h2>
+          <p>{r.course ? <><b>{r.course.name}.</b> {r.course.why} {r.course.minutes} minutes, at your own pace.</> : "32 short courses, at your own pace. Choose one that fits your work."}</p>
+          <div><a className="btn w" href={r.course?.url ?? COURSES} target="_blank" rel="noopener noreferrer">{r.course ? "See the course" : "See all courses"}<ArrowUpRight size={18} aria-hidden="true" /></a><ShareB /></div>
+        </>}
       </motion.section>
 
       <details className="how">
         <summary>How we scored this<ChevronDown size={20} aria-hidden="true" /></summary>
-        <p>We asked you 10 questions, two for each skill. Most put you in a situation that people in your role really face. The others asked what you have actually done.</p>
-        <p>The strongest answer to a question earns 10 points, a good one earns 5, and a weak one earns 1 or 0. Your 10 answers add up to a score out of 100.</p>
-        <p>This is a short check of how you use AI today. It is not an exam or a certificate, and your score will move as your habits do.</p>
+        <p>{r.leader ? `Five questions were about you, and five about your ${r.unit}. Each side has its own score out of 100, and your level comes from your own five answers.` : "Five questions asked what you would do, and five asked what you really do. Your ten answers add up to a score out of 100."} Each answer earns 10, 5, 1 or 0 points.</p>
+        <p>{r.leader ? "This is one person’s view. Ask your people to take the test for the full picture." : "It shows how you say you use AI today. It is a starting point, not an exam."}</p>
       </details>
-      <div className="small">
-        <button type="button" onClick={() => window.print()}><Printer size={18} aria-hidden="true" />Save as PDF</button>
-        <button type="button" onClick={onAgain}><RotateCcw size={18} aria-hidden="true" />Take the test again</button>
-      </div>
+      <div className="small"><button type="button" onClick={onAgain}><RotateCcw size={18} aria-hidden="true" />Take the test again</button></div>
+      {!["done"].includes(pdf) && <div className="dock only-mob"><Report kind="p" /></div>}
       <p className={`toast${note ? " on" : ""}`} role="status">{note}</p>
     </div>
   );

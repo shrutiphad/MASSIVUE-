@@ -1,0 +1,3199 @@
+{
+ "version": "3.1",
+ "note": "Changed from version 3: Explorer 0-44; ten weaker answers made longer (team leader, head of institution); own reasons for people who have not used AI yet; HR, finance, ESG, risk and product keep their own {private}; School added.",
+ "skills": [
+  {
+   "key": "knowledge",
+   "name": "AI Knowledge",
+   "stage": "Choose the task"
+  },
+  {
+   "key": "safe",
+   "name": "Safe & Fair Use",
+   "stage": "Decide what to share"
+  },
+  {
+   "key": "daily",
+   "name": "AI in Daily Work",
+   "stage": "Do the work"
+  },
+  {
+   "key": "checking",
+   "name": "Checking AI Output",
+   "stage": "Check it"
+  },
+  {
+   "key": "growth",
+   "name": "Growth & Impact",
+   "stage": "Show what changed"
+  }
+ ],
+ "levels": [
+  {
+   "name": "AI Explorer",
+   "min": 0,
+   "max": 44
+  },
+  {
+   "name": "AI Practitioner",
+   "min": 45,
+   "max": 59
+  },
+  {
+   "name": "AI Accelerator",
+   "min": 60,
+   "max": 84
+  },
+  {
+   "name": "AI Native",
+   "min": 85,
+   "max": 100
+  }
+ ],
+ "roles": {
+  "student": {
+   "name": "Student",
+   "group": "individual",
+   "scene": "Your group has one week to finish {work}.",
+   "questions": [
+    {
+     "id": "student-1",
+     "number": 1,
+     "stage": "Choose the task",
+     "skill": "knowledge",
+     "side": "know",
+     "question": "Your group has a week to finish {work}. Which part would you give to AI first?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Turning our own notes into a rough outline"
+      },
+      {
+       "points": 5,
+       "text": "Explaining the parts we don’t understand"
+      },
+      {
+       "points": 1,
+       "text": "Finding facts and figures we can quote in the report"
+      },
+      {
+       "points": 0,
+       "text": "Writing the full first version"
+      }
+     ],
+     "why": "AI works best on material you already know, because you’ll notice when it’s wrong. Facts and figures are where it slips most.",
+     "next": "Give AI your own notes on one topic and mark everything it gets wrong."
+    },
+    {
+     "id": "student-2",
+     "number": 2,
+     "stage": "Choose the task",
+     "skill": "knowledge",
+     "side": "do",
+     "question": "Think of the last wrong answer AI gave you. How did you find out?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "I looked it up and it didn’t match"
+      },
+      {
+       "points": 5,
+       "text": "It didn’t fit what I already knew"
+      },
+      {
+       "points": 1,
+       "text": "Someone else pointed it out before I noticed"
+      },
+      {
+       "points": 0,
+       "text": "I can’t remember it being wrong"
+      }
+     ],
+     "why": "AI gives wrong answers in the same confident voice as right ones. If you have never caught one, you may have used one.",
+     "next": "Ask AI five questions from a chapter you know well. Count the mistakes."
+    },
+    {
+     "id": "student-3",
+     "number": 3,
+     "stage": "Decide what to share",
+     "skill": "safe",
+     "side": "know",
+     "question": "You interviewed ten people for the project. Someone wants to upload the recordings to a free AI tool. What do you suggest?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Type up the answers without names and use those"
+      },
+      {
+       "points": 5,
+       "text": "Ask the ten people if they mind, and then upload it all"
+      },
+      {
+       "points": 1,
+       "text": "Upload them, but keep the chat private"
+      },
+      {
+       "points": 0,
+       "text": "Upload two or three to see how well it works"
+      }
+     ],
+     "why": "A voice or a name points to a person. Once it is uploaded, you can’t take it back.",
+     "next": "Before you upload anything about a person, take out every detail that points to them."
+    },
+    {
+     "id": "student-4",
+     "number": 4,
+     "stage": "Decide what to share",
+     "skill": "safe",
+     "side": "do",
+     "question": "The last time you used AI on an assignment, what did your teacher know about it?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "I wrote down where and how I used it"
+      },
+      {
+       "points": 5,
+       "text": "I’d have told them, but nobody asked"
+      },
+      {
+       "points": 1,
+       "text": "Nothing. I wasn’t sure it was allowed"
+      },
+      {
+       "points": 0,
+       "text": "I haven’t used AI on an assignment",
+       "why": "Then there was nothing to declare. When you do use AI, one clear line about it protects you.",
+       "next": "Ask one teacher what they allow AI for, so you know before you need it."
+      }
+     ],
+     "why": "Saying how you used AI protects you. Hidden use can turn a small thing into a serious one.",
+     "next": "Add one line to your next assignment that says how you used AI."
+    },
+    {
+     "id": "student-5",
+     "number": 5,
+     "stage": "Do the work",
+     "skill": "daily",
+     "side": "know",
+     "question": "You ask AI to help plan {work}. What do you type first?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "The task, the marking rules and what we have so far"
+      },
+      {
+       "points": 5,
+       "text": "The task and a good example from last year"
+      },
+      {
+       "points": 1,
+       "text": "The topic and “give me a clear plan for the whole week”"
+      },
+      {
+       "points": 0,
+       "text": "The topic and “write it like a top student”"
+      }
+     ],
+     "why": "AI can’t see your marking rules or your notes. Without them, you get a plan that would suit anyone.",
+     "next": "Paste the marking rules into your next request and compare the answer with your last one."
+    },
+    {
+     "id": "student-6",
+     "number": 6,
+     "stage": "Do the work",
+     "skill": "daily",
+     "side": "do",
+     "question": "How do you usually use AI when you study?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "It asks me questions and I answer"
+      },
+      {
+       "points": 5,
+       "text": "It explains things I’m stuck on"
+      },
+      {
+       "points": 1,
+       "text": "It shortens what I have to read before class"
+      },
+      {
+       "points": 0,
+       "text": "I don’t use it for studying yet",
+       "why": "AI can test you on your own notes. That is one of the safest places to start, because you know the material.",
+       "next": "Give AI your notes for one subject and ask it to test you with ten questions."
+      }
+     ],
+     "why": "You remember what you had to think about. When AI asks and you answer, you do the thinking.",
+     "next": "Give AI your notes for one subject and ask it to test you with ten questions."
+    },
+    {
+     "id": "student-7",
+     "number": 7,
+     "stage": "Check it",
+     "skill": "checking",
+     "side": "know",
+     "question": "AI adds a source that fits your argument perfectly. The deadline is tonight. What do you do?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Open it and find the line that supports us"
+      },
+      {
+       "points": 5,
+       "text": "Search for the title and keep it if it exists"
+      },
+      {
+       "points": 1,
+       "text": "Ask AI for the page number and add that"
+      },
+      {
+       "points": 0,
+       "text": "Keep it, since the author and year are there"
+      }
+     ],
+     "why": "AI can invent a source, or give a real one that says something else. Only opening it shows you which.",
+     "next": "Open every source AI gave you for one assignment. Remove any that don’t say what AI claims."
+    },
+    {
+     "id": "student-8",
+     "number": 8,
+     "stage": "Check it",
+     "skill": "checking",
+     "side": "do",
+     "question": "Before your last submission, what did you do with the parts AI helped with?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Went back to the source of each claim"
+      },
+      {
+       "points": 5,
+       "text": "Read them again and fixed what sounded wrong"
+      },
+      {
+       "points": 1,
+       "text": "Changed the wording so it sounded like me"
+      },
+      {
+       "points": 0,
+       "text": "Left them as they were"
+      }
+     ],
+     "why": "A wrong claim in your own words is still wrong. The source is the only place to find out.",
+     "next": "Take one page AI helped you with and trace three claims back to where they came from."
+    },
+    {
+     "id": "student-9",
+     "number": 9,
+     "stage": "Show what changed",
+     "skill": "growth",
+     "side": "know",
+     "question": "An interviewer asks how AI helped with {work}. What do you say?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "“It gave us three options. Here is why we dropped two”"
+      },
+      {
+       "points": 5,
+       "text": "“It saved us a lot of time on the outline and the language”"
+      },
+      {
+       "points": 1,
+       "text": "“We only used it a little”"
+      },
+      {
+       "points": 0,
+       "text": "“It did most of the writing, so we finished early”"
+      }
+     ],
+     "why": "They want to hear how you think. A choice you can explain shows that better than time saved.",
+     "next": "Write down one AI suggestion you rejected in your last project, and why."
+    },
+    {
+     "id": "student-10",
+     "number": 10,
+     "stage": "Show what changed",
+     "skill": "growth",
+     "side": "do",
+     "question": "What could you show someone today that you made with AI?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "A finished project, with notes on what I changed"
+      },
+      {
+       "points": 5,
+       "text": "One assignment that got better because of it"
+      },
+      {
+       "points": 1,
+       "text": "Some notes, summaries or messages"
+      },
+      {
+       "points": 0,
+       "text": "Nothing yet"
+      }
+     ],
+     "why": "One finished piece, with your own changes written down, says more than a list of tools.",
+     "next": "Choose one small, real problem and finish it. Keep notes on what AI did and what you did."
+    }
+   ],
+   "hint": "Any stream or year"
+  },
+  "faculty": {
+   "name": "Faculty member",
+   "group": "individual",
+   "scene": "You are preparing a new unit for next month.",
+   "questions": [
+    {
+     "id": "faculty-1",
+     "number": 1,
+     "stage": "Choose the task",
+     "skill": "knowledge",
+     "side": "know",
+     "question": "You are preparing a new unit for next month. Which job suits AI best?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Drafting practice questions from your own notes"
+      },
+      {
+       "points": 5,
+       "text": "Suggesting new ways to explain a hard idea"
+      },
+      {
+       "points": 1,
+       "text": "Finding recent studies to add to the reading list"
+      },
+      {
+       "points": 0,
+       "text": "Deciding how much each topic should count"
+      }
+     ],
+     "why": "AI works best where you know the material and will spot a mistake. It can invent studies that don’t exist.",
+     "next": "Give AI one page of your notes and ask for five questions. Count how many you would use."
+    },
+    {
+     "id": "faculty-2",
+     "number": 2,
+     "stage": "Choose the task",
+     "skill": "knowledge",
+     "side": "do",
+     "question": "When did you last show students an AI answer that was wrong?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "This term, and we worked out why"
+      },
+      {
+       "points": 5,
+       "text": "This term, as a quick warning"
+      },
+      {
+       "points": 1,
+       "text": "I’ve mentioned it in class, but not shown one"
+      },
+      {
+       "points": 0,
+       "text": "I haven’t done this yet"
+      }
+     ],
+     "why": "Students learn to question AI when they see it fail on something they know.",
+     "next": "Collect three wrong AI answers on your topic and use one in your next class."
+    },
+    {
+     "id": "faculty-3",
+     "number": 3,
+     "stage": "Decide what to share",
+     "skill": "safe",
+     "side": "know",
+     "question": "You’d like AI to help with feedback on 60 assignments. How do you start?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Ask which tool we’re allowed to use for student work"
+      },
+      {
+       "points": 5,
+       "text": "Take the names out and try it on five"
+      },
+      {
+       "points": 1,
+       "text": "Use my own paid account, so the work stays private"
+      },
+      {
+       "points": 0,
+       "text": "Upload one class and see if the comments are any good"
+      }
+     ],
+     "why": "Student work is personal, even without a name. A paid account is still not your institution’s approval.",
+     "next": "Ask who approves AI tools for student work. If nobody does, raise it this month."
+    },
+    {
+     "id": "faculty-4",
+     "number": 4,
+     "stage": "Decide what to share",
+     "skill": "safe",
+     "side": "do",
+     "question": "What do your students know about using AI in your course?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "It’s written in the outline, with examples"
+      },
+      {
+       "points": 5,
+       "text": "I explained it in the first class"
+      },
+      {
+       "points": 1,
+       "text": "They know they should be honest about how they use it"
+      },
+      {
+       "points": 0,
+       "text": "We haven’t talked about it yet"
+      }
+     ],
+     "why": "Students follow a rule they can look up. What was said in the first class is soon forgotten.",
+     "next": "Add a short AI rule to your outline: two things that are allowed and two that aren’t."
+    },
+    {
+     "id": "faculty-5",
+     "number": 5,
+     "stage": "Do the work",
+     "skill": "daily",
+     "side": "know",
+     "question": "You need a quiz for tomorrow. What do you give the AI?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "My notes, the level and mistakes students usually make"
+      },
+      {
+       "points": 5,
+       "text": "My notes and the number of questions I want"
+      },
+      {
+       "points": 1,
+       "text": "Last year’s quiz, to be reworded"
+      },
+      {
+       "points": 0,
+       "text": "The topic, the level and “make it hard but fair for all”"
+      }
+     ],
+     "why": "AI can’t see your class. The mistakes your students usually make are what turn a general quiz into a useful one.",
+     "next": "Write down five mistakes your students often make and add them to your next request."
+    },
+    {
+     "id": "faculty-6",
+     "number": 6,
+     "stage": "Do the work",
+     "skill": "daily",
+     "side": "do",
+     "question": "How did you make your last class material with AI?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "With a request I’ve saved and improved"
+      },
+      {
+       "points": 5,
+       "text": "With a new request, then my own edits"
+      },
+      {
+       "points": 1,
+       "text": "I took its first version, with small changes"
+      },
+      {
+       "points": 0,
+       "text": "I haven’t made any with AI yet",
+       "why": "You lose nothing by starting small. One quiz from your own notes shows you what AI gets right and wrong.",
+       "next": "Give AI one page of your notes and ask for five practice questions. Keep only the ones you’d use."
+      }
+     ],
+     "why": "A request you keep and improve gives you steady quality. Starting again each time doesn’t.",
+     "next": "Save the request that worked best this month and improve it after each class."
+    },
+    {
+     "id": "faculty-7",
+     "number": 7,
+     "stage": "Check it",
+     "skill": "checking",
+     "side": "know",
+     "question": "AI wrote ten questions with answers. Class starts in fifteen minutes. What do you do?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Solve as many as I can and use only those"
+      },
+      {
+       "points": 5,
+       "text": "Solve the hardest three and skim the rest"
+      },
+      {
+       "points": 1,
+       "text": "Ask AI to go over its own answers"
+      },
+      {
+       "points": 0,
+       "text": "Use them all and fix mistakes as students find them"
+      }
+     ],
+     "why": "One wrong answer key reaches a whole class at once. A question you solved yourself is one you can defend.",
+     "next": "Solve every AI question yourself for one quiz and note how many you had to drop."
+    },
+    {
+     "id": "faculty-8",
+     "number": 8,
+     "stage": "Check it",
+     "skill": "checking",
+     "side": "do",
+     "question": "Before AI material last reached your students, what had you done with it?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Gone through facts, level and answers one by one"
+      },
+      {
+       "points": 5,
+       "text": "Read it once from start to end"
+      },
+      {
+       "points": 1,
+       "text": "Looked at the first part and trusted the rest"
+      },
+      {
+       "points": 0,
+       "text": "I haven’t given students AI material yet",
+       "why": "Then no mistake has reached a student. Decide how you’ll go through AI material before you use it.",
+       "next": "Write down three points to look at before you use any AI material: facts, level and answers."
+      }
+     ],
+     "why": "AI writes smoothly, so one quick read rarely shows the mistake.",
+     "next": "Use the same three points every time: is it true, is it the right level, are the answers right?"
+    },
+    {
+     "id": "faculty-9",
+     "number": 9,
+     "stage": "Show what changed",
+     "skill": "growth",
+     "side": "know",
+     "question": "AI can finish your assignment in one minute. What do you change?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "I ask students to explain and defend their choices"
+      },
+      {
+       "points": 5,
+       "text": "I move part of the work into the classroom"
+      },
+      {
+       "points": 1,
+       "text": "I make the question longer and more detailed"
+      },
+      {
+       "points": 0,
+       "text": "I tell students that AI isn’t allowed"
+      }
+     ],
+     "why": "If AI can do the task alone, the task no longer shows what a student understood.",
+     "next": "Take one assignment and add a question that asks students why they chose their answer."
+    },
+    {
+     "id": "faculty-10",
+     "number": 10,
+     "stage": "Show what changed",
+     "skill": "growth",
+     "side": "do",
+     "question": "Which change have you made to an assessment because of AI?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "I redesigned a task and compared the work after"
+      },
+      {
+       "points": 5,
+       "text": "I added a viva or an in-class part"
+      },
+      {
+       "points": 1,
+       "text": "I added a warning about AI"
+      },
+      {
+       "points": 0,
+       "text": "None so far"
+      }
+     ],
+     "why": "One redesigned task tells you more than a warning, because you can see what students do with it.",
+     "next": "Redesign one task this term and compare the work with last term’s."
+    }
+   ],
+   "hint": "You teach or do research"
+  },
+  "employee": {
+   "name": "Employee, early career",
+   "group": "individual",
+   "scene": "You have to finish {work} by Friday.",
+   "questions": [
+    {
+     "id": "employee-1",
+     "number": 1,
+     "stage": "Choose the task",
+     "skill": "knowledge",
+     "side": "know",
+     "question": "You have to finish {work} by Friday. Which part would you give to AI?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Turning my notes into a first draft"
+      },
+      {
+       "points": 5,
+       "text": "Suggesting a clearer structure"
+      },
+      {
+       "points": 1,
+       "text": "Filling the gaps where I have no information"
+      },
+      {
+       "points": 0,
+       "text": "Deciding what to recommend"
+      }
+     ],
+     "why": "AI fills a gap with something that sounds right. Give it what you know, and keep the decision yourself.",
+     "next": "Pick one task this week where you would notice a mistake at once. Use AI only there."
+    },
+    {
+     "id": "employee-2",
+     "number": 2,
+     "stage": "Choose the task",
+     "skill": "knowledge",
+     "side": "do",
+     "question": "When AI last got something wrong at work, what did you do?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Worked out why and changed how I ask"
+      },
+      {
+       "points": 5,
+       "text": "Fixed the mistake and carried on"
+      },
+      {
+       "points": 1,
+       "text": "Stopped using it for that kind of task"
+      },
+      {
+       "points": 0,
+       "text": "I haven’t noticed it getting anything wrong",
+       "why": "AI’s mistakes look like right answers. If you haven’t seen one, it may have gone past you.",
+       "next": "Ask AI about something you know very well and count what it gets wrong."
+      }
+     ],
+     "why": "Fixing the mistake helps once. Knowing why it happened helps every time.",
+     "next": "Write down the next mistake AI makes and what was missing from your request."
+    },
+    {
+     "id": "employee-3",
+     "number": 3,
+     "stage": "Decide what to share",
+     "skill": "safe",
+     "side": "know",
+     "question": "{Work} includes {private}. The quickest AI tool is a free one. What do you do?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Use the approved tool, even if it’s slower"
+      },
+      {
+       "points": 5,
+       "text": "Take those details out and use the free one"
+      },
+      {
+       "points": 1,
+       "text": "Use the free one, then delete the chat"
+      },
+      {
+       "points": 0,
+       "text": "Use it this once, because Friday is close"
+      }
+     ],
+     "why": "Deleting a chat doesn’t always delete the copy. An approved tool is the one your company has agreed to stand behind.",
+     "next": "Find the list of approved AI tools. If there isn’t one, ask your manager this week."
+    },
+    {
+     "id": "employee-4",
+     "number": 4,
+     "stage": "Decide what to share",
+     "skill": "safe",
+     "side": "do",
+     "question": "What do you know about your company’s AI rules?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Which tools I can use and what stays out"
+      },
+      {
+       "points": 5,
+       "text": "I’ve seen them, but I’d have to look them up"
+      },
+      {
+       "points": 1,
+       "text": "I go by common sense"
+      },
+      {
+       "points": 0,
+       "text": "I don’t know if we have any"
+      }
+     ],
+     "why": "Common sense is different for each person. A rule protects you when something goes wrong.",
+     "next": "Find out two things: which AI tools you may use, and what must never go into them."
+    },
+    {
+     "id": "employee-5",
+     "number": 5,
+     "stage": "Do the work",
+     "skill": "daily",
+     "side": "know",
+     "question": "You ask AI to draft {work}. What do you give it?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Who it’s for, my notes and a past version that worked"
+      },
+      {
+       "points": 5,
+       "text": "My notes and the length I want"
+      },
+      {
+       "points": 1,
+       "text": "The title and “make it professional”"
+      },
+      {
+       "points": 0,
+       "text": "Just the title, then I edit what comes back"
+      }
+     ],
+     "why": "AI knows nothing about your reader or your last version. That is why drafts sound general.",
+     "next": "Add one good past example to your next request and compare the two drafts."
+    },
+    {
+     "id": "employee-6",
+     "number": 6,
+     "stage": "Do the work",
+     "skill": "daily",
+     "side": "do",
+     "question": "Where did AI help in your last full working week?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "In a task I do often, the same way each time"
+      },
+      {
+       "points": 5,
+       "text": "In two or three tasks that I don’t do very often"
+      },
+      {
+       "points": 1,
+       "text": "In one email or quick question"
+      },
+      {
+       "points": 0,
+       "text": "It didn’t",
+       "why": "The easiest place to start is a task you repeat, because you’ll notice what improves.",
+       "next": "Choose one task you do every week and try AI on one step of it."
+      }
+     ],
+     "why": "The gain comes from repeating what works, not from using AI everywhere.",
+     "next": "Choose one task you do every week and use the same request for it for a month."
+    },
+    {
+     "id": "employee-7",
+     "number": 7,
+     "stage": "Check it",
+     "skill": "checking",
+     "side": "know",
+     "question": "The draft reads well. {Reader} needs it in ten minutes. Where do you look?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "At names, numbers and anything that surprises me"
+      },
+      {
+       "points": 5,
+       "text": "At the main point and the ending"
+      },
+      {
+       "points": 1,
+       "text": "At the tone and the grammar"
+      },
+      {
+       "points": 0,
+       "text": "At the length, so that it’s quick for them to read"
+      }
+     ],
+     "why": "Good writing is what AI does best. Facts are where it slips, and where you would be asked questions.",
+     "next": "Before you send AI work, go through three things: names, numbers and claims."
+    },
+    {
+     "id": "employee-8",
+     "number": 8,
+     "stage": "Check it",
+     "skill": "checking",
+     "side": "do",
+     "question": "The last time you sent something AI helped with, what had you done first?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Matched the facts to where they came from"
+      },
+      {
+       "points": 5,
+       "text": "Read it again slowly"
+      },
+      {
+       "points": 1,
+       "text": "Changed the words that didn’t sound like me"
+      },
+      {
+       "points": 0,
+       "text": "I haven’t sent anything like that",
+       "why": "Then nothing wrong has gone out in your name. Decide what you’ll look at before the first time.",
+       "next": "Before you send AI work, go through three things: names, numbers and claims."
+      }
+     ],
+     "why": "The mistake goes out under your name, not the tool’s.",
+     "next": "For one week, match every number in AI work to where it came from."
+    },
+    {
+     "id": "employee-9",
+     "number": 9,
+     "stage": "Show what changed",
+     "skill": "growth",
+     "side": "know",
+     "question": "You finished in half the time. What do you do next?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Write down how I did it and use it next week"
+      },
+      {
+       "points": 5,
+       "text": "Try the same idea on another task I do every month"
+      },
+      {
+       "points": 1,
+       "text": "Look for a tool that’s even faster"
+      },
+      {
+       "points": 0,
+       "text": "Use the time and leave it there"
+      }
+     ],
+     "why": "A good result you can’t repeat is luck. Written down, it becomes a skill that others can see.",
+     "next": "Write your best AI task in five steps, so you can repeat it next week."
+    },
+    {
+     "id": "employee-10",
+     "number": 10,
+     "stage": "Show what changed",
+     "skill": "growth",
+     "side": "do",
+     "question": "What could you show your manager today?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "One task, with time and quality before and after"
+      },
+      {
+       "points": 5,
+       "text": "One task I now do differently"
+      },
+      {
+       "points": 1,
+       "text": "A few things I finished faster"
+      },
+      {
+       "points": 0,
+       "text": "Nothing yet"
+      }
+     ],
+     "why": "“It’s faster” is easy to say. One task, before and after, is easy to believe.",
+     "next": "Time one task without AI and once with it. Note the mistakes in both."
+    }
+   ],
+   "hint": "Your first few years of work"
+  },
+  "senior": {
+   "name": "Senior professional",
+   "group": "individual",
+   "scene": "You are preparing {work}, and people will act on it.",
+   "questions": [
+    {
+     "id": "senior-1",
+     "number": 1,
+     "stage": "Choose the task",
+     "skill": "knowledge",
+     "side": "know",
+     "question": "You are preparing {work}, and people will act on it. Where do you keep AI out?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Where a mistake is costly and hard to notice"
+      },
+      {
+       "points": 5,
+       "text": "Where the information is confidential"
+      },
+      {
+       "points": 1,
+       "text": "Where the writing has to sound exactly like me"
+      },
+      {
+       "points": 0,
+       "text": "Where the task is too small to matter"
+      }
+     ],
+     "why": "The question isn’t how hard the task is. It is what happens if the answer is wrong and nobody sees it.",
+     "next": "List three of your tasks where a wrong answer would be hard to notice. Keep AI out of those for now."
+    },
+    {
+     "id": "senior-2",
+     "number": 2,
+     "stage": "Choose the task",
+     "skill": "knowledge",
+     "side": "do",
+     "question": "How do you get AI to answer about your company’s own work?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "I give it the right documents each time"
+      },
+      {
+       "points": 5,
+       "text": "I explain the background in my question each time"
+      },
+      {
+       "points": 1,
+       "text": "I ask, and correct it when it’s wrong"
+      },
+      {
+       "points": 0,
+       "text": "I haven’t used it for that",
+       "why": "AI was never trained on your company’s work. It becomes useful when you put the right document in front of it.",
+       "next": "Give an approved AI tool one document you know well and ask three questions about it."
+      }
+     ],
+     "why": "It was never trained on your company’s work. It can only use what you put in front of it.",
+     "next": "Collect the three documents you explain most often and give them to an approved AI tool."
+    },
+    {
+     "id": "senior-3",
+     "number": 3,
+     "stage": "Decide what to share",
+     "skill": "safe",
+     "side": "know",
+     "question": "You need to compare two files that contain {private}. The approved tool is slow. What do you do?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Use it, with only the parts I need"
+      },
+      {
+       "points": 5,
+       "text": "Compare them by hand instead"
+      },
+      {
+       "points": 1,
+       "text": "Black out the names and use a faster tool"
+      },
+      {
+       "points": 0,
+       "text": "Use a faster tool and delete the files after"
+      }
+     ],
+     "why": "The content is the secret, not only the names. Sharing less, in an approved place, keeps you safe.",
+     "next": "Before you share a file with AI, cut it down to the part you need."
+    },
+    {
+     "id": "senior-4",
+     "number": 4,
+     "stage": "Decide what to share",
+     "skill": "safe",
+     "side": "do",
+     "question": "Someone asks how AI was used in your last piece of work. What can you tell them?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Which parts, which tool and who signed it off"
+      },
+      {
+       "points": 5,
+       "text": "Roughly where it helped"
+      },
+      {
+       "points": 1,
+       "text": "That I went through everything myself"
+      },
+      {
+       "points": 0,
+       "text": "I didn’t use AI in it",
+       "why": "That is a clear answer. People will ask again when you do use it, so decide now what you’d write down.",
+       "next": "Choose one part of your next piece of work for AI, and note which part it was."
+      }
+     ],
+     "why": "People rely on your judgement. They will trust it more when you can say where AI was used.",
+     "next": "Keep one line with each piece of work: where AI helped and who signed it off."
+    },
+    {
+     "id": "senior-5",
+     "number": 5,
+     "stage": "Do the work",
+     "skill": "daily",
+     "side": "know",
+     "question": "Where does AI come into the work that matters most?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "At set points I chose before I started"
+      },
+      {
+       "points": 5,
+       "text": "At the start, for ideas and a draft"
+      },
+      {
+       "points": 1,
+       "text": "At the end, to improve the writing and the layout"
+      },
+      {
+       "points": 0,
+       "text": "Wherever I get stuck"
+      }
+     ],
+     "why": "Deciding in advance where AI helps, and where you stop and look, is what makes good work repeatable.",
+     "next": "Before your next important task, mark two points where AI helps and one where you stop and look."
+    },
+    {
+     "id": "senior-6",
+     "number": 6,
+     "stage": "Do the work",
+     "skill": "daily",
+     "side": "do",
+     "question": "How close is your AI routine to something a colleague could copy?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "It’s written down, step by step"
+      },
+      {
+       "points": 5,
+       "text": "I could explain it in ten minutes"
+      },
+      {
+       "points": 1,
+       "text": "It changes each time"
+      },
+      {
+       "points": 0,
+       "text": "I don’t have one yet"
+      }
+     ],
+     "why": "If it only works in your head, it stops when you are away.",
+     "next": "Write your best AI routine on one page this week."
+    },
+    {
+     "id": "senior-7",
+     "number": 7,
+     "stage": "Check it",
+     "skill": "checking",
+     "side": "know",
+     "question": "AI’s analysis agrees with what you expected. What do you do?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Trace one result back to the original data"
+      },
+      {
+       "points": 5,
+       "text": "Ask a colleague what they make of it"
+      },
+      {
+       "points": 1,
+       "text": "Run it again to see if the answer stays the same"
+      },
+      {
+       "points": 0,
+       "text": "Use it, since two views agree"
+      }
+     ],
+     "why": "AI often gives back what the question suggests. Agreeing with you is not evidence.",
+     "next": "Take one AI result from this month and trace it back to the original data."
+    },
+    {
+     "id": "senior-8",
+     "number": 8,
+     "stage": "Check it",
+     "skill": "checking",
+     "side": "do",
+     "question": "What was the last AI mistake you caught before it reached someone?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "A wrong fact that looked completely right"
+      },
+      {
+       "points": 5,
+       "text": "Something out of date that I happened to know about"
+      },
+      {
+       "points": 1,
+       "text": "A phrase that sounded odd"
+      },
+      {
+       "points": 0,
+       "text": "I can’t think of one"
+      }
+     ],
+     "why": "The mistakes that matter look right. Finding one means you are looking in the right place.",
+     "next": "Keep a short list of AI mistakes you catch. It shows you where to look next time."
+    },
+    {
+     "id": "senior-9",
+     "number": 9,
+     "stage": "Show what changed",
+     "skill": "growth",
+     "side": "know",
+     "question": "Your method saves you four hours a month. What do you do next?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Give it to a colleague and see if it still works"
+      },
+      {
+       "points": 5,
+       "text": "Use it on a second task of my own"
+      },
+      {
+       "points": 1,
+       "text": "Spend the four hours on a newer tool"
+      },
+      {
+       "points": 0,
+       "text": "Keep it to myself until it’s perfect"
+      }
+     ],
+     "why": "Four hours for you is small. The same method across a team is not.",
+     "next": "Hand your method to one colleague and watch where they get stuck."
+    },
+    {
+     "id": "senior-10",
+     "number": 10,
+     "stage": "Show what changed",
+     "skill": "growth",
+     "side": "do",
+     "question": "What have other people learned about AI from you?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "A method they now use themselves"
+      },
+      {
+       "points": 5,
+       "text": "How to do one task"
+      },
+      {
+       "points": 1,
+       "text": "A tip, a shortcut or the name of a tool"
+      },
+      {
+       "points": 0,
+       "text": "Nothing yet"
+      }
+     ],
+     "why": "A tip is forgotten. A method that works in someone else’s hands is worth keeping.",
+     "next": "Teach one colleague one task this month, from start to end."
+    }
+   ],
+   "hint": "An expert in your field"
+  },
+  "teamlead": {
+   "name": "Team leader or manager",
+   "group": "leader",
+   "scene": "Your team has to deliver {work}.",
+   "questions": [
+    {
+     "id": "teamlead-1",
+     "number": 1,
+     "stage": "Choose the task",
+     "skill": "knowledge",
+     "side": "you",
+     "question": "Your team has to deliver {work}. Which part do you let AI do first?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "A frequent part where a mistake shows quickly"
+      },
+      {
+       "points": 5,
+       "text": "The slowest part, to save the most time"
+      },
+      {
+       "points": 1,
+       "text": "The part nobody likes doing"
+      },
+      {
+       "points": 0,
+       "text": "The hardest part, where the team needs the most help"
+      }
+     ],
+     "why": "Your team learns fastest where it can see a mistake at once and try again the next day.",
+     "next": "List five things your team does every week. Start AI on the one where a mistake shows quickly."
+    },
+    {
+     "id": "teamlead-2",
+     "number": 2,
+     "stage": "Choose the task",
+     "skill": "knowledge",
+     "side": "team",
+     "question": "Could the people in your team explain what AI gets wrong?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Yes. We’ve talked through real mistakes"
+      },
+      {
+       "points": 5,
+       "text": "One or two of them could"
+      },
+      {
+       "points": 1,
+       "text": "I think so, but we haven’t talked about it yet"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "People who have seen AI fail know when to question it.",
+     "next": "Ask each person to bring one wrong AI answer to your next meeting."
+    },
+    {
+     "id": "teamlead-3",
+     "number": 3,
+     "stage": "Decide what to share",
+     "skill": "safe",
+     "side": "you",
+     "question": "Someone pasted {private} into a free AI tool. It’s 6 pm. What do you do first?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Report it tonight and find out what went in"
+      },
+      {
+       "points": 5,
+       "text": "Ask them to delete it and report it tomorrow"
+      },
+      {
+       "points": 1,
+       "text": "Remind the whole team about the rules"
+      },
+      {
+       "points": 0,
+       "text": "Speak to them in private and leave it there"
+      }
+     ],
+     "why": "The first hours matter most. If people are blamed, the next person will hide it.",
+     "next": "Decide now who your team calls when something private goes into an AI tool."
+    },
+    {
+     "id": "teamlead-4",
+     "number": 4,
+     "stage": "Decide what to share",
+     "skill": "safe",
+     "side": "team",
+     "question": "If we asked your team what can’t go into AI tools, what would we hear?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "One answer from everyone. It’s written down"
+      },
+      {
+       "points": 5,
+       "text": "Similar answers, because I’ve explained it to them"
+      },
+      {
+       "points": 1,
+       "text": "A different answer from each person"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "People follow rules they can picture. Examples from their own work answer the question before they ask.",
+     "next": "Write one page on what can and can’t go into AI tools, with examples from your team’s work."
+    },
+    {
+     "id": "teamlead-5",
+     "number": 5,
+     "stage": "Do the work",
+     "skill": "daily",
+     "side": "you",
+     "question": "Three people use AI for the same task, in three ways. What do you do?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Look at the three results and agree on one way"
+      },
+      {
+       "points": 5,
+       "text": "Ask the best one to show the others"
+      },
+      {
+       "points": 1,
+       "text": "Let each person use the way that suits them best for now"
+      },
+      {
+       "points": 0,
+       "text": "Pick the fastest and make it the rule"
+      }
+     ],
+     "why": "Until there is one agreed way, quality depends on who did the work that day.",
+     "next": "Put three people’s results for one task side by side and agree on the best way."
+    },
+    {
+     "id": "teamlead-6",
+     "number": 6,
+     "stage": "Do the work",
+     "skill": "daily",
+     "side": "team",
+     "question": "How does your team use AI on its main tasks today?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "One agreed way for at least one task"
+      },
+      {
+       "points": 5,
+       "text": "We share prompts and examples that have worked for us"
+      },
+      {
+       "points": 1,
+       "text": "Each person works it out alone"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "Shared examples help. One agreed way is what makes the result the same each time.",
+     "next": "Choose one task and write the agreed way in five steps."
+    },
+    {
+     "id": "teamlead-7",
+     "number": 7,
+     "stage": "Check it",
+     "skill": "checking",
+     "side": "you",
+     "question": "A wrong figure from AI reached {reader}. What do you change on Monday?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Who looks at what before anything leaves the team"
+      },
+      {
+       "points": 5,
+       "text": "I’ll go through everything myself before it goes out"
+      },
+      {
+       "points": 1,
+       "text": "The tool we use"
+      },
+      {
+       "points": 0,
+       "text": "Who is allowed to use AI"
+      }
+     ],
+     "why": "Every tool will be wrong sometimes. What was missing is a person whose job was to catch it.",
+     "next": "Name one person who goes through names, numbers and claims before AI work goes out."
+    },
+    {
+     "id": "teamlead-8",
+     "number": 8,
+     "stage": "Check it",
+     "skill": "checking",
+     "side": "team",
+     "question": "Before work made with AI leaves your team, what happens?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "A named person goes through set things"
+      },
+      {
+       "points": 5,
+       "text": "Whoever made it goes through it their own way"
+      },
+      {
+       "points": 1,
+       "text": "I look at it when I have time"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "When everyone thinks someone else looked, nobody did.",
+     "next": "Agree on three things to look at before AI work goes out, and who does it."
+    },
+    {
+     "id": "teamlead-9",
+     "number": 9,
+     "stage": "Show what changed",
+     "skill": "growth",
+     "side": "you",
+     "question": "Someone in your team is worried AI will take their job. How do you start?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Ask which tasks worry them and plan from there"
+      },
+      {
+       "points": 5,
+       "text": "Show them how AI helps with one of their tasks"
+      },
+      {
+       "points": 1,
+       "text": "Tell them their job is safe and that AI won’t change that"
+      },
+      {
+       "points": 0,
+       "text": "Send them on an AI course"
+      }
+     ],
+     "why": "The worry is usually about one or two tasks. Once you know which, you can plan something real.",
+     "next": "Ask each person which task they’d like AI to help with, and which one worries them."
+    },
+    {
+     "id": "teamlead-10",
+     "number": 10,
+     "stage": "Show what changed",
+     "skill": "growth",
+     "side": "team",
+     "question": "What can you show about AI in your team, compared with six months ago?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Time and quality for at least one task"
+      },
+      {
+       "points": 5,
+       "text": "A few examples of work that clearly got better"
+      },
+      {
+       "points": 1,
+       "text": "People say it helps"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "“It feels faster” is often wrong. One real task tells you where to go next.",
+     "next": "Write down the time and mistakes for one task today, so you can compare in 60 days."
+    }
+   ],
+   "hint": "You lead a team"
+  },
+  "depthead": {
+   "name": "Head of department",
+   "group": "leader",
+   "scene": "{Work} takes your department too long.",
+   "questions": [
+    {
+     "id": "depthead-1",
+     "number": 1,
+     "stage": "Choose the task",
+     "skill": "knowledge",
+     "side": "you",
+     "question": "{Work} takes your department too long. What do you look at before you buy an AI tool?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "How the work is done now and where it waits"
+      },
+      {
+       "points": 5,
+       "text": "What similar departments in other companies bought"
+      },
+      {
+       "points": 1,
+       "text": "Which tool has the best reviews"
+      },
+      {
+       "points": 0,
+       "text": "How much the budget allows"
+      }
+     ],
+     "why": "A tool added on top of a slow process just adds a step. The delay is often between the steps.",
+     "next": "Follow one piece of work from start to end and mark every place where it waits."
+    },
+    {
+     "id": "depthead-2",
+     "number": 2,
+     "stage": "Choose the task",
+     "skill": "knowledge",
+     "side": "team",
+     "question": "How did your department choose the AI tools it uses now?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "We had a problem and tried the tool on it"
+      },
+      {
+       "points": 5,
+       "text": "IT or head office chose them for us some time ago"
+      },
+      {
+       "points": 1,
+       "text": "People found their own"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "A tool chosen for a real problem gets used. The others become licences nobody opens.",
+     "next": "List the AI tools your department uses and write the problem each one solves."
+    },
+    {
+     "id": "depthead-3",
+     "number": 3,
+     "stage": "Decide what to share",
+     "skill": "safe",
+     "side": "you",
+     "question": "Three teams have bought three different AI tools. What do you do first?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Find out what data has gone into each one"
+      },
+      {
+       "points": 5,
+       "text": "Choose one and move everyone to it"
+      },
+      {
+       "points": 1,
+       "text": "Ask the teams which one they would like to keep"
+      },
+      {
+       "points": 0,
+       "text": "Let the contracts run out"
+      }
+     ],
+     "why": "Cost can wait a week. Data that has already left can’t be called back.",
+     "next": "Ask each team which AI tools it uses and what data goes in."
+    },
+    {
+     "id": "depthead-4",
+     "number": 4,
+     "stage": "Decide what to share",
+     "skill": "safe",
+     "side": "team",
+     "question": "Who in your department answers the question “Can I use this AI tool?”",
+     "answers": [
+      {
+       "points": 10,
+       "text": "One named person, and everyone knows who"
+      },
+      {
+       "points": 5,
+       "text": "IT or compliance, if people ask"
+      },
+      {
+       "points": 1,
+       "text": "Each manager decides for their own people"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "If nobody owns the question, people answer it themselves.",
+     "next": "Name one person who approves AI tools and tell everyone this week."
+    },
+    {
+     "id": "depthead-5",
+     "number": 5,
+     "stage": "Do the work",
+     "skill": "daily",
+     "side": "you",
+     "question": "You can change one process with AI this quarter. Which one do you choose?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "A frequent one that already has good records"
+      },
+      {
+       "points": 5,
+       "text": "The one that costs the most"
+      },
+      {
+       "points": 1,
+       "text": "The one where the team is keenest"
+      },
+      {
+       "points": 0,
+       "text": "The one our leadership is most likely to notice"
+      }
+     ],
+     "why": "Without records there is nothing to compare with, so you will never know if it helped.",
+     "next": "Choose one frequent process and write down today’s time, cost and errors."
+    },
+    {
+     "id": "depthead-6",
+     "number": 6,
+     "stage": "Do the work",
+     "skill": "daily",
+     "side": "team",
+     "question": "Which AI use in your department could you show a visitor today?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "A main process that now runs differently"
+      },
+      {
+       "points": 5,
+       "text": "One team that uses it for a set task each week"
+      },
+      {
+       "points": 1,
+       "text": "One or two keen people"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "What you can show is what is really in use. Licences and trials are not the same thing.",
+     "next": "Ask each manager to show you one AI use, live, in ten minutes."
+    },
+    {
+     "id": "depthead-7",
+     "number": 7,
+     "stage": "Check it",
+     "skill": "checking",
+     "side": "you",
+     "question": "A manager says AI cut the time by a third. What do you ask?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "“What happened to the number of errors?”"
+      },
+      {
+       "points": 5,
+       "text": "“How did you measure the time?”"
+      },
+      {
+       "points": 1,
+       "text": "“How many people use it?”"
+      },
+      {
+       "points": 0,
+       "text": "“How soon can the other teams start using it?”"
+      }
+     ],
+     "why": "Faster work with more mistakes is not a saving.",
+     "next": "For every AI result you hear this month, ask for the errors before and after."
+    },
+    {
+     "id": "depthead-8",
+     "number": 8,
+     "stage": "Check it",
+     "skill": "checking",
+     "side": "team",
+     "question": "When managers send you work made with AI, what do they tell you?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Where AI was used and who went through it"
+      },
+      {
+       "points": 5,
+       "text": "They tell me if I ask"
+      },
+      {
+       "points": 1,
+       "text": "Nothing, but I can usually tell"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure any of it is made with AI",
+       "notSure": true
+      }
+     ],
+     "why": "You sign what you receive. You need to know which parts nobody has looked at.",
+     "next": "Ask for one line on every report: where AI was used and who went through it."
+    },
+    {
+     "id": "depthead-9",
+     "number": 9,
+     "stage": "Show what changed",
+     "skill": "growth",
+     "side": "you",
+     "question": "You have budget to train one group first. Whom do you choose?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "One team with a real task to improve"
+      },
+      {
+       "points": 5,
+       "text": "The managers, so they can lead it in their teams"
+      },
+      {
+       "points": 1,
+       "text": "The people who volunteer"
+      },
+      {
+       "points": 0,
+       "text": "Everyone, in one large session"
+      }
+     ],
+     "why": "A real task gives people something to practise on, and gives you something to compare.",
+     "next": "Choose the team, the task and today’s numbers before you choose the training."
+    },
+    {
+     "id": "depthead-10",
+     "number": 10,
+     "stage": "Show what changed",
+     "skill": "growth",
+     "side": "team",
+     "question": "What AI training have your people had?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Different for each role, with practice after"
+      },
+      {
+       "points": 5,
+       "text": "One session for everyone"
+      },
+      {
+       "points": 1,
+       "text": "A link to an online course"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "People change how they work when they practise on their own work, not when they watch.",
+     "next": "Ask three people in different roles what they would use AI training for."
+    }
+   ],
+   "hint": "You run a function"
+  },
+  "dean": {
+   "name": "Dean or head of department",
+   "group": "leader",
+   "scene": "You are revising one programme for next year.",
+   "questions": [
+    {
+     "id": "dean-1",
+     "number": 1,
+     "stage": "Choose the task",
+     "skill": "knowledge",
+     "side": "you",
+     "question": "You are revising one programme for next year. What does AI change first?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "What students must show they can do themselves"
+      },
+      {
+       "points": 5,
+       "text": "Which AI tools students should learn to use first"
+      },
+      {
+       "points": 1,
+       "text": "How many classes we teach"
+      },
+      {
+       "points": 0,
+       "text": "Which topics we can drop"
+      }
+     ],
+     "why": "When AI can write the essay, the essay no longer shows what the student can do.",
+     "next": "Take one programme and mark every assessment that AI could finish alone."
+    },
+    {
+     "id": "dean-2",
+     "number": 2,
+     "stage": "Choose the task",
+     "skill": "knowledge",
+     "side": "team",
+     "question": "How well do your faculty understand what AI gets wrong?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "We’ve worked through examples together"
+      },
+      {
+       "points": 5,
+       "text": "A few of them know it well"
+      },
+      {
+       "points": 1,
+       "text": "They’ve read about it or been to a talk, I think"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "Faculty who have seen AI fail in their own subject can teach students to question it.",
+     "next": "Ask each department for one wrong AI answer from its own subject."
+    },
+    {
+     "id": "dean-3",
+     "number": 3,
+     "stage": "Decide what to share",
+     "skill": "safe",
+     "side": "you",
+     "question": "Faculty want AI to predict which students may drop out. What do you ask for first?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "A person who decides, and a way for students to object"
+      },
+      {
+       "points": 5,
+       "text": "Proof that it worked at another institution"
+      },
+      {
+       "points": 1,
+       "text": "Names removed from the data"
+      },
+      {
+       "points": 0,
+       "text": "A trial on this year’s students"
+      }
+     ],
+     "why": "A wrong prediction can follow a student for years. The use can be good, but a person must own the decision.",
+     "next": "List every place where AI touches a decision about a student, and who makes it."
+    },
+    {
+     "id": "dean-4",
+     "number": 4,
+     "stage": "Decide what to share",
+     "skill": "safe",
+     "side": "team",
+     "question": "What would a student hear about AI rules in two different courses?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "The same principles, with examples for each course"
+      },
+      {
+       "points": 5,
+       "text": "Similar advice, in each teacher’s words"
+      },
+      {
+       "points": 1,
+       "text": "It depends on the teacher"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "Students take courses across departments. They should not have to guess the rule each time.",
+     "next": "Put the AI rules of three courses side by side and see where they disagree."
+    },
+    {
+     "id": "dean-5",
+     "number": 5,
+     "stage": "Do the work",
+     "skill": "daily",
+     "side": "you",
+     "question": "Which faculty do you help with AI first?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "One department, working on its own courses"
+      },
+      {
+       "points": 5,
+       "text": "The keenest person in each department"
+      },
+      {
+       "points": 1,
+       "text": "Everyone, in one large lecture"
+      },
+      {
+       "points": 0,
+       "text": "The technical departments, since they know the tools"
+      }
+     ],
+     "why": "People change how they teach when they work on their own material. One department is small enough to learn from.",
+     "next": "Choose one department and one course each person will rework."
+    },
+    {
+     "id": "dean-6",
+     "number": 6,
+     "stage": "Do the work",
+     "skill": "daily",
+     "side": "team",
+     "question": "How do your faculty use AI in teaching today?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Several courses use it in a way we agreed"
+      },
+      {
+       "points": 5,
+       "text": "A few people use it well, and I’ve seen examples"
+      },
+      {
+       "points": 1,
+       "text": "Each person decides alone"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "When each person works it out alone, students get a different standard in every course.",
+     "next": "Send faculty three questions: do you use AI, for what, and where do you need help?"
+    },
+    {
+     "id": "dean-7",
+     "number": 7,
+     "stage": "Check it",
+     "skill": "checking",
+     "side": "you",
+     "question": "Marks in one course went up sharply after students began using AI. What do you look at?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Whether the task still shows who understood"
+      },
+      {
+       "points": 5,
+       "text": "How the same students did in the exam"
+      },
+      {
+       "points": 1,
+       "text": "Whether the marking was too kind"
+      },
+      {
+       "points": 0,
+       "text": "How other courses can get the same improvement"
+      }
+     ],
+     "why": "Higher marks can mean better learning, or a task that AI now does.",
+     "next": "Ask one teacher to give the course assignment to AI and mark the result."
+    },
+    {
+     "id": "dean-8",
+     "number": 8,
+     "stage": "Check it",
+     "skill": "checking",
+     "side": "team",
+     "question": "Before AI material reaches students, what do your faculty do with it?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Go through an agreed list: facts, level, sources"
+      },
+      {
+       "points": 5,
+       "text": "Each person reads it their own way"
+      },
+      {
+       "points": 1,
+       "text": "They’d tell me if there was a problem"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "A wrong fact reaches a whole class before anyone sees it.",
+     "next": "Agree on one short list for AI material: facts, level, sources."
+    },
+    {
+     "id": "dean-9",
+     "number": 9,
+     "stage": "Show what changed",
+     "skill": "growth",
+     "side": "you",
+     "question": "Faculty finish an AI training. How will you know it worked?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "I’ll look at their lessons two months later"
+      },
+      {
+       "points": 5,
+       "text": "I’ll ask them how confident they feel afterwards"
+      },
+      {
+       "points": 1,
+       "text": "I’ll see how many attended"
+      },
+      {
+       "points": 0,
+       "text": "I’ll count the certificates"
+      }
+     ],
+     "why": "People can enjoy a session and change nothing. What you want to see is different teaching.",
+     "next": "Before any training, keep one lesson plan from each person to compare with later."
+    },
+    {
+     "id": "dean-10",
+     "number": 10,
+     "stage": "Show what changed",
+     "skill": "growth",
+     "side": "team",
+     "question": "Where is AI part of what your students are assessed on?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "In the learning outcomes of most programmes"
+      },
+      {
+       "points": 5,
+       "text": "In one or two courses"
+      },
+      {
+       "points": 1,
+       "text": "In talks and workshops only"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "What is assessed is what gets taught.",
+     "next": "Choose one programme and add one learning outcome on using AI well."
+    }
+   ],
+   "hint": "You lead faculty"
+  },
+  "institution": {
+   "name": "Head of institution",
+   "group": "leader",
+   "scene": "Your governing board has asked for a plan on AI.",
+   "questions": [
+    {
+     "id": "institution-1",
+     "number": 1,
+     "stage": "Choose the task",
+     "skill": "knowledge",
+     "side": "you",
+     "question": "Your governing board asks for a plan on AI. What do you put first?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "What our students can do when they leave"
+      },
+      {
+       "points": 5,
+       "text": "How faculty will be trained"
+      },
+      {
+       "points": 1,
+       "text": "Which tools we will buy, and what they will cost us"
+      },
+      {
+       "points": 0,
+       "text": "How we compare with other institutions"
+      }
+     ],
+     "why": "Tools and training follow from the graduate you want. A plan that starts with tools ends with tools.",
+     "next": "Write one sentence: what should every graduate be able to do with AI?"
+    },
+    {
+     "id": "institution-2",
+     "number": 2,
+     "stage": "Choose the task",
+     "skill": "knowledge",
+     "side": "team",
+     "question": "How much do your deans know about what AI can’t do?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "They’ve tried it on their own work"
+      },
+      {
+       "points": 5,
+       "text": "Some of them know it well"
+      },
+      {
+       "points": 1,
+       "text": "We’ve had a talk on it from an outside speaker"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "Leaders who have used AI ask better questions before they buy it.",
+     "next": "Ask each dean to use AI on one real task and tell you where it failed."
+    },
+    {
+     "id": "institution-3",
+     "number": 3,
+     "stage": "Decide what to share",
+     "skill": "safe",
+     "side": "you",
+     "question": "A department bought an AI tool that keeps student data abroad. What do you do first?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Pause it and find out what has gone in"
+      },
+      {
+       "points": 5,
+       "text": "Ask IT to look into it and report this month"
+      },
+      {
+       "points": 1,
+       "text": "Ask the supplier for a letter"
+      },
+      {
+       "points": 0,
+       "text": "Let it run until the contract ends"
+      }
+     ],
+     "why": "Stopping the harm comes first. After that, the real problem is that nobody had to ask.",
+     "next": "Ask every department which AI tools it uses and where the data is kept."
+    },
+    {
+     "id": "institution-4",
+     "number": 4,
+     "stage": "Decide what to share",
+     "skill": "safe",
+     "side": "team",
+     "question": "Who answers for AI in your institution?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "One named person, with a date to report back"
+      },
+      {
+       "points": 5,
+       "text": "A committee that meets when there is something to decide"
+      },
+      {
+       "points": 1,
+       "text": "Each department, for itself"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "Shared by everyone often means owned by nobody.",
+     "next": "Name one person who is responsible for AI, and a date for the first report."
+    },
+    {
+     "id": "institution-5",
+     "number": 5,
+     "stage": "Do the work",
+     "skill": "daily",
+     "side": "you",
+     "question": "Half your leadership team wants to move fast. Half wants to wait. What do you do?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Pick one real problem and try AI on it together"
+      },
+      {
+       "points": 5,
+       "text": "Let the keen half start and report back"
+      },
+      {
+       "points": 1,
+       "text": "Ask for a full strategy before anyone starts anything"
+      },
+      {
+       "points": 0,
+       "text": "Wait until everyone agrees"
+      }
+     ],
+     "why": "A small shared trial replaces opinions with evidence, and brings the doubters along.",
+     "next": "Choose one problem that both halves care about and give it eight weeks."
+    },
+    {
+     "id": "institution-6",
+     "number": 6,
+     "stage": "Do the work",
+     "skill": "daily",
+     "side": "team",
+     "question": "Where does AI change daily work in your institution?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "In several departments, and I can name the work"
+      },
+      {
+       "points": 5,
+       "text": "In one department, for a set task"
+      },
+      {
+       "points": 1,
+       "text": "With a few people who like it and use it on their own"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "If you can describe what changed, it is real. If you can only name a tool, it may not be.",
+     "next": "Ask each dean for one example of work that now runs differently."
+    },
+    {
+     "id": "institution-7",
+     "number": 7,
+     "stage": "Check it",
+     "skill": "checking",
+     "side": "you",
+     "question": "You’re told AI saved the admissions office 40% of its time. What do you ask?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "“What happened to the number of mistakes?”"
+      },
+      {
+       "points": 5,
+       "text": "“What did they do with all the time they saved?”"
+      },
+      {
+       "points": 1,
+       "text": "“Can other offices do the same?”"
+      },
+      {
+       "points": 0,
+       "text": "“Can we announce it?”"
+      }
+     ],
+     "why": "Faster work with more mistakes is not a saving.",
+     "next": "Ask for the errors before and after for one AI use in your offices."
+    },
+    {
+     "id": "institution-8",
+     "number": 8,
+     "stage": "Check it",
+     "skill": "checking",
+     "side": "team",
+     "question": "When a report reaches you, do you know which parts AI wrote?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Yes. It says so, and who went through it"
+      },
+      {
+       "points": 5,
+       "text": "Yes, if I ask"
+      },
+      {
+       "points": 1,
+       "text": "I can usually guess from the way the report is written"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "The board will hold you responsible for the numbers, not the tool.",
+     "next": "Ask for one line on every board paper: where AI was used and who went through it."
+    },
+    {
+     "id": "institution-9",
+     "number": 9,
+     "stage": "Show what changed",
+     "skill": "growth",
+     "side": "you",
+     "question": "An industry partner offers to help with AI. What do you ask for?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Help to update our courses every year"
+      },
+      {
+       "points": 5,
+       "text": "Real problems from their business for our students"
+      },
+      {
+       "points": 1,
+       "text": "Guest talks for each batch"
+      },
+      {
+       "points": 0,
+       "text": "Their name on our website"
+      }
+     ],
+     "why": "A talk is soon forgotten. A partner who helps update your courses keeps them current.",
+     "next": "List the three courses that industry would find most out of date."
+    },
+    {
+     "id": "institution-10",
+     "number": 10,
+     "stage": "Show what changed",
+     "skill": "growth",
+     "side": "team",
+     "question": "What does your institution’s plan say about AI?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Goals, a person for each and a review date"
+      },
+      {
+       "points": 5,
+       "text": "A goal and a budget"
+      },
+      {
+       "points": 1,
+       "text": "A paragraph on why it matters for our students"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "A goal with no owner is a wish. The review date is what makes it real.",
+     "next": "Take one AI goal, with a named owner, to your next leadership meeting."
+    }
+   ],
+   "hint": "Chancellor, principal, director or trustee"
+  },
+  "founder": {
+   "name": "Founder or business owner",
+   "group": "leader",
+   "scene": "Your week is full, and {work} still has to go out.",
+   "questions": [
+    {
+     "id": "founder-1",
+     "number": 1,
+     "stage": "Choose the task",
+     "skill": "knowledge",
+     "side": "you",
+     "question": "Your week is full. Which job do you give to AI first?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "A first draft of something we write every week"
+      },
+      {
+       "points": 5,
+       "text": "Research on a new market or one of our competitors"
+      },
+      {
+       "points": 1,
+       "text": "The accounts"
+      },
+      {
+       "points": 0,
+       "text": "Decisions I keep putting off"
+      }
+     ],
+     "why": "A small gain every week beats one big experiment. You will also notice mistakes in work you know well.",
+     "next": "List what your business writes every week. Give AI the first draft of one."
+    },
+    {
+     "id": "founder-2",
+     "number": 2,
+     "stage": "Choose the task",
+     "skill": "knowledge",
+     "side": "team",
+     "question": "Does your team know when not to use AI?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Yes. We’ve agreed on a short list"
+      },
+      {
+       "points": 5,
+       "text": "Mostly. We’ve talked about it a few times"
+      },
+      {
+       "points": 1,
+       "text": "They decide for themselves"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "In a small business, one wrong message can cost you a customer.",
+     "next": "Write down three things your team should never leave to AI."
+    },
+    {
+     "id": "founder-3",
+     "number": 3,
+     "stage": "Decide what to share",
+     "skill": "safe",
+     "side": "you",
+     "question": "You want AI to go through your {list}. What do you find out first?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Where the data goes and if the tool learns from it"
+      },
+      {
+       "points": 5,
+       "text": "If I can delete the data later"
+      },
+      {
+       "points": 1,
+       "text": "If the paid plan is more secure"
+      },
+      {
+       "points": 0,
+       "text": "How accurate other founders say it is"
+      }
+     ],
+     "why": "That list is one of the most valuable things you own. Know where it goes before it leaves.",
+     "next": "Read the data page of the AI tool you use most. Look for storage and training."
+    },
+    {
+     "id": "founder-4",
+     "number": 4,
+     "stage": "Decide what to share",
+     "skill": "safe",
+     "side": "team",
+     "question": "What can your team put into AI tools?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "We have a one-page rule with examples"
+      },
+      {
+       "points": 5,
+       "text": "I’ve told them what they should leave out of it"
+      },
+      {
+       "points": 1,
+       "text": "I trust their judgement"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "A page of examples works when you aren’t in the room.",
+     "next": "Write one page: what we use AI for, what never goes in, and who to ask."
+    },
+    {
+     "id": "founder-5",
+     "number": 5,
+     "stage": "Do the work",
+     "skill": "daily",
+     "side": "you",
+     "question": "You have two free hours for AI this week. How do you spend them?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "On our slowest weekly task"
+      },
+      {
+       "points": 5,
+       "text": "On watching how another founder uses it"
+      },
+      {
+       "points": 1,
+       "text": "On trying three new tools"
+      },
+      {
+       "points": 0,
+       "text": "On a chatbot for our website"
+      }
+     ],
+     "why": "Your slowest weekly task gives the time back every week. A new tool gives you something else to learn.",
+     "next": "Time your slowest weekly task, then try AI on one step of it."
+    },
+    {
+     "id": "founder-6",
+     "number": 6,
+     "stage": "Do the work",
+     "skill": "daily",
+     "side": "team",
+     "question": "What did AI do for your business last week?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "A set part of a job we do every week"
+      },
+      {
+       "points": 5,
+       "text": "Helped a few people with different things"
+      },
+      {
+       "points": 1,
+       "text": "Helped me, but nobody else"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "If it only helps you, it stops when you are busy.",
+     "next": "Choose one weekly job and agree which step AI does."
+    },
+    {
+     "id": "founder-7",
+     "number": 7,
+     "stage": "Check it",
+     "skill": "checking",
+     "side": "you",
+     "question": "AI drafted {work}. It has to go out in ten minutes. What do you look at?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "The price, the dates and every promise"
+      },
+      {
+       "points": 5,
+       "text": "The first lines and the ending"
+      },
+      {
+       "points": 1,
+       "text": "The tone and the spelling"
+      },
+      {
+       "points": 0,
+       "text": "The length, so that they’ll read to the end"
+      }
+     ],
+     "why": "AI makes promises easily. You are the one who has to keep them.",
+     "next": "Before anything goes out, read the numbers and the promises once more."
+    },
+    {
+     "id": "founder-8",
+     "number": 8,
+     "stage": "Check it",
+     "skill": "checking",
+     "side": "team",
+     "question": "What happens before AI work reaches {customer}?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Someone goes through set points and signs it off"
+      },
+      {
+       "points": 5,
+       "text": "Whoever wrote it reads it again"
+      },
+      {
+       "points": 1,
+       "text": "I see it if there’s a complaint"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "You can’t read every message. A short list and one owner can.",
+     "next": "Agree on three points to look at, one owner and a weekly look at five messages."
+    },
+    {
+     "id": "founder-9",
+     "number": 9,
+     "stage": "Show what changed",
+     "skill": "growth",
+     "side": "you",
+     "question": "A new AI tool costs ₹5,000 a month. How do you decide?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Run one real job both ways and compare"
+      },
+      {
+       "points": 5,
+       "text": "Take the free trial and ask the team what they think"
+      },
+      {
+       "points": 1,
+       "text": "Look at what similar companies use"
+      },
+      {
+       "points": 0,
+       "text": "Buy it for a month and see"
+      }
+     ],
+     "why": "What works for another company may not work for yours. One real job shows you.",
+     "next": "Before you pay for a tool, do one real job with it and without it."
+    },
+    {
+     "id": "founder-10",
+     "number": 10,
+     "stage": "Show what changed",
+     "skill": "growth",
+     "side": "team",
+     "question": "What have you decided about AI for the next six months?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "One or two jobs, each with a person and a target"
+      },
+      {
+       "points": 5,
+       "text": "The jobs, but not who or when"
+      },
+      {
+       "points": 1,
+       "text": "That we should use it more"
+      },
+      {
+       "points": 0,
+       "text": "Nothing yet"
+      }
+     ],
+     "why": "“Use it more” doesn’t happen in a busy week. A person and a date do.",
+     "next": "Choose one job, one person and one target for the next 30 days."
+    }
+   ],
+   "hint": "Startup, SME or agency"
+  },
+  "ceo": {
+   "name": "CEO or senior executive",
+   "group": "leader",
+   "scene": "Your board meets in three weeks, and AI is on the agenda.",
+   "questions": [
+    {
+     "id": "ceo-1",
+     "number": 1,
+     "stage": "Choose the task",
+     "skill": "knowledge",
+     "side": "you",
+     "question": "Your board asks what AI will do for the company this year. What do you tell them?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Clear gains in two or three areas of work"
+      },
+      {
+       "points": 5,
+       "text": "A trained workforce by the end of the year"
+      },
+      {
+       "points": 1,
+       "text": "A full strategy within six months"
+      },
+      {
+       "points": 0,
+       "text": "Lower costs in every department"
+      }
+     ],
+     "why": "Companies see results where work itself changes, and that happens in a few places at a time.",
+     "next": "Choose two areas of work where a gain would matter to the board."
+    },
+    {
+     "id": "ceo-2",
+     "number": 2,
+     "stage": "Choose the task",
+     "skill": "knowledge",
+     "side": "team",
+     "question": "How much has your leadership team used AI on its own work?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "All of them, on real decisions"
+      },
+      {
+       "points": 5,
+       "text": "Some of them, now and then, for small things"
+      },
+      {
+       "points": 1,
+       "text": "They’ve seen presentations"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "People follow what leaders do. A presentation doesn’t show anyone how to work differently.",
+     "next": "Ask each leader to bring one thing they did with AI to your next meeting."
+    },
+    {
+     "id": "ceo-3",
+     "number": 3,
+     "stage": "Decide what to share",
+     "skill": "safe",
+     "side": "you",
+     "question": "A team wants to launch {tool} next week. What do you ask to see?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "What it gets wrong and who steps in"
+      },
+      {
+       "points": 5,
+       "text": "Results from a small trial with a few customers"
+      },
+      {
+       "points": 1,
+       "text": "Approval from legal"
+      },
+      {
+       "points": 0,
+       "text": "What competitors have launched"
+      }
+     ],
+     "why": "It will be wrong at some point. What matters is what happens next.",
+     "next": "For every AI tool you use, name the person who steps in when it is wrong."
+    },
+    {
+     "id": "ceo-4",
+     "number": 4,
+     "stage": "Decide what to share",
+     "skill": "safe",
+     "side": "team",
+     "question": "Who would you call if an AI tool caused a problem tonight?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "One named leader, who already reports on AI"
+      },
+      {
+       "points": 5,
+       "text": "The head of IT"
+      },
+      {
+       "points": 1,
+       "text": "Whoever bought the tool"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "If it takes you a minute to think of the name, it will take the company a day.",
+     "next": "Name one leader who is responsible for AI risk and ask for a short report each quarter."
+    },
+    {
+     "id": "ceo-5",
+     "number": 5,
+     "stage": "Do the work",
+     "skill": "daily",
+     "side": "you",
+     "question": "Your leadership team talks about AI but doesn’t use it. What do you do first?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Use it on my own work and show what went wrong"
+      },
+      {
+       "points": 5,
+       "text": "Ask each leader to pick one task"
+      },
+      {
+       "points": 1,
+       "text": "Bring in a speaker"
+      },
+      {
+       "points": 0,
+       "text": "Appoint a head of AI"
+      }
+     ],
+     "why": "When you show what went wrong, others feel free to try.",
+     "next": "Use AI on one of your own tasks this week and tell your team where it failed."
+    },
+    {
+     "id": "ceo-6",
+     "number": 6,
+     "stage": "Do the work",
+     "skill": "daily",
+     "side": "team",
+     "question": "Where has AI changed how work gets done in your company?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "In at least one main team, every day"
+      },
+      {
+       "points": 5,
+       "text": "In a few trials that are still running today"
+      },
+      {
+       "points": 1,
+       "text": "In tools we’ve bought"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "A trial that never becomes daily work changes nothing.",
+     "next": "Ask for one team where AI is part of the daily work. Go and see it."
+    },
+    {
+     "id": "ceo-7",
+     "number": 7,
+     "stage": "Check it",
+     "skill": "checking",
+     "side": "you",
+     "question": "You’re told your people sent 10,000 prompts this month. What do you ask?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "“What got better, compared with last year?”"
+      },
+      {
+       "points": 5,
+       "text": "“Which teams use it most?”"
+      },
+      {
+       "points": 1,
+       "text": "“What did it cost us, and is it in the budget?”"
+      },
+      {
+       "points": 0,
+       "text": "“How do we get to 20,000?”"
+      }
+     ],
+     "why": "Use is not value. The number that matters is what changed because of it.",
+     "next": "Replace one AI usage number in your reports with one on time, quality or cost."
+    },
+    {
+     "id": "ceo-8",
+     "number": 8,
+     "stage": "Check it",
+     "skill": "checking",
+     "side": "team",
+     "question": "When {forecast} reaches you, do you know what part AI played?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Yes. The paper says so, with its assumptions"
+      },
+      {
+       "points": 5,
+       "text": "Yes, when I ask"
+      },
+      {
+       "points": 1,
+       "text": "Only if something looks odd"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "You will be asked to explain the decision. You need to know what it rests on.",
+     "next": "Ask for one line on every forecast: what AI did, what it assumes and who signed it off."
+    },
+    {
+     "id": "ceo-9",
+     "number": 9,
+     "stage": "Show what changed",
+     "skill": "growth",
+     "side": "you",
+     "question": "You have ten AI projects. Two work, three don’t and five are unclear. What do you do?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "Grow two, stop three, give five a deadline"
+      },
+      {
+       "points": 5,
+       "text": "Put all the money into the two"
+      },
+      {
+       "points": 1,
+       "text": "Give all ten another quarter to show progress"
+      },
+      {
+       "points": 0,
+       "text": "Start fewer projects next year"
+      }
+     ],
+     "why": "Unclear projects use up money and attention. A deadline makes each one prove itself or stop.",
+     "next": "List your AI projects and give each one a word: grow, prove or stop."
+    },
+    {
+     "id": "ceo-10",
+     "number": 10,
+     "stage": "Show what changed",
+     "skill": "growth",
+     "side": "team",
+     "question": "How are people trained on AI in your company?",
+     "answers": [
+      {
+       "points": 10,
+       "text": "By role, on their own work, more than once"
+      },
+      {
+       "points": 5,
+       "text": "One programme for everyone, at the start of the year"
+      },
+      {
+       "points": 1,
+       "text": "Online courses, if they want them"
+      },
+      {
+       "points": 0,
+       "text": "I’m not sure",
+       "notSure": true
+      }
+     ],
+     "why": "A finance team and a sales team need different practice. One session rarely changes how people work.",
+     "next": "Ask two departments what they would do differently after a good AI training."
+    }
+   ],
+   "hint": "C-suite, site head or board"
+  }
+ },
+ "fields": {
+  "hr": {
+   "name": "HR or L&D",
+   "work": "a shortlist for an open role",
+   "reader": "the hiring manager",
+   "private": "candidates’ personal details"
+  },
+  "finance": {
+   "name": "Finance",
+   "work": "the monthly cost report",
+   "reader": "the finance head",
+   "private": "figures that aren’t public yet"
+  },
+  "it": {
+   "name": "IT or project delivery",
+   "work": "the project status report",
+   "reader": "the client",
+   "private": "client code and project data"
+  },
+  "product": {
+   "name": "Product or design",
+   "work": "a summary of user feedback",
+   "reader": "the product lead",
+   "private": "users’ names and comments"
+  },
+  "risk": {
+   "name": "Risk, legal or compliance",
+   "work": "a summary of a new rule",
+   "reader": "the compliance head",
+   "private": "internal audit findings"
+  },
+  "esg": {
+   "name": "Sustainability or ESG",
+   "work": "the supplier emissions summary",
+   "reader": "the reporting lead",
+   "private": "confidential supplier data"
+  },
+  "operations": {
+   "name": "Operations or production",
+   "work": "the weekly downtime report",
+   "reader": "the operations head",
+   "private": "production and supplier data"
+  },
+  "sales": {
+   "name": "Sales or marketing",
+   "work": "a proposal for a new customer",
+   "reader": "the customer",
+   "private": "customer contacts and prices"
+  },
+  "other": {
+   "name": "Something else",
+   "work": "the weekly report",
+   "reader": "your manager",
+   "private": "customer or staff details"
+  }
+ },
+ "industries": {
+  "bfsi": {
+   "name": "Banking, finance or insurance",
+   "founderWork": "a service proposal for a new client",
+   "private": "customers’ account details",
+   "privateReplacesField": true,
+   "tool": "an AI assistant that answers account questions",
+   "forecast": "a loan demand forecast",
+   "list": "client list",
+   "customer": "a client"
+  },
+  "manufacturing": {
+   "name": "Manufacturing",
+   "founderWork": "a quote for a new order",
+   "private": "production and supplier data",
+   "privateReplacesField": false,
+   "tool": "an AI tool that decides when machines are serviced",
+   "forecast": "an order forecast",
+   "list": "customer and supplier list",
+   "customer": "a customer"
+  },
+  "automobile": {
+   "name": "Automobile",
+   "founderWork": "a quote for a fleet customer",
+   "private": "customer and dealer data",
+   "privateReplacesField": false,
+   "tool": "an AI assistant for dealers and car owners",
+   "forecast": "a dealer sales forecast",
+   "list": "customer and dealer list",
+   "customer": "a customer"
+  },
+  "healthcare": {
+   "name": "Healthcare",
+   "founderWork": "a reply to a patient’s billing question",
+   "private": "patients’ personal details",
+   "privateReplacesField": true,
+   "tool": "an AI assistant that books patients’ appointments",
+   "forecast": "a forecast of patient numbers",
+   "list": "patient list",
+   "customer": "a patient"
+  },
+  "it-gcc": {
+   "name": "IT services or GCC",
+   "founderWork": "a proposal for a new client",
+   "private": "client code and project data",
+   "privateReplacesField": false,
+   "tool": "an AI tool that writes code for your largest client",
+   "forecast": "a project delivery forecast",
+   "list": "client list",
+   "customer": "a client"
+  },
+  "startup": {
+   "name": "Startup, SME or agency",
+   "founderWork": "a proposal for a new customer",
+   "private": "customer contacts and prices",
+   "privateReplacesField": false,
+   "tool": "a customer chatbot",
+   "forecast": "a sales forecast",
+   "list": "customer list",
+   "customer": "a customer"
+  },
+  "other": {
+   "name": "Something else",
+   "founderWork": "a proposal for a new customer",
+   "private": "customer or staff details",
+   "privateReplacesField": false,
+   "tool": "a customer chatbot",
+   "forecast": "a sales forecast",
+   "list": "customer list",
+   "customer": "a customer"
+  }
+ },
+ "industryAndField": {
+  "bfsi+operations": {
+   "work": "a summary of customer files waiting for review",
+   "reader": "the reviewing officer"
+  },
+  "healthcare+operations": {
+   "work": "the weekly appointments report",
+   "reader": "the hospital administrator"
+  },
+  "healthcare+sales": {
+   "work": "a reply to a patient’s question about services",
+   "reader": "the patient"
+  },
+  "automobile+operations": {
+   "work": "the weekly parts and downtime report",
+   "reader": "the plant head"
+  },
+  "automobile+sales": {
+   "work": "a reply to a dealer’s complaint",
+   "reader": "the dealer"
+  },
+  "manufacturing+operations": {
+   "work": "the weekly downtime report",
+   "reader": "the plant head"
+  },
+  "healthcare+other": {
+   "work": "the weekly patient summary",
+   "reader": "the medical superintendent"
+  }
+ },
+ "streams": {
+  "business": {
+   "name": "Business or management",
+   "work": "a case study on a retail brand"
+  },
+  "commerce": {
+   "name": "Commerce or finance",
+   "work": "a comparison of two annual reports"
+  },
+  "engineering": {
+   "name": "Engineering or IT",
+   "work": "a working app with a short report"
+  },
+  "design": {
+   "name": "Product or design",
+   "work": "a product idea with a short report"
+  },
+  "sustainability": {
+   "name": "Sustainability or environment",
+   "work": "an energy study of one building"
+  },
+  "law": {
+   "name": "Law or governance",
+   "work": "a case note on a recent judgement"
+  },
+  "maritime": {
+   "name": "Maritime",
+   "work": "a voyage plan with a fuel report"
+  },
+  "other": {
+   "name": "Something else",
+   "work": "a report on a topic we chose"
+  }
+ },
+ "privateStays": [
+  "hr",
+  "finance",
+  "esg",
+  "risk",
+  "product"
+ ],
+ "places": {
+  "university": {
+   "name": "University",
+   "unit": "university"
+  },
+  "college": {
+   "name": "College",
+   "unit": "college"
+  },
+  "business-school": {
+   "name": "Business school",
+   "unit": "business school"
+  },
+  "school": {
+   "name": "School",
+   "unit": "school"
+  }
+ }
+}

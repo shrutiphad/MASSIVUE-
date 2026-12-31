@@ -1,3 +1,5 @@
+> Old brief, kept for history. How the test works now: README.md
+
 # Build the MASSIVUE AI fluency test
 
 > **Changed on 29 Dec (version 2). Where this box and the text below differ, this box wins.**
