@@ -8,10 +8,10 @@ const fraunces = Fraunces({ subsets: ["latin"], style: "italic", axes: ["opsz"],
 
 export const metadata = {
   title: "AI fluency test | MASSIVUE Academy",
-  description: "Ten questions about your own work. See where you stand, what to fix first and what to do this week. Free, with a two-page report.",
+  description: "Ten questions about your own work or studies. See where you stand, what to fix first and what to do this week. Free, with a two-page report.",
   /* preview when the link is shared (picture: app/opengraph-image.jpg) */
   metadataBase: new URL(process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
-  openGraph: { type: "website", siteName: "MASSIVUE Academy", title: "How fluent are you in AI?", description: "Ten questions about your own work. See where you stand, what to fix first and what to do this week." },
+  openGraph: { type: "website", siteName: "MASSIVUE Academy", title: "How fluent are you in AI?", description: "Ten questions about your own work or studies. See where you stand, what to fix first and what to do this week." },
   twitter: { card: "summary_large_image" },
   robots: { index: false, follow: false },
 };

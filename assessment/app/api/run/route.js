@@ -23,8 +23,8 @@ async function hubspot(l) {
 }
 
 export async function POST(req) {
-  if (tooMany(req)) return no(429);
   const b = await body(req), run = RUN.exec(b?.id ?? "");
+  if (tooMany(req, "save", run?.[0])) return no(429);
   if (!run || !STEPS.includes(b.step) && b.step !== "left") return no(400);
   if (b.trap) return Response.json({ ok: true });                       // a bot: say yes, keep nothing
   const first = RUN.test(b.first ?? "") ? b.first : null, a = answersOf(b, !!first);
@@ -38,7 +38,7 @@ export async function POST(req) {
   const lead = {
     note: r ? noteFor({ role: a.role, ctx: a.ctx, r, name }) : null,
     name, email, courseNews: b.news === true, title: text(b.title, 80), role: a.role, roleName: roleOf(a.role).name, work: workOf(a.role, a.ctx), ctx: a.ctx,
-    score: r?.main ?? null, team: r?.team ?? null, level: r?.level.name ?? null, weakest: r?.fix ? { question: r.fix.question, said: r.fix.said } : null,
+    score: r?.main ?? null, team: r?.known ? r.team : null, notSure: r?.leader ? r.unsure : null, level: r?.level.name ?? null, weakest: r?.fix ? { question: r.fix.question, said: r.fix.said } : null,
     source: code ? "email" : SOURCES.includes(b.source) ? b.source : "website", code, repeatOf: first, ...(change ? { before: change.before, now: change.now } : {}),
     lastQuestion: Number.isInteger(b.last) && b.last >= 0 && b.last <= 10 ? b.last : null, times, picks: a.picks,
   };
@@ -48,7 +48,7 @@ export async function POST(req) {
 }
 
 export async function GET(req) {
-  if (tooMany(req)) return no(429);
+  if (tooMany(req, "again")) return no(429);
   const run = RUN.exec(new URL(req.url).searchParams.get("again") ?? ""), old = run && (await load(`runs/${run[1]}/${run[2]}.json`));
   if (!old || !answersOf(old)?.full) return no(404);
   return Response.json({ role: old.role, ctx: old.ctx, picks: old.picks }, { headers: { "Cache-Control": "no-store" } });

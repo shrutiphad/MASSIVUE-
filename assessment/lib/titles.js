@@ -17,7 +17,7 @@ const FIELD = [
 ];
 const PLACE = [["university", /\b(university|(pro )?vice chancellor|chancellor|provost)\b/], ["business-school", /\b(business school|b school)\b/], ["school", /\b(school|headmaster|headmistress|head teacher)\b/], ["college", /\bcollege\b/]];
 const STREAM = [
-  ["engineering", /\b(engineer\w*|it|computer\w*|b ?tech|m ?tech|bca|mca|software|data)\b/], ["business", /\b(business|management|mba|bba|marketing|hr)\b/],
+  ["engineering", /\b(engineer\w*|it|computer\w*|b ?tech|m ?tech|bca|mca|software|data)\b/], ["business", /\b(business|management|mba|bba|pgdm|marketing|hr)\b/],
   ["commerce", /\b(commerce|b ?com|m ?com|financ\w*|account\w*|economics)\b/], ["law", /\b(law|llb|llm|legal|governance)\b/],
   ["design", /\b(design|product|ux|architecture)\b/], ["maritime", /\b(maritime|marine|shipping|nautical)\b/], ["sustainability", /\b(sustainab\w*|environment\w*|climate|esg)\b/],
 ];
@@ -30,7 +30,7 @@ const ROLE = [
   ["ceo", /\b(medical superintendent|gcc (head|leader)|site (head|leader)|country (head|manager))\b/],
   ["depthead", /\b(plant (head|manager)|hospital administrator)\b/],
   ["institution", /\b(trustee|head teacher)\b/],
-  ["student", /\b(student|undergrad\w*|learner|studying)\b/],
+  ["student", /\b(student|undergrad\w*|learner|studying|bba|mba|pgdm|b ?tech|m ?tech|bca|mca|b ?com|m ?com|b ?sc|m ?sc|b ?des|llb|llm|degree|diploma)\b/],
   ["employee", /\b(intern|trainee|fresher|apprentice|(executive|personal) assistant|assistant to)\b/],
   ["dean", /\b(dean|hod)\b/],
   ["senior", /\bprincipal (engineer|consultant|architect|scientist|designer|analyst|developer)\b/],

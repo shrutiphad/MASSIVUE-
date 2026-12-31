@@ -55,7 +55,7 @@ export default function Test() {
           start = { ...fresh(link), source: SOURCES.includes(p.get("s")) ? p.get("s") : "website" };
           const old = again ? await ask(`/api/run?again=${encodeURIComponent(again)}`) : null, who = !old && code ? await ask(`/api/link?c=${encodeURIComponent(code)}`) : null;
           if (!alive) return;
-          if (old) { start = { ...start, first: again, before: old.picks, role: old.role, ctx: old.ctx, v: { s: "q", n: 0 } }; start.order = Object.fromEntries(asked(start).map((q) => [q.id, shuffle()])); mark("replaceState", start); }
+          if (old) { start = { ...start, first: again, before: old.picks, role: old.role, ctx: old.ctx, v: { s: "q", n: 0 } }; start.order = Object.fromEntries(asked(start).map((q) => [q.id, shuffle(q.answers.length)])); mark("replaceState", start); }
           else {
             if (who?.ok) start = { ...start, code, source: "email", role: who.role, ctx: who.ctx, person: { ...start.person, name: who.name } };
             mark("replaceState", start);
@@ -87,7 +87,7 @@ export default function Test() {
   const pickRole = ({ role, ctx, title }) => { const now = cur.current, same = role === now.role; go({ s: "work" }, { title: title || null, ...(same ? { ctx: { ...now.ctx, ...ctx } } : { role, ctx: ctx ?? {}, order: {}, picks: {}, last: 0 }) }); };
   const begin = (ctx) => {
     const now = cur.current, same = JSON.stringify(ctx) === JSON.stringify(now.ctx) && Object.keys(now.order).length;
-    const next = { ...now, ctx }, order = same ? now.order : Object.fromEntries(asked(next).map((q) => [q.id, shuffle()]));
+    const next = { ...now, ctx }, order = same ? now.order : Object.fromEntries(asked(next).map((q) => [q.id, shuffle(q.answers.length)]));
     go(allowed({ s: "q", n: 0 }, next), { ctx, order, picks: same ? now.picks : {}, times: { ...now.times, role: now.times.role ?? new Date().toISOString() } });
     if (cur.current.v.s === "q") step("started");
   };

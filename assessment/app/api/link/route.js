@@ -3,7 +3,7 @@ import { load, tooMany, CODE } from "../../../lib/server/store";
 import { roleOf, asksOf, LISTS } from "../../../lib/engine";
 export async function GET(req) {
   const c = new URL(req.url).searchParams.get("c") ?? "";
-  if (tooMany(req, 20)) return Response.json({ ok: false }, { status: 429 });
+  if (tooMany(req, "link")) return Response.json({ ok: false }, { status: 429 });
   const p = CODE.test(c) ? await load(`links/${c}.json`) : null;
   if (!p) return Response.json({ ok: false }, { status: 404 });
   const role = roleOf(p.role)?.key ?? null;

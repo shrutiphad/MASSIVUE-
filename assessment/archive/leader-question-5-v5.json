@@ -1,0 +1,170 @@
+{
+ "teamlead-5": {
+  "id": "teamlead-5",
+  "number": 5,
+  "stage": "Do the work",
+  "skill": "daily",
+  "side": "you",
+  "question": "Three people use AI for the same task, in three ways. What do you do?",
+  "answers": [
+   {
+    "points": 10,
+    "text": "Look at the three results and agree on one way"
+   },
+   {
+    "points": 5,
+    "text": "Ask the best one to show the others"
+   },
+   {
+    "points": 1,
+    "text": "Let each person use the way that suits them best for now"
+   },
+   {
+    "points": 0,
+    "text": "Pick the fastest and make it the rule"
+   }
+  ],
+  "why": "Until there is one agreed way, quality depends on who did the work that day.",
+  "next": "Put three people’s results for one task side by side and agree on the best way."
+ },
+ "depthead-5": {
+  "id": "depthead-5",
+  "number": 5,
+  "stage": "Do the work",
+  "skill": "daily",
+  "side": "you",
+  "question": "You can change one process with AI this quarter. Which one do you choose?",
+  "answers": [
+   {
+    "points": 10,
+    "text": "A frequent one that already has good records"
+   },
+   {
+    "points": 5,
+    "text": "The one that costs the most"
+   },
+   {
+    "points": 1,
+    "text": "The one where the team is keenest"
+   },
+   {
+    "points": 0,
+    "text": "The one our leadership is most likely to notice"
+   }
+  ],
+  "why": "Without records there is nothing to compare with, so you will never know if it helped.",
+  "next": "Choose one frequent process and write down today’s time, cost and errors."
+ },
+ "dean-5": {
+  "id": "dean-5",
+  "number": 5,
+  "stage": "Do the work",
+  "skill": "daily",
+  "side": "you",
+  "question": "Which faculty do you help with AI first?",
+  "answers": [
+   {
+    "points": 10,
+    "text": "One department, working on its own courses"
+   },
+   {
+    "points": 5,
+    "text": "The keenest person in each department"
+   },
+   {
+    "points": 1,
+    "text": "Everyone, in one large lecture"
+   },
+   {
+    "points": 0,
+    "text": "The technical departments, since they know the tools"
+   }
+  ],
+  "why": "People change how they teach when they work on their own material. One department is small enough to learn from.",
+  "next": "Choose one department and one course each person will rework."
+ },
+ "institution-5": {
+  "id": "institution-5",
+  "number": 5,
+  "stage": "Do the work",
+  "skill": "daily",
+  "side": "you",
+  "question": "Half your leadership team wants to move fast. Half wants to wait. What do you do?",
+  "answers": [
+   {
+    "points": 10,
+    "text": "Pick one real problem and try AI on it together"
+   },
+   {
+    "points": 5,
+    "text": "Let the keen half start and report back"
+   },
+   {
+    "points": 1,
+    "text": "Ask for a full strategy before anyone starts anything"
+   },
+   {
+    "points": 0,
+    "text": "Wait until everyone agrees"
+   }
+  ],
+  "why": "A small shared trial replaces opinions with evidence, and brings the doubters along.",
+  "next": "Choose one problem that both halves care about and give it eight weeks."
+ },
+ "founder-5": {
+  "id": "founder-5",
+  "number": 5,
+  "stage": "Do the work",
+  "skill": "daily",
+  "side": "you",
+  "question": "You have two free hours for AI this week. How do you spend them?",
+  "answers": [
+   {
+    "points": 10,
+    "text": "On our slowest weekly task"
+   },
+   {
+    "points": 5,
+    "text": "On watching how another founder uses it"
+   },
+   {
+    "points": 1,
+    "text": "On trying three new tools"
+   },
+   {
+    "points": 0,
+    "text": "On a chatbot for our website"
+   }
+  ],
+  "why": "Your slowest weekly task gives the time back every week. A new tool gives you something else to learn.",
+  "next": "Time your slowest weekly task, then try AI on one step of it."
+ },
+ "ceo-5": {
+  "id": "ceo-5",
+  "number": 5,
+  "stage": "Do the work",
+  "skill": "daily",
+  "side": "you",
+  "question": "Your leadership team talks about AI but doesn’t use it. What do you do first?",
+  "answers": [
+   {
+    "points": 10,
+    "text": "Use it on my own work and show what went wrong"
+   },
+   {
+    "points": 5,
+    "text": "Ask each leader to pick one task"
+   },
+   {
+    "points": 1,
+    "text": "Bring in a speaker"
+   },
+   {
+    "points": 0,
+    "text": "Appoint a head of AI"
+   }
+  ],
+  "why": "When you show what went wrong, others feel free to try.",
+  "next": "Use AI on one of your own tasks this week and tell your team where it failed."
+ }
+}

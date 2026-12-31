@@ -54,7 +54,7 @@ export default function RoleScreen({ d, onPick, onBegin, onOther }) {
       <div className="roles-t">
         {d?.code && d.person.name && <p className="hi">Hi {d.person.name}.</p>}
         <h1 tabIndex={-1} data-focus>How fluent are you <span className="soft">in AI?</span></h1>
-        <p className="lead">Ten questions about your own work. You&apos;ll see where you stand, what to fix first and what to do this week.</p>
+        <p className="lead">Ten questions about your own work or studies. You&apos;ll see where you stand, what to fix first and what to do this week.</p>
         {known && !change ? (
           <div className="known">
             <p>Your questions: <b>{roleOf(d.role).name}{ready(d.role, d.ctx) && workOf(d.role, d.ctx) ? `, ${workOf(d.role, d.ctx)}` : ""}</b></p>
@@ -65,7 +65,7 @@ export default function RoleScreen({ d, onPick, onBegin, onOther }) {
             <label htmlFor="title">What do you do?</label>
             <div className="pick-in">
               <input id="title" type="text" role="combobox" aria-expanded={open} aria-controls="titles" aria-autocomplete="list" aria-activedescendant={open && at >= 0 ? `o-${at}` : undefined}
-                placeholder="Type your job title" autoComplete="off" spellCheck="false" enterKeyHint="go" maxLength={80} value={text}
+                placeholder="Type your job title or course" autoComplete="off" spellCheck="false" enterKeyHint="go" maxLength={80} value={text}
                 onChange={(e) => { setText(e.target.value); setAt(-1); setSide(null); setOpen(!isPhone() || e.target.value.trim().length > 1); }} onClick={onBox} onKeyDown={onKey} />
               <button type="button" className="arrow" aria-label={open ? "Close the list" : "Choose from the list"} aria-expanded={open} onClick={() => (open ? close() : openList())}><ChevronDown size={22} aria-hidden="true" /></button>
             </div>

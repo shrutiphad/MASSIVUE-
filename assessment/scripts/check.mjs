@@ -10,7 +10,7 @@ let long = new Set(), n = 0;
 for (const r of ROLES) for (const ctx of all(r.key)) for (const q of questionsFor(r.key, ctx)) {
   n++; const t = JSON.stringify(q); ok(!/[{}]\w+[}]|undefined/.test(t.replace(/"[^"]*":/g, "")) && !/\{\w+\}/.test(t), `${q.id} ${JSON.stringify(ctx)}: a word is missing`);
   if (q.question.length > 125) long.add(q.question);
-  ok(q.answers.every((a) => a.text.length <= 62) && q.answers.map((a) => a.points).join() === "10,5,1,0", `${q.id}: answers`);
+  ok(q.answers.every((a) => a.text.length <= 62) && /^10,5,1,0(,0)?$/.test(q.answers.map((a) => a.points).join()) && q.praise, `${q.id}: answers`);
 }
 /* test cases of the brief */
 const tl = evaluate({ role: "teamlead", ctx: { industry: "manufacturing", field: "operations" }, picks: picksOf("teamlead", [10, 5, 5, 5, 10, 5, 5, 0, 10, 5]) });
@@ -22,12 +22,15 @@ ok(fa.main === 29 && fa.level.name === "AI Explorer" && fa.title === "You’re a
 let runs = 0; const rand = {};
 for (const r of ROLES) { let s = 0, lv = {}; const cs = all(r.key);
   for (let k = 0; k < 4000; k++) {
-    const ctx = cs[k % cs.length], picks = Object.fromEntries(r.questions.map((q) => [q.id, k < 4 ? k : Math.floor(Math.random() * 4)]));
+    const ctx = cs[k % cs.length], picks = Object.fromEntries(r.questions.map((q) => [q.id, k < 4 ? k : Math.floor(Math.random() * q.answers.length)]));
     const x = evaluate({ role: r.key, ctx, picks }), id = `${r.key} ${k}`, given = questionsFor(r.key, ctx).map((q) => q.answers[picks[q.id]].text);
     runs++; if (k > 3) { s += x.main; lv[x.level.name] = (lv[x.level.name] ?? 0) + 1; }
     ok(!/undefined|\{/.test([x.title, x.line, x.around, x.possible, x.week, x.month, noteFor({ role: r.key, ctx, r: x, name: "A B" })].join()), `${id}: text`);
     ok([x.well, x.fix, x.then].every((p) => !p || given.includes(p.said)), `${id}: says something nobody answered`);
-    ok(!(x.well && x.fix && x.well.id === x.fix.id) && !(x.then && x.then.skill === x.fix.skill), `${id}: the same thing twice`);
+    ok(!(x.well && x.fix && x.well.skill === x.fix.skill) && !(x.then && x.then.skill === x.fix.skill), `${id}: the same thing twice`);
+    ok(!/close together/.test(x.title) || Math.abs(x.main - x.team) < 20, `${id}: close, with a gap of ${x.main - x.team}`);
+    ok(x.leader || !x.fix || x.skills.find((s) => s.key === x.fix.skill).you !== "high", `${id}: the skill to fix is called strong`);
+    ok(!x.leader || x.level.name !== "AI Native" || picks[`${r.key}-5`] < 2, `${id}: AI Native without using AI`);
     ok(x.leader === (x.team !== null) && (!x.course || !(x.main >= 60 && /Non-Tech|Business & Work/.test(x.course.name))), `${id}: course`);
     const c = compare({ role: r.key, ctx, before: picks, now: picks }); ok(c.before === c.now, `${id}: repeat`);
   }
@@ -36,7 +39,7 @@ for (const r of ROLES) { let s = 0, lv = {}; const cs = all(r.key);
   ok(longest.main < 60, `${r.key}: always choosing the longest answer gives ${longest.main}`);
 }
 /* job titles */
-const T = { "Doctor": "senior healthcare", "Nurse": "employee healthcare", "Medical superintendent": "ceo healthcare", "TPO": "dean", "Service advisor": "employee automobile sales", "Trustee": "institution", "Partner": "founder", "Startup head": "founder startup", "HR manager": "teamlead hr", "Head of HR": "depthead hr", "CFO": "ceo", "Principal": "institution", "Principal engineer": "senior it", "Sales executive": "employee sales", "Accountant": "employee finance", "Vice-Chancellor": "institution university", "B.Tech student": "student engineering", "Co-founder": "founder", "Assistant professor": "faculty", "Executive assistant to CEO": "employee", "Relationship manager": "senior sales", "HOD": "dean", "VP Sales": "depthead sales", "Branch manager": "teamlead bfsi operations", "Plant head": "depthead manufacturing operations", "GCC head": "ceo it-gcc", "Site leader": "ceo", "Agency owner": "founder startup", "Dealer principal": "founder automobile", "Hospital administrator": "depthead healthcare operations", "School principal": "institution school", "College principal": "institution college", "Delivery head": "depthead it", "Data analyst": "employee it", "Claims manager": "teamlead bfsi operations", "Loan officer": "employee bfsi", "HR business partner": "senior hr", "MBA student": "student business", "Managing director": "ceo", "Dean of engineering": "dean", "Director of business school": "institution business-school", "Training and placement officer": "dean", "Product designer": "employee product", "Scrum master": "teamlead it", "Compliance officer": "employee risk" };
+const T = { "Doctor": "senior healthcare", "Nurse": "employee healthcare", "Medical superintendent": "ceo healthcare", "TPO": "dean", "Service advisor": "employee automobile sales", "Trustee": "institution", "Partner": "founder", "Startup head": "founder startup", "HR manager": "teamlead hr", "Head of HR": "depthead hr", "CFO": "ceo", "Principal": "institution", "Principal engineer": "senior it", "Sales executive": "employee sales", "Accountant": "employee finance", "Vice-Chancellor": "institution university", "B.Tech student": "student engineering", "Co-founder": "founder", "Assistant professor": "faculty", "Executive assistant to CEO": "employee", "Relationship manager": "senior sales", "HOD": "dean", "VP Sales": "depthead sales", "Branch manager": "teamlead bfsi operations", "Plant head": "depthead manufacturing operations", "GCC head": "ceo it-gcc", "Site leader": "ceo", "Agency owner": "founder startup", "Dealer principal": "founder automobile", "Hospital administrator": "depthead healthcare operations", "School principal": "institution school", "College principal": "institution college", "Delivery head": "depthead it", "Data analyst": "employee it", "Claims manager": "teamlead bfsi operations", "Loan officer": "employee bfsi", "HR business partner": "senior hr", "MBA student": "student business", "BBA": "student business", "B.Com": "student commerce", "MBA finance": "student business", "Managing director": "ceo", "Dean of engineering": "dean", "Director of business school": "institution business-school", "Training and placement officer": "dean", "Product designer": "employee product", "Scrum master": "teamlead it", "Compliance officer": "employee risk" };
 for (const [t, want] of Object.entries(T)) { const x = readTitle(t), got = x && [x.role, ...Object.values(x.ctx)].join(" "); ok(got === want, `title "${t}": wanted ${want}, got ${got}`); }
 ok(suggest("zzqq").length === 0, "an unknown title must show the full list");
 console.log(`${n} questions with their words, ${runs} results, ${Object.keys(T).length} titles`); console.log("random tapping, average / share at the lowest level:", rand); console.log("longer than 125:", [...long]);

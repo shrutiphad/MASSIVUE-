@@ -27,6 +27,7 @@ html{scroll-behavior:smooth;overflow-x:clip}
 .gap b,.one-s b,.then b{color:#fff;font-weight:700;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
 .gap span,.one-s span,.then span{color:#fff;font-weight:600;line-height:1.3}
 .gap em,.one-s em{display:block;font-style:normal;font-weight:600;color:#A9D0EE}
+.gap .q{color:#A9D0EE}
 .gap,.then,.hero-c,.end div{display:flex}
 .one-s span{color:#B9C9D9;font-weight:500}.one-s em{color:#fff}
 
