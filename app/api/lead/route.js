@@ -17,7 +17,7 @@ function clean(b) {
   if (!role || !/^[0-9a-f-]{36}$/.test(lead.id ?? "") || !["start", "done"].includes(b.stage) || !lead.name || !EMAIL.test(lead.email ?? "")) return null;
   const list = ownList(role);
   if (list ? !list.some((x) => x.key === b.own) : b.own != null) return null;
-  Object.assign(lead, { designation: role.name, role: role.key, own: b.own ?? null, total: null, level: null, areas: null, lowest: null, courses: null });
+  Object.assign(lead, { designation: role.name, role: role.key, own: b.own ?? null, title: text(b.title, 80), total: null, level: null, areas: null, lowest: null, courses: null });
   if (b.stage === "done") {
     const areas = Object.fromEntries(AREAS.map((a) => [a.key, b.areas?.[a.key]]));
     const sum = Object.values(areas).reduce((n, x) => n + x, 0);
@@ -46,10 +46,10 @@ async function send(name, url, body) {
 function toHubSpot(l) {
   const [first, ...rest] = l.name.split(/\s+/), area = (k) => AREAS.find((a) => a.key === k).name;
   const field = l.own ? ownList(roleOf(l.role)).find((x) => x.key === l.own).name : null;
-  const who = `${l.designation}${field ? `, ${field}` : ""}`;
+  const who = `${l.title ? `${l.title} (${l.designation})` : l.designation}${field ? `, ${field}` : ""}`;
   const message = l.stage === "start" ? `AI fluency test started. Role: ${who}.`
-    : `AI fluency test finished. Role: ${who}. Score: ${l.total}/100 (${l.level}). Weakest skill: ${area(l.lowest)}. Suggested courses: ${l.courses.map((c) => data.courses.list[c].name).join("; ")}.`;
-  const fields = { email: l.email, firstname: first, lastname: rest.join(" "), jobtitle: l.designation, message };
+    : `AI fluency test finished. Role: ${who}. Score: ${l.total}/100 (${l.level}). Weakest skill: ${area(l.lowest)}. Courses to suggest: ${l.courses.map((c) => data.courses.list[c].name).join("; ")}.`;
+  const fields = { email: l.email, firstname: first, lastname: rest.join(" "), jobtitle: l.title || l.designation, message };
   return send("HubSpot", `https://api.hsforms.com/submissions/v3/integration/submit/${process.env.HUBSPOT_PORTAL_ID || "21606475"}/${process.env.HUBSPOT_FORM_ID}`, {
     fields: Object.entries(fields).filter(([, v]) => v).map(([name, value]) => ({ objectTypeId: "0-1", name, value })),
     context: { pageName: "AI fluency test" },

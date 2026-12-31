@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { EMAIL, PRIVACY } from "../lib/site";
+import { LED } from "../lib/org";
 import BackLink from "./BackLink";
 import Bloom from "./Bloom";
 
-export default function DetailsScreen({ details, onStart, onBack }) {
+export default function DetailsScreen({ role, details, onStart, onBack }) {
+  const lead = role.journey === "organisation" ? `You'll see where your ${LED[role.key].unit} stands, what could hold it back, and a plan for the first 90 days.` : "You'll see your AI type, what could trip you up, and a four-week plan made for you.";
   const [form, setForm] = useState(details);
   const [errors, setErrors] = useState({});
   const fields = [
@@ -27,7 +29,7 @@ export default function DetailsScreen({ details, onStart, onBack }) {
       <div>
         <BackLink onClick={onBack} />
         <h1 tabIndex={-1} data-focus>Who is this <span className="soft nw">result for?</span></h1>
-        <p className="lead">You&apos;ll see your AI type, what could trip you up, and a four-week plan made for you.</p>
+        <p className="lead">{lead}</p>
         <Bloom className="deco" grow values={{ knowledge: 0.8, daily: 1, checking: 0.55, safe: 0.9, growth: 0.7 }} />
       </div>
       <form className="card" method="post" noValidate onSubmit={submit}>

@@ -9,11 +9,12 @@ import OwnScreen from "./OwnScreen";
 import DetailsScreen from "./DetailsScreen";
 import QuestionScreen from "./QuestionScreen";
 import ResultScreen from "./ResultScreen";
+import OrgResult from "./OrgResult";
 
 const newId = () => globalThis.crypto?.randomUUID?.() ??
   "xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx".replace(/x/g, () => Math.floor(Math.random() * 16).toString(16));
 const FIRST = { s: "role" };
-const fresh = (link) => ({ run: newId(), link, role: null, own: null, details: { name: "", email: "", trap: "" }, questions: null, answers: {}, sent: {}, v: FIRST, idx: 0 });
+const fresh = (link) => ({ run: newId(), link, role: null, own: null, title: null, details: { name: "", email: "", trap: "" }, questions: null, answers: {}, sent: {}, v: FIRST, idx: 0 });
 
 /* The screen asked for, or the furthest one that makes sense with what we know */
 function allowed(v, d) {
@@ -38,7 +39,7 @@ function sendLead(d, stage, r) {
   fetch(`${BASE}/api/lead`, {
     method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      id: d.run, stage, ...person, trap, role: d.role, own: d.own,
+      id: d.run, stage, ...person, trap, role: d.role, own: d.own, title: d.title,
       total: r?.total ?? null, level: r?.level.name ?? null,
       areas: r ? Object.fromEntries(r.areas.map((a) => [a.key, a.score])) : null,
       lowest: r?.lowest.key ?? null, courses: r?.courses.map((c) => c.slug) ?? null,
@@ -94,9 +95,10 @@ export default function Test() {
   const back = () => window.history.back();
 
   /* another role or field means other questions, so earlier answers go */
-  const pickRole = (key) => {
-    const same = key === cur.current.role;
-    go({ s: roleOf(key).ask ? "own" : "details" }, same ? {} : { role: key, own: null, questions: null, answers: {} });
+  const pickRole = ({ role: key, own, title }) => {
+    const now = cur.current, same = key === now.role && (!own || own === now.own);
+    /* a title such as "HR manager" already tells us the field, so that screen is skipped */
+    go({ s: roleOf(key).ask && !own ? "own" : "details" }, { title: title || null, ...(same ? {} : { role: key, own: own ?? null, questions: null, answers: {} }) });
   };
   const pickOwn = (key) => go({ s: "details" }, key === cur.current.own ? {} : { own: key, questions: null, answers: {} });
   const start = (details) => {
@@ -135,13 +137,14 @@ export default function Test() {
   }, [at, d?.run]);
 
   const role = d?.role ? roleOf(d.role) : null;
+  const Result = role?.journey === "organisation" ? OrgResult : ResultScreen;
   return (
     <MotionConfig reducedMotion="user">
-      {v.s === "role" && <RoleScreen chosen={d?.role} onPick={pickRole} />}
+      {v.s === "role" && <RoleScreen title={d?.title} onPick={pickRole} />}
       {v.s === "own" && <OwnScreen role={role} chosen={d.own} list={ownList(role)} onPick={pickOwn} onBack={back} />}
-      {v.s === "details" && <DetailsScreen details={d.details} onStart={start} onBack={back} />}
+      {v.s === "details" && <DetailsScreen role={role} details={d.details} onStart={start} onBack={back} />}
       {v.s === "q" && <QuestionScreen who={whoOf(d)} n={v.n} all={d.questions.length} question={d.questions[v.n]} filled={filled(d)} picked={d.answers[d.questions[v.n].id] ? d.picked?.[d.questions[v.n].id] : undefined} onAnswer={answer} onNext={next} onBack={back} />}
-      {v.s === "result" && <ResultScreen result={result} role={role} name={d.details.name} questions={d.questions} answers={d.answers} picked={d.picked} onAgain={again} />}
+      {v.s === "result" && <Result result={result} role={role} name={d.details.name} questions={d.questions} answers={d.answers} picked={d.picked} onAgain={again} />}
     </MotionConfig>
   );
 }

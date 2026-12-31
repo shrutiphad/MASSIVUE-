@@ -2,13 +2,11 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowRight, ArrowUpRight, Award, Check, ChevronDown, Link2, Printer, RotateCcw, Share2 } from "lucide-react";
 import data from "../lib/content.json";
-import { BASE, CAL, COURSES } from "../lib/site";
+import { BASE, COURSES } from "../lib/site";
 import { COLOR, SHORT, WORD, getProfile } from "../lib/profile";
 import { shareResult } from "../lib/share";
 import Bloom, { petal } from "./Bloom";
-
-const Petal = ({ area }) => <svg className="mini" viewBox="-44 -103 88 106" aria-hidden="true"><path d={petal(100)} fill={COLOR[area]} /></svg>;
-const rise = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "0px 0px -8% 0px" }, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } };
+import { Areas, Meter, Petal, Said, rise } from "./ResultParts";
 
 /* Course picture: one large petal in the course's colour, the other four faint behind it. Turned a little differently for every course */
 function Art({ slug, area }) {
@@ -23,22 +21,13 @@ function Art({ slug, area }) {
   );
 }
 
-function Said({ said }) {
-  return said && <figure className="said"><figcaption>{said.q}</figcaption><blockquote>You said: “{said.a}”</blockquote>{said.why && <p><b>{said.best ? "Why that works:" : "Why it matters:"}</b> {said.why}</p>}</figure>;
-}
-
 export default function ResultScreen({ result: r, role, name, questions, answers, picked, onAgain }) {
   const p = getProfile({ result: r, role, questions, answers, picked });
-  const [open, setOpen] = useState(r.lowest.key);
   const [note, setNote] = useState("");
   const first = name.trim().split(/\s+/)[0].slice(0, 18);
-  const li = data.levels.findIndex((l) => l.key === r.level.key);
-  const where = ((li + (r.total - r.level.min + 0.5) / (r.level.max - r.level.min + 1)) / data.levels.length) * 100;
-  const organisation = r.journey === "organisation";
   const say = (t) => { setNote(t); setTimeout(() => setNote(""), 3500); };
   const share = async () => { try { if (await shareResult({ first, profile: p, result: r }) === "saved") say("Picture saved to your downloads"); } catch { say("That didn't work. Please try again."); } };
   const copy = async () => { try { await navigator.clipboard.writeText(window.location.origin + BASE); say("Test link copied"); } catch { say(window.location.origin + BASE); } };
-  const shown = r.areas.find((a) => a.key === open) ?? r.lowest;
   const [byLevel, byOwn, main] = r.courses;
   const cards = [{ ...main, tag: `Helps most with ${SHORT[r.lowest.key].toLowerCase()}` }, { ...byOwn, tag: byOwn.why }, { ...byLevel, tag: `Fits your level, ${r.level.name}` }];
 
@@ -51,13 +40,7 @@ export default function ResultScreen({ result: r, role, name, questions, answers
         <Bloom className="hero-b" names grow values={Object.fromEntries(r.areas.map((a) => [a.key, Math.max(0.12, a.score / a.max)]))} label={r.areas.map((a) => `${a.name}: ${WORD[a.band]}`).join(", ")} />
         <div className="hero-t">
           <p className="hero-l">{p.type.line} {p.spot}</p>
-          <div className="meterbox">
-            <p className="hundred"><b>{p.score}</b><span>out of 100<strong>{r.level.name}</strong></span></p>
-            <div className="scale" role="img" aria-label={`${r.level.name}, level ${li + 1} of ${data.levels.length}`}>
-              <div className="scale-bar">{data.levels.map((l, i) => <i key={l.key} className={i <= li ? "on" : ""} />)}<b style={{ left: `${where}%` }} /></div>
-              <div className="scale-n">{data.levels.map((l, i) => <span key={l.key} className={i === li ? "on" : ""}>{l.name.replace("AI ", "")}</span>)}</div>
-            </div>
-          </div>
+          <Meter total={r.total} level={r.level} name={r.level.name} names={data.levels.map((l) => l.name.replace("AI ", ""))} />
           <div className="hero-c">
             <button type="button" className="btn w" onClick={share}><Share2 size={18} aria-hidden="true" />Share my result</button>
             <a className="btn g" href="#plan">See my plan<ArrowDown size={18} aria-hidden="true" /></a>
@@ -72,31 +55,7 @@ export default function ResultScreen({ result: r, role, name, questions, answers
 
       <motion.section {...rise}>
         <h2 className="h">Your five AI skills</h2>
-        <div className="skills only-desk">
-          <ul>
-            {r.areas.map((a) => (
-              <li key={a.key}><button type="button" aria-pressed={shown.key === a.key} onClick={() => setOpen(a.key)}>
-                <span>{a.name}</span><em>{WORD[a.band]}</em><i style={{ "--v": Math.max(0.12, a.score / a.max), "--c": COLOR[a.key] }} />
-              </button></li>
-            ))}
-          </ul>
-          <div className="skill" aria-live="polite" style={{ "--c": COLOR[shown.key] }}>
-            <motion.div key={shown.key} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
-              <h3>{shown.name}</h3><p>{shown.meaning}</p><div className="try"><b>Try this</b><p>{shown.next}</p></div>
-            </motion.div>
-          </div>
-        </div>
-        <ul className="fold only-mob">
-          {r.areas.map((a) => {
-            const on = open === a.key;
-            return (
-              <li key={a.key}>
-                <h3><button type="button" aria-expanded={on} aria-controls={`p-${a.key}`} onClick={() => setOpen(on ? null : a.key)}><span>{a.name}</span><em>{WORD[a.band]}</em><ChevronDown size={20} aria-hidden="true" /><i style={{ "--v": Math.max(0.12, a.score / a.max), "--c": COLOR[a.key] }} /></button></h3>
-                <div id={`p-${a.key}`} hidden={!on}><p>{a.meaning}</p><div className="try" style={{ "--c": COLOR[a.key] }}><b>Try this</b><p>{a.next}</p></div></div>
-              </li>
-            );
-          })}
-        </ul>
+        <Areas areas={r.areas} first={r.lowest.key} tip="Try this" />
       </motion.section>
 
       <motion.section id="plan" {...rise}>
@@ -133,13 +92,8 @@ export default function ResultScreen({ result: r, role, name, questions, answers
       </motion.section>
 
       <motion.section className="end" {...rise}>
-        {organisation ? (
-          <><h2>How would <span className="soft">your team</span> do?</h2><p>Send them this test, then talk to us about training for the gaps you find.</p>
-            <div><a className="btn w" href={CAL} target="_blank" rel="noopener noreferrer">Book a call<ArrowRight size={18} aria-hidden="true" /></a><button type="button" className="btn g" onClick={copy}><Link2 size={18} aria-hidden="true" />Copy the test link</button></div></>
-        ) : (
-          <><h2>Ready to <span className="soft">move up?</span></h2><p>All 32 courses are short. Pick one and start this week, or see how a friend does on this test.</p>
-            <div><a className="btn w" href={COURSES}>See all 32 courses<ArrowRight size={18} aria-hidden="true" /></a><button type="button" className="btn g" onClick={copy}><Link2 size={18} aria-hidden="true" />Copy the test link</button></div></>
-        )}
+        <h2>Ready to <span className="soft">move up?</span></h2><p>All 32 courses are short. Pick one and start this week, or see how a friend does on this test.</p>
+        <div><a className="btn w" href={COURSES}>See all 32 courses<ArrowRight size={18} aria-hidden="true" /></a><button type="button" className="btn g" onClick={copy}><Link2 size={18} aria-hidden="true" />Copy the test link</button></div>
       </motion.section>
 
       <details className="how">
