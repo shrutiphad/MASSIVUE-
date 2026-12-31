@@ -53,7 +53,7 @@ export default function RoleScreen({ d, onPick, onBegin, onOther }) {
     <div className="screen roles">
       <div className="roles-t">
         {d?.code && d.person.name && <p className="hi">Hi {d.person.name}.</p>}
-        <h1 tabIndex={-1} data-focus>How fluent are you <span className="soft">in AI?</span></h1>
+        <h1 tabIndex={-1} data-focus>How fluent are you in AI?</h1>
         <p className="lead">Ten questions about your own work or studies. You&apos;ll see where you stand, what to fix first and what to do this week.</p>
         {known && !change ? (
           <div className="known">
@@ -92,7 +92,7 @@ export default function RoleScreen({ d, onPick, onBegin, onOther }) {
         )}
         <p className="both">{d?.code && d.person.name ? <>Not {d.person.name}? <button type="button" onClick={onOther}>Start here.</button></> : "Free. You get a two-page report to keep or share."}</p>
       </div>
-      <Bloom className="deco" grow values={{ knowledge: 0.7, safe: 0.85, daily: 1, checking: 0.5, growth: 0.62 }} />
+      <Bloom className="deco" grow values={{ knowledge: 0.86, safe: 1, daily: 0.94, checking: 0.8, growth: 0.98 }} />
     </div>
   );
 }

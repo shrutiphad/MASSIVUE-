@@ -5,5 +5,5 @@ export default {
   outputFileTracingRoot: import.meta.dirname,
   poweredByHeader: false,
   /* the PDF route reads its fonts and logo from disk */
-  outputFileTracingIncludes: { "/api/report": ["./lib/server/fonts/*", "./public/logo_black.png"] },
+  outputFileTracingIncludes: { "/api/report": ["./lib/server/fonts/*", "./public/*.png"] },
 };

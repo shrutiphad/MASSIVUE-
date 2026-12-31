@@ -1,0 +1,60 @@
+/* AI fluency test: shared look.
+   Every skill has one colour (--c) and its pale version (--t), set in lib/site.js. The screen takes the colour of the skill it is about.
+   Inter for everything. Fraunces italic only for the person's own words (.mine). Laptop (960px and up) and phone (959px and down) are separate designs. */
+:root{
+  --page:#F5F8FB;--ink:#0E2A47;--body:#30415A;--mut:#506479;--blue:#1F6FA8;--night:#12304D;--night2:#0C2137;
+  --line:#D3DEE8;--field:#6F859C;
+  --sans:var(--inter),system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+html.wait main{visibility:hidden}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;font-family:var(--sans);font-size:16px;line-height:1.55;color:var(--body);background:var(--page);-webkit-font-smoothing:antialiased;overflow-x:clip}
+main{flex:1}
+ul,ol{list-style:none}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+h1:focus{outline:none}
+.wrap{width:100%;max-width:1180px;margin:0 auto}
+.noscript{padding-top:24px;font-weight:600}
+.nw{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h1,h2,h3{color:var(--ink);font-weight:750;letter-spacing:-.035em;line-height:1.08;text-wrap:balance}
+h3{letter-spacing:-.02em;line-height:1.25}
+p{text-wrap:pretty}
+b{font-weight:650;color:var(--ink)}
+
+.top .wrap{display:flex;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;position:relative;z-index:3}
+.logo img{width:auto;display:block}
+.logo span{font-weight:800;font-size:.875rem;letter-spacing:.18em;color:var(--ink);border-left:1px solid currentColor;padding-left:10px}
+.foot{font-size:.9rem;color:var(--mut)}
+.foot .wrap{display:flex;gap:20px;align-items:center;min-height:56px;position:relative;z-index:1}
+.foot a{display:inline-flex;align-items:center;min-height:44px}
+/* night screens: start, score, top of the result */
+body:has(.roles),body:has(.result) .top,body:has(.score) .top{background:var(--night)}
+body:has(.roles) .foot{color:#B8C9DA}
+.logo .light,body:has(.roles,.result,.score) .logo .dark{display:none}
+body:has(.roles,.result,.score) .logo .light{display:block}
+body:has(.roles,.result,.score) .logo span{color:#fff}
+body:has(.roles,.result) .top :focus-visible,.roles :focus-visible,.hero :focus-visible,.end :focus-visible{outline-color:#fff}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;font-weight:650;text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.btn.p{background:var(--ink);color:#fff}.btn.p:hover{background:var(--blue)}
+.btn.p:disabled{background:rgba(14,42,71,.12);color:#46596E;cursor:default}
+.btn.o{border:2px solid rgba(14,42,71,.22);color:var(--ink)}.btn.o:hover{border-color:var(--ink)}
+.btn.w{background:#fff;color:var(--ink)}.btn.w:hover{background:#DCEAF7}
+.btn.g{border:2px solid rgba(255,255,255,.4);color:#fff}.btn.g:hover{border-color:#fff}
+.btn[aria-busy=true]{opacity:.8}
+.backlink{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding-right:12px;color:var(--blue);font-weight:650}
+
+.bloom,.petal{display:block;overflow:visible}
+.petal-0{fill:rgba(14,42,71,.07)}
+.bloom-c{fill:#fff}
+.bloom text{font-size:14px;font-weight:650;fill:#fff}
+@media (min-width:960px){.wrap{padding:0 28px}.top .wrap{height:72px}.logo img{height:38px}.only-mob{display:none!important}}
+@media (max-width:959px){.wrap{padding:0 20px}.top .wrap{height:56px}.logo img{height:30px}.only-desk{display:none!important}}
+@media (max-width:359px){.wrap{padding:0 16px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}

@@ -20,12 +20,12 @@ export default function WorkScreen({ role, ctx, onStart, onBack }) {
       <p className="lead">Your questions will be about this.</p>
       <div className="lists">
         {asks.map((k, i) => (
-          <fieldset key={k} className={`card${two && now !== k ? " shut" : ""}${i && !c[asks[0]] && !c[k] ? " later" : ""}`}>
+          <fieldset key={k} className={`${two && now !== k ? " shut" : ""}${i && !c[asks[0]] && !c[k] ? " later" : ""}`}>
             <legend className={two ? "" : "sr"}>{two ? LEGEND[k] : HEAD[k]}</legend>
             {two && now !== k && c[k] && <button type="button" className="chosen" onClick={() => setNow(k)}><b>{nameOf(k, c[k])}</b><span>Change</span></button>}
-            <div className="pills">
+            <div className="tiles">
               {LISTS[k].map((x) => (
-                <label key={x.key} className={`pill${c[k] === x.key ? " on" : ""}`}><input type="radio" name={k} value={x.key} checked={c[k] === x.key} onChange={() => choose(k, x.key)} />{x.name}</label>
+                <label key={x.key} className={`tile${c[k] === x.key ? " on" : ""}`}><input type="radio" name={k} value={x.key} checked={c[k] === x.key} onChange={() => choose(k, x.key)} />{x.name}</label>
               ))}
             </div>
           </fieldset>
