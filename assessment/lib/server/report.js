@@ -6,7 +6,7 @@ import { PDFDocument, PDFName, PDFString, rgb, degrees, pushGraphicsState, popGr
 import fontkit from "@pdf-lib/fontkit";
 import qrcode from "qrcode-generator";
 import { roleOf, workOf, LABEL, LEVELS, SKILLS } from "../engine";
-import { BASE, CAL, COLOR, COURSES, HELLO, SHORT, TINT } from "../site";
+import { BASE, CAL, COLOR, COURSES, FIX, HELLO, SHORT, TINT, WELL } from "../site";
 import { petal } from "../petal";
 
 const hex = (h) => rgb(...[1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255));
@@ -62,7 +62,7 @@ export async function makeReport({ role, ctx, result: r, name, site, again, date
   }
   y = H - bandH - 18;
 
-  /* two cards side by side, each in the colour of its skill, with what was said in a bubble */
+  /* two cards side by side, what they do well in orange, what to fix in green, with what was said in a bubble */
   const cards = [r.well, r.fix].filter(Boolean), gap = 12, cw = cards.length === 2 ? [CW * 0.45 - gap / 2, CW * 0.55 - gap / 2] : [CW];
   const parts = (q, w) => { const iw = w - 36, bw = iw - (w > 260 ? 22 : 6), fixing = q === r.fix, good = fixing || q.points < 10;
     const Q = { f: B, s: 9.5, w: iw - 26, lh: 1.38 }, S = { f: F, s: 14, w: bw - 26, lh: 1.22 }, G = { f: B, s: 12, w: bw - 26, lh: 1.28 }, T = { s: 10, w: iw, lh: 1.42 }, why = !fixing && q.praise ? q.praise : q.why;
@@ -71,8 +71,8 @@ export async function makeReport({ role, ctx, result: r, name, site, again, date
   if (cards.length) {
     const ps = cards.map((q, i) => parts(q, cw[i])), ch = Math.max(...ps.map((x) => x.h)); let x = M;
     cards.forEach((q, i) => {
-      const a = ps[i], w = cw[i], tint = hex(TINT[q.skill]); box(x, y, w, ch, tint, [18, 18, 18, 18]);
-      inside(x, y, w - 0.5, ch, () => leaf(x + w - 24, y - 42, 74, hex(COLOR[q.skill]), 42)); // the corner petal
+      const a = ps[i], w = cw[i], own = q === r.fix ? FIX : WELL, tint = hex(TINT[own]); box(x, y, w, ch, tint, [18, 18, 18, 18]);
+      inside(x, y, w - 0.5, ch, () => leaf(x + w - 24, y - 42, 74, hex(COLOR[own]), 42)); // the corner petal
       p.drawSvgPath(`M-1 -1H19V18H18Q18 0 -1 0Z`, { x: x + w - 18, y, color: WHITE });              // keeps the card's round corner
       let z = put(q.head, { x: x + 18, top: y - 16, f: X, s: 16, c: INK, lh: 1.2 }) - 6; z = put(q.question, { ...a.Q, f: R, x: x + 18, top: z, c: BODY }) - 10;
       const sw = Math.max(wide(q.said, a.S), 60) + 28; box(x + 18, z, sw, a.hs, WHITE, [13, 13, 13, 3]); put("You said", { x: x + 32, top: z - 8, f: B, s: 8.5, c: MUT }); put(q.said, { ...a.S, x: x + 32, top: z - 21, c: INK }); z -= a.hs + 6;
@@ -98,17 +98,17 @@ export async function makeReport({ role, ctx, result: r, name, site, again, date
   /* ---------- page 2: what to do ---------- */
   p = doc.addPage([W, H]);
   p.drawImage(black, { x: M, y: H - 58, height: 28, width: (28 * black.width) / black.height }); p.drawText("Academy", { x: M + (28 * black.width) / black.height + 10, y: H - 49, size: 11.5, font: B, color: INK });
-  y = H - 86; const main = r.fix?.skill ?? r.well?.skill ?? "growth", next = r.then?.skill ?? main;
+  y = H - 86; 
   const lw2 = r.possible ? CW * 0.54 : CW, rw = CW - lw2 - 24, big2 = { f: X, s: 21, c: INK, lh: 1.12 };
   const a = put(r.around, { top: put("The people around you", { ...big2, w: lw2 }) - 8, s: 12.5, w: lw2, c: INK, lh: 1.45 }); let b = a;
-  if (r.possible) { const ph = 34 + high("What becomes possible", { f: X, s: 14, w: rw - 36, lh: 1.2 }) + 6 + high(r.possible, { s: 11, w: rw - 36 }); box(M + lw2 + 24, y, rw, ph, hex(TINT[main]), [18, 18, 18, 18]); put(r.possible, { x: M + lw2 + 42, top: put("What becomes possible", { x: M + lw2 + 42, top: y - 16, f: X, s: 14, w: rw - 36, c: INK, lh: 1.2 }) - 6, s: 11, w: rw - 36, c: INK }); b = y - ph; }
+  if (r.possible) { const ph = 34 + high("What becomes possible", { f: X, s: 14, w: rw - 36, lh: 1.2 }) + 6 + high(r.possible, { s: 11, w: rw - 36 }); box(M + lw2 + 24, y, rw, ph, hex(TINT[FIX]), [18, 18, 18, 18]); put(r.possible, { x: M + lw2 + 42, top: put("What becomes possible", { x: M + lw2 + 42, top: y - 16, f: X, s: 14, w: rw - 36, c: INK, lh: 1.2 }) - 6, s: 11, w: rw - 36, c: INK }); b = y - ph; }
   y = Math.min(a, b) - 32;
 
   y = put("Your next steps", big2) - 12;
   const steps = [["This week", r.week], r.month && ["This month", r.month], ["In 60 days", again ? "Answer five short questions again and see what moved." : "Take the test again and see what moved.", again ? `${home}/?again=${again}` : test]].filter(Boolean), stw = (CW - 24 * (steps.length - 1)) / steps.length;
   let low = y;
   steps.forEach(([when, what, url], i) => {
-    const x = M + i * (stw + 24); if (url) flower(x + 34, y - 40, 34, () => 1); else leaf(x + 17 + i * 10, y - 72, i ? 60 : 36, hex(COLOR[i ? next : main]));
+    const x = M + i * (stw + 24); if (url) flower(x + 34, y - 40, 34, () => 1); else leaf(x + 17 + i * 10, y - 72, i ? 60 : 36, hex(COLOR[FIX]));
     let z = put(when, { x, top: y - 82, f: X, s: 14, c: INK }); const top = z; z = put(what, { x, top: z - 2, w: stw, s: 11, c: url ? BLUE : BODY }); if (url) link(x, z, stw, top - z, url); low = Math.min(low, z);
   });
   y = low - 32;

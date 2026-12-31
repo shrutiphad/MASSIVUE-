@@ -12,8 +12,10 @@ export const FORM = "after";
 export const SOURCES = ["website", "email", "onepager", "deck", "share"];
 
 /* one colour and one short name for each skill */
-export const COLOR = { knowledge: "#9A7FE8", safe: "#4FBF95", daily: "#4A9FE3", checking: "#F4B740", growth: "#F0709F" };
+export const COLOR = { knowledge: "#9A7FE8", safe: "#5BBF7E", daily: "#35B6CB", checking: "#FACF4B", growth: "#F5873D" };
 /* the pale version, used behind text: dark ink on it is always easy to read */
-export const TINT = { knowledge: "#E8E1FB", safe: "#D6F2E6", daily: "#D8EAFA", checking: "#FDECC6", growth: "#FCDFEA" };
+export const TINT = { knowledge: "#E8E1FB", safe: "#D8F2DF", daily: "#D3F0F4", checking: "#FDF3CB", growth: "#FFE4CD" };
 export const tone = (skill) => ({ "--c": COLOR[skill], "--t": TINT[skill] });
+/* on the result, good is always orange and "fix first" is always green, whichever skill it is about */
+export const WELL = "growth", FIX = "safe";
 export const SHORT = { knowledge: "Knowledge", safe: "Safety", daily: "Daily use", checking: "Checking", growth: "Growth" };
