@@ -33,7 +33,7 @@ export default function ScoreScreen({ result: r, person, onDone, onBack }) {
           <h1 tabIndex={-1} data-focus>You scored <span className="nw">{r.leader ? r.main : <Count to={r.main} />}{r.leader ? "." : " out of 100."}</span> <span className="soft">That&apos;s {r.level.name}.</span></h1>
           {r.leader && <div className="nums">
             <p><Count to={r.main} /><span>You</span></p>
-            <p className="t"><Count to={r.team} /><span>Your {r.unit}, as you see it</span></p>
+            <p className="t">{r.known ? <Count to={r.team} /> : <b>?</b>}<span>Your {r.unit}, {r.known ? "as you see it" : "not known yet"}</span></p>
           </div>}
           <p className="lead">Your full result shows your best answer, the one to fix first and your next three steps.</p>
         </> : <h1 tabIndex={-1} data-focus>Who is this <span className="soft nw">result for?</span></h1>}

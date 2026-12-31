@@ -1,6 +1,6 @@
 {
- "version": "3.1",
- "note": "Changed from version 3: Explorer 0-44; ten weaker answers made longer (team leader, head of institution); own reasons for people who have not used AI yet; HR, finance, ESG, risk and product keep their own {private}; School added.",
+ "version": "3.2",
+ "note": "Changed from version 3: Explorer 0-44; ten weaker answers made longer (team leader, head of institution); own reasons for people who have not used AI yet; HR, finance, ESG, risk and product keep their own {private}; School added. 3.2: leaders’ question 5 asks what they last did with AI themselves; students 2 and 8 have a fifth answer for people who don’t use AI; one praise line for each best answer.",
  "skills": [
   {
    "key": "knowledge",
@@ -54,7 +54,7 @@
   "student": {
    "name": "Student",
    "group": "individual",
-   "scene": "Your group has one week to finish {work}.",
+   "scene": null,
    "questions": [
     {
      "id": "student-1",
@@ -82,7 +82,8 @@
       }
      ],
      "why": "AI works best on material you already know, because you’ll notice when it’s wrong. Facts and figures are where it slips most.",
-     "next": "Give AI your own notes on one topic and mark everything it gets wrong."
+     "next": "Give AI your own notes on one topic and mark everything it gets wrong.",
+     "praise": "You give AI work where you’d spot a mistake, because the notes are yours."
     },
     {
      "id": "student-2",
@@ -107,10 +108,17 @@
       {
        "points": 0,
        "text": "I can’t remember it being wrong"
+      },
+      {
+       "points": 0,
+       "text": "I haven’t used AI for that",
+       "why": "AI gives wrong answers in the same confident voice as right ones. You’ll learn that fastest on a subject you know.",
+       "next": "Ask AI five questions from a chapter you know well. Count the mistakes."
       }
      ],
      "why": "AI gives wrong answers in the same confident voice as right ones. If you have never caught one, you may have used one.",
-     "next": "Ask AI five questions from a chapter you know well. Count the mistakes."
+     "next": "Ask AI five questions from a chapter you know well. Count the mistakes.",
+     "praise": "You don’t take AI’s word for it. Looking it up is how mistakes get caught."
     },
     {
      "id": "student-3",
@@ -138,7 +146,8 @@
       }
      ],
      "why": "A voice or a name points to a person. Once it is uploaded, you can’t take it back.",
-     "next": "Before you upload anything about a person, take out every detail that points to them."
+     "next": "Before you upload anything about a person, take out every detail that points to them.",
+     "praise": "You protected people who trusted you, and the project can still use what they said."
     },
     {
      "id": "student-4",
@@ -168,7 +177,8 @@
       }
      ],
      "why": "Saying how you used AI protects you. Hidden use can turn a small thing into a serious one.",
-     "next": "Add one line to your next assignment that says how you used AI."
+     "next": "Add one line to your next assignment that says how you used AI.",
+     "praise": "You can show exactly how you used AI if anyone asks."
     },
     {
      "id": "student-5",
@@ -196,7 +206,8 @@
       }
      ],
      "why": "AI can’t see your marking rules or your notes. Without them, you get a plan that would suit anyone.",
-     "next": "Paste the marking rules into your next request and compare the answer with your last one."
+     "next": "Paste the marking rules into your next request and compare the answer with your last one.",
+     "praise": "You give AI what your teacher will look for, so the plan fits your assignment."
     },
     {
      "id": "student-6",
@@ -226,7 +237,8 @@
       }
      ],
      "why": "You remember what you had to think about. When AI asks and you answer, you do the thinking.",
-     "next": "Give AI your notes for one subject and ask it to test you with ten questions."
+     "next": "Give AI your notes for one subject and ask it to test you with ten questions.",
+     "praise": "You let AI ask and you do the thinking. That is what stays with you in the exam."
     },
     {
      "id": "student-7",
@@ -254,7 +266,8 @@
       }
      ],
      "why": "AI can invent a source, or give a real one that says something else. Only opening it shows you which.",
-     "next": "Open every source AI gave you for one assignment. Remove any that don’t say what AI claims."
+     "next": "Open every source AI gave you for one assignment. Remove any that don’t say what AI claims.",
+     "praise": "You open the source before you rely on it, even when time is short."
     },
     {
      "id": "student-8",
@@ -279,10 +292,17 @@
       {
        "points": 0,
        "text": "Left them as they were"
+      },
+      {
+       "points": 0,
+       "text": "I haven’t used AI for that",
+       "why": "Then nothing wrong has gone in under your name. Decide how you’ll trace a claim before the first time.",
+       "next": "Ask AI for three facts on a topic you know and look up where each one comes from."
       }
      ],
      "why": "A wrong claim in your own words is still wrong. The source is the only place to find out.",
-     "next": "Take one page AI helped you with and trace three claims back to where they came from."
+     "next": "Take one page AI helped you with and trace three claims back to where they came from.",
+     "praise": "You go back to where a claim came from. Few habits protect your marks better."
     },
     {
      "id": "student-9",
@@ -310,7 +330,8 @@
       }
      ],
      "why": "They want to hear how you think. A choice you can explain shows that better than time saved.",
-     "next": "Write down one AI suggestion you rejected in your last project, and why."
+     "next": "Write down one AI suggestion you rejected in your last project, and why.",
+     "praise": "You can explain a choice you made. That tells an interviewer how you think."
     },
     {
      "id": "student-10",
@@ -338,7 +359,8 @@
       }
      ],
      "why": "One finished piece, with your own changes written down, says more than a list of tools.",
-     "next": "Choose one small, real problem and finish it. Keep notes on what AI did and what you did."
+     "next": "Choose one small, real problem and finish it. Keep notes on what AI did and what you did.",
+     "praise": "You have a finished piece and can say which part was yours."
     }
    ],
    "hint": "Any stream or year"
@@ -374,7 +396,8 @@
       }
      ],
      "why": "AI works best where you know the material and will spot a mistake. It can invent studies that don’t exist.",
-     "next": "Give AI one page of your notes and ask for five questions. Count how many you would use."
+     "next": "Give AI one page of your notes and ask for five questions. Count how many you would use.",
+     "praise": "You use AI on material you know, so a wrong question won’t get past you."
     },
     {
      "id": "faculty-2",
@@ -402,7 +425,8 @@
       }
      ],
      "why": "Students learn to question AI when they see it fail on something they know.",
-     "next": "Collect three wrong AI answers on your topic and use one in your next class."
+     "next": "Collect three wrong AI answers on your topic and use one in your next class.",
+     "praise": "Your students have seen AI fail and know why. That stays longer than a warning."
     },
     {
      "id": "faculty-3",
@@ -430,7 +454,8 @@
       }
      ],
      "why": "Student work is personal, even without a name. A paid account is still not your institution’s approval.",
-     "next": "Ask who approves AI tools for student work. If nobody does, raise it this month."
+     "next": "Ask who approves AI tools for student work. If nobody does, raise it this month.",
+     "praise": "You asked what is allowed before any student’s work went in."
     },
     {
      "id": "faculty-4",
@@ -458,7 +483,8 @@
       }
      ],
      "why": "Students follow a rule they can look up. What was said in the first class is soon forgotten.",
-     "next": "Add a short AI rule to your outline: two things that are allowed and two that aren’t."
+     "next": "Add a short AI rule to your outline: two things that are allowed and two that aren’t.",
+     "praise": "Your students can look the rule up, so nobody has to guess."
     },
     {
      "id": "faculty-5",
@@ -486,7 +512,8 @@
       }
      ],
      "why": "AI can’t see your class. The mistakes your students usually make are what turn a general quiz into a useful one.",
-     "next": "Write down five mistakes your students often make and add them to your next request."
+     "next": "Write down five mistakes your students often make and add them to your next request.",
+     "praise": "You give AI what only a teacher knows: where students go wrong."
     },
     {
      "id": "faculty-6",
@@ -516,7 +543,8 @@
       }
      ],
      "why": "A request you keep and improve gives you steady quality. Starting again each time doesn’t.",
-     "next": "Save the request that worked best this month and improve it after each class."
+     "next": "Save the request that worked best this month and improve it after each class.",
+     "praise": "You keep what works and improve it, so quality doesn’t depend on the day."
     },
     {
      "id": "faculty-7",
@@ -544,7 +572,8 @@
       }
      ],
      "why": "One wrong answer key reaches a whole class at once. A question you solved yourself is one you can defend.",
-     "next": "Solve every AI question yourself for one quiz and note how many you had to drop."
+     "next": "Solve every AI question yourself for one quiz and note how many you had to drop.",
+     "praise": "You only use questions you have solved, so you can defend every answer."
     },
     {
      "id": "faculty-8",
@@ -574,7 +603,8 @@
       }
      ],
      "why": "AI writes smoothly, so one quick read rarely shows the mistake.",
-     "next": "Use the same three points every time: is it true, is it the right level, are the answers right?"
+     "next": "Use the same three points every time: is it true, is it the right level, are the answers right?",
+     "praise": "You go through facts, level and answers separately. One quick read would miss things."
     },
     {
      "id": "faculty-9",
@@ -602,7 +632,8 @@
       }
      ],
      "why": "If AI can do the task alone, the task no longer shows what a student understood.",
-     "next": "Take one assignment and add a question that asks students why they chose their answer."
+     "next": "Take one assignment and add a question that asks students why they chose their answer.",
+     "praise": "Your students have to explain their thinking, which AI can’t do for them."
     },
     {
      "id": "faculty-10",
@@ -630,7 +661,8 @@
       }
      ],
      "why": "One redesigned task tells you more than a warning, because you can see what students do with it.",
-     "next": "Redesign one task this term and compare the work with last term’s."
+     "next": "Redesign one task this term and compare the work with last term’s.",
+     "praise": "You changed a task and looked at what happened. You know if it worked."
     }
    ],
    "hint": "You teach or do research"
@@ -666,7 +698,8 @@
       }
      ],
      "why": "AI fills a gap with something that sounds right. Give it what you know, and keep the decision yourself.",
-     "next": "Pick one task this week where you would notice a mistake at once. Use AI only there."
+     "next": "Pick one task this week where you would notice a mistake at once. Use AI only there.",
+     "praise": "You give AI what you know and keep the thinking. That’s where it helps most."
     },
     {
      "id": "employee-2",
@@ -696,7 +729,8 @@
       }
      ],
      "why": "Fixing the mistake helps once. Knowing why it happened helps every time.",
-     "next": "Write down the next mistake AI makes and what was missing from your request."
+     "next": "Write down the next mistake AI makes and what was missing from your request.",
+     "praise": "You look for the reason behind a mistake, so the same one doesn’t come back."
     },
     {
      "id": "employee-3",
@@ -724,7 +758,8 @@
       }
      ],
      "why": "Deleting a chat doesn’t always delete the copy. An approved tool is the one your company has agreed to stand behind.",
-     "next": "Find the list of approved AI tools. If there isn’t one, ask your manager this week."
+     "next": "Find the list of approved AI tools. If there isn’t one, ask your manager this week.",
+     "praise": "You kept private details in a safe place, even with a deadline."
     },
     {
      "id": "employee-4",
@@ -752,7 +787,8 @@
       }
      ],
      "why": "Common sense is different for each person. A rule protects you when something goes wrong.",
-     "next": "Find out two things: which AI tools you may use, and what must never go into them."
+     "next": "Find out two things: which AI tools you may use, and what must never go into them.",
+     "praise": "You know the rules without looking them up, so you can move quickly and safely."
     },
     {
      "id": "employee-5",
@@ -780,7 +816,8 @@
       }
      ],
      "why": "AI knows nothing about your reader or your last version. That is why drafts sound general.",
-     "next": "Add one good past example to your next request and compare the two drafts."
+     "next": "Add one good past example to your next request and compare the two drafts.",
+     "praise": "You tell AI who will read it and what worked before. Your drafts start closer to done."
     },
     {
      "id": "employee-6",
@@ -810,7 +847,8 @@
       }
      ],
      "why": "The gain comes from repeating what works, not from using AI everywhere.",
-     "next": "Choose one task you do every week and use the same request for it for a month."
+     "next": "Choose one task you do every week and use the same request for it for a month.",
+     "praise": "You repeat what works. That’s how a trick becomes a skill."
     },
     {
      "id": "employee-7",
@@ -838,7 +876,8 @@
       }
      ],
      "why": "Good writing is what AI does best. Facts are where it slips, and where you would be asked questions.",
-     "next": "Before you send AI work, go through three things: names, numbers and claims."
+     "next": "Before you send AI work, go through three things: names, numbers and claims.",
+     "praise": "You look where AI slips: names, numbers and surprises."
     },
     {
      "id": "employee-8",
@@ -868,7 +907,8 @@
       }
      ],
      "why": "The mistake goes out under your name, not the tool’s.",
-     "next": "For one week, match every number in AI work to where it came from."
+     "next": "For one week, match every number in AI work to where it came from.",
+     "praise": "You trace facts back before you send them. People can rely on your work."
     },
     {
      "id": "employee-9",
@@ -896,7 +936,8 @@
       }
      ],
      "why": "A good result you can’t repeat is luck. Written down, it becomes a skill that others can see.",
-     "next": "Write your best AI task in five steps, so you can repeat it next week."
+     "next": "Write your best AI task in five steps, so you can repeat it next week.",
+     "praise": "You write down what worked, so you can do it again and others can learn it."
     },
     {
      "id": "employee-10",
@@ -924,7 +965,8 @@
       }
      ],
      "why": "“It’s faster” is easy to say. One task, before and after, is easy to believe.",
-     "next": "Time one task without AI and once with it. Note the mistakes in both."
+     "next": "Time one task without AI and once with it. Note the mistakes in both.",
+     "praise": "You can show a before and an after. That is hard to argue with."
     }
    ],
    "hint": "Your first few years of work"
@@ -960,7 +1002,8 @@
       }
      ],
      "why": "The question isn’t how hard the task is. It is what happens if the answer is wrong and nobody sees it.",
-     "next": "List three of your tasks where a wrong answer would be hard to notice. Keep AI out of those for now."
+     "next": "List three of your tasks where a wrong answer would be hard to notice. Keep AI out of those for now.",
+     "praise": "You judge a task by what a hidden mistake would cost. That’s the right test."
     },
     {
      "id": "senior-2",
@@ -990,7 +1033,8 @@
       }
      ],
      "why": "It was never trained on your company’s work. It can only use what you put in front of it.",
-     "next": "Collect the three documents you explain most often and give them to an approved AI tool."
+     "next": "Collect the three documents you explain most often and give them to an approved AI tool.",
+     "praise": "You give AI the right documents, so it answers about your company and not in general."
     },
     {
      "id": "senior-3",
@@ -1018,7 +1062,8 @@
       }
      ],
      "why": "The content is the secret, not only the names. Sharing less, in an approved place, keeps you safe.",
-     "next": "Before you share a file with AI, cut it down to the part you need."
+     "next": "Before you share a file with AI, cut it down to the part you need.",
+     "praise": "You share only what is needed, in the approved place."
     },
     {
      "id": "senior-4",
@@ -1048,7 +1093,8 @@
       }
      ],
      "why": "People rely on your judgement. They will trust it more when you can say where AI was used.",
-     "next": "Keep one line with each piece of work: where AI helped and who signed it off."
+     "next": "Keep one line with each piece of work: where AI helped and who signed it off.",
+     "praise": "You can say where AI was used and who signed it off. That’s why people can rely on it."
     },
     {
      "id": "senior-5",
@@ -1076,7 +1122,8 @@
       }
      ],
      "why": "Deciding in advance where AI helps, and where you stop and look, is what makes good work repeatable.",
-     "next": "Before your next important task, mark two points where AI helps and one where you stop and look."
+     "next": "Before your next important task, mark two points where AI helps and one where you stop and look.",
+     "praise": "You decide in advance where AI comes in, so the work doesn’t depend on luck."
     },
     {
      "id": "senior-6",
@@ -1104,7 +1151,8 @@
       }
      ],
      "why": "If it only works in your head, it stops when you are away.",
-     "next": "Write your best AI routine on one page this week."
+     "next": "Write your best AI routine on one page this week.",
+     "praise": "Your way of working is written down. A colleague could pick it up tomorrow."
     },
     {
      "id": "senior-7",
@@ -1132,7 +1180,8 @@
       }
      ],
      "why": "AI often gives back what the question suggests. Agreeing with you is not evidence.",
-     "next": "Take one AI result from this month and trace it back to the original data."
+     "next": "Take one AI result from this month and trace it back to the original data.",
+     "praise": "You go back to the data even when AI agrees with you."
     },
     {
      "id": "senior-8",
@@ -1160,7 +1209,8 @@
       }
      ],
      "why": "The mistakes that matter look right. Finding one means you are looking in the right place.",
-     "next": "Keep a short list of AI mistakes you catch. It shows you where to look next time."
+     "next": "Keep a short list of AI mistakes you catch. It shows you where to look next time.",
+     "praise": "You caught a mistake that looked right. That is the hardest kind to see."
     },
     {
      "id": "senior-9",
@@ -1188,7 +1238,8 @@
       }
      ],
      "why": "Four hours for you is small. The same method across a team is not.",
-     "next": "Hand your method to one colleague and watch where they get stuck."
+     "next": "Hand your method to one colleague and watch where they get stuck.",
+     "praise": "You test your method on someone else before you call it finished."
     },
     {
      "id": "senior-10",
@@ -1216,7 +1267,8 @@
       }
      ],
      "why": "A tip is forgotten. A method that works in someone else’s hands is worth keeping.",
-     "next": "Teach one colleague one task this month, from start to end."
+     "next": "Teach one colleague one task this month, from start to end.",
+     "praise": "Other people now work with a method you gave them. That’s real influence."
     }
    ],
    "hint": "An expert in your field"
@@ -1252,7 +1304,8 @@
       }
      ],
      "why": "Your team learns fastest where it can see a mistake at once and try again the next day.",
-     "next": "List five things your team does every week. Start AI on the one where a mistake shows quickly."
+     "next": "List five things your team does every week. Start AI on the one where a mistake shows quickly.",
+     "praise": "You start AI where your team can see a mistake and learn from it the same day."
     },
     {
      "id": "teamlead-2",
@@ -1281,7 +1334,8 @@
       }
      ],
      "why": "People who have seen AI fail know when to question it.",
-     "next": "Ask each person to bring one wrong AI answer to your next meeting."
+     "next": "Ask each person to bring one wrong AI answer to your next meeting.",
+     "praise": "Your team has talked about real mistakes, so people know when to question AI."
     },
     {
      "id": "teamlead-3",
@@ -1309,7 +1363,8 @@
       }
      ],
      "why": "The first hours matter most. If people are blamed, the next person will hide it.",
-     "next": "Decide now who your team calls when something private goes into an AI tool."
+     "next": "Decide now who your team calls when something private goes into an AI tool.",
+     "praise": "You act the same evening and find out the facts first."
     },
     {
      "id": "teamlead-4",
@@ -1338,7 +1393,8 @@
       }
      ],
      "why": "People follow rules they can picture. Examples from their own work answer the question before they ask.",
-     "next": "Write one page on what can and can’t go into AI tools, with examples from your team’s work."
+     "next": "Write one page on what can and can’t go into AI tools, with examples from your team’s work.",
+     "praise": "Everyone in your team would give the same answer, because it’s written down."
     },
     {
      "id": "teamlead-5",
@@ -1346,27 +1402,28 @@
      "stage": "Do the work",
      "skill": "daily",
      "side": "you",
-     "question": "Three people use AI for the same task, in three ways. What do you do?",
+     "question": "What did you last use AI for in your own work?",
      "answers": [
       {
        "points": 10,
-       "text": "Look at the three results and agree on one way"
+       "text": "A task I do often, and I corrected what it got wrong"
       },
       {
        "points": 5,
-       "text": "Ask the best one to show the others"
+       "text": "A first draft that I then rewrote almost completely myself"
       },
       {
        "points": 1,
-       "text": "Let each person use the way that suits them best for now"
+       "text": "A quick question or a short message"
       },
       {
        "points": 0,
-       "text": "Pick the fastest and make it the rule"
+       "text": "I leave AI to the people in my team"
       }
      ],
-     "why": "Until there is one agreed way, quality depends on who did the work that day.",
-     "next": "Put three people’s results for one task side by side and agree on the best way."
+     "why": "You judge your team’s AI work better when you have seen it go wrong in your own.",
+     "next": "Use AI on one of your own weekly tasks and show your team what you had to correct.",
+     "praise": "You use AI on your own work and know where it goes wrong. Your team can learn from that."
     },
     {
      "id": "teamlead-6",
@@ -1395,7 +1452,8 @@
       }
      ],
      "why": "Shared examples help. One agreed way is what makes the result the same each time.",
-     "next": "Choose one task and write the agreed way in five steps."
+     "next": "Choose one task and write the agreed way in five steps.",
+     "praise": "Your team has an agreed way for at least one task, so quality doesn’t depend on who did it."
     },
     {
      "id": "teamlead-7",
@@ -1423,7 +1481,8 @@
       }
      ],
      "why": "Every tool will be wrong sometimes. What was missing is a person whose job was to catch it.",
-     "next": "Name one person who goes through names, numbers and claims before AI work goes out."
+     "next": "Name one person who goes through names, numbers and claims before AI work goes out.",
+     "praise": "You fix how work is looked at, not only the one mistake."
     },
     {
      "id": "teamlead-8",
@@ -1452,7 +1511,8 @@
       }
      ],
      "why": "When everyone thinks someone else looked, nobody did.",
-     "next": "Agree on three things to look at before AI work goes out, and who does it."
+     "next": "Agree on three things to look at before AI work goes out, and who does it.",
+     "praise": "One person is responsible for the last look, so it really happens."
     },
     {
      "id": "teamlead-9",
@@ -1480,7 +1540,8 @@
       }
      ],
      "why": "The worry is usually about one or two tasks. Once you know which, you can plan something real.",
-     "next": "Ask each person which task they’d like AI to help with, and which one worries them."
+     "next": "Ask each person which task they’d like AI to help with, and which one worries them.",
+     "praise": "You start with the tasks that worry people. That gives you something real to plan."
     },
     {
      "id": "teamlead-10",
@@ -1509,7 +1570,8 @@
       }
      ],
      "why": "“It feels faster” is often wrong. One real task tells you where to go next.",
-     "next": "Write down the time and mistakes for one task today, so you can compare in 60 days."
+     "next": "Write down the time and mistakes for one task today, so you can compare in 60 days.",
+     "praise": "You can show time and quality for a real task, not only an impression."
     }
    ],
    "hint": "You lead a team"
@@ -1545,7 +1607,8 @@
       }
      ],
      "why": "A tool added on top of a slow process just adds a step. The delay is often between the steps.",
-     "next": "Follow one piece of work from start to end and mark every place where it waits."
+     "next": "Follow one piece of work from start to end and mark every place where it waits.",
+     "praise": "You look at how the work flows before you buy anything."
     },
     {
      "id": "depthead-2",
@@ -1574,7 +1637,8 @@
       }
      ],
      "why": "A tool chosen for a real problem gets used. The others become licences nobody opens.",
-     "next": "List the AI tools your department uses and write the problem each one solves."
+     "next": "List the AI tools your department uses and write the problem each one solves.",
+     "praise": "Your department chose a tool to solve a real problem, so there’s a reason to use it."
     },
     {
      "id": "depthead-3",
@@ -1602,7 +1666,8 @@
       }
      ],
      "why": "Cost can wait a week. Data that has already left can’t be called back.",
-     "next": "Ask each team which AI tools it uses and what data goes in."
+     "next": "Ask each team which AI tools it uses and what data goes in.",
+     "praise": "You ask about the data first, before cost or preference."
     },
     {
      "id": "depthead-4",
@@ -1631,7 +1696,8 @@
       }
      ],
      "why": "If nobody owns the question, people answer it themselves.",
-     "next": "Name one person who approves AI tools and tell everyone this week."
+     "next": "Name one person who approves AI tools and tell everyone this week.",
+     "praise": "People know exactly who to ask, so they don’t have to decide alone."
     },
     {
      "id": "depthead-5",
@@ -1639,27 +1705,28 @@
      "stage": "Do the work",
      "skill": "daily",
      "side": "you",
-     "question": "You can change one process with AI this quarter. Which one do you choose?",
+     "question": "What came of the last thing you did with AI yourself?",
      "answers": [
       {
        "points": 10,
-       "text": "A frequent one that already has good records"
+       "text": "I kept some of it and could say why I dropped the rest"
       },
       {
        "points": 5,
-       "text": "The one that costs the most"
+       "text": "It gave me a summary or an email that I sent as it was"
       },
       {
        "points": 1,
-       "text": "The one where the team is keenest"
+       "text": "I was only trying it out, to see what it could do for us"
       },
       {
        "points": 0,
-       "text": "The one our leadership is most likely to notice"
+       "text": "I haven’t used it. My teams do"
       }
      ],
-     "why": "Without records there is nothing to compare with, so you will never know if it helped.",
-     "next": "Choose one frequent process and write down today’s time, cost and errors."
+     "why": "You approve tools and results. Using AI yourself shows you which questions to ask about them.",
+     "next": "Do one of your own monthly tasks with AI and note what you had to correct.",
+     "praise": "You’ve used AI yourself and can say what you kept and why."
     },
     {
      "id": "depthead-6",
@@ -1688,7 +1755,8 @@
       }
      ],
      "why": "What you can show is what is really in use. Licences and trials are not the same thing.",
-     "next": "Ask each manager to show you one AI use, live, in ten minutes."
+     "next": "Ask each manager to show you one AI use, live, in ten minutes.",
+     "praise": "AI has changed a main process, and you could show it to a visitor today."
     },
     {
      "id": "depthead-7",
@@ -1716,7 +1784,8 @@
       }
      ],
      "why": "Faster work with more mistakes is not a saving.",
-     "next": "For every AI result you hear this month, ask for the errors before and after."
+     "next": "For every AI result you hear this month, ask for the errors before and after.",
+     "praise": "You ask about errors as well as speed."
     },
     {
      "id": "depthead-8",
@@ -1745,7 +1814,8 @@
       }
      ],
      "why": "You sign what you receive. You need to know which parts nobody has looked at.",
-     "next": "Ask for one line on every report: where AI was used and who went through it."
+     "next": "Ask for one line on every report: where AI was used and who went through it.",
+     "praise": "You’re told where AI was used and who went through it, so you know what you’re signing."
     },
     {
      "id": "depthead-9",
@@ -1773,7 +1843,8 @@
       }
      ],
      "why": "A real task gives people something to practise on, and gives you something to compare.",
-     "next": "Choose the team, the task and today’s numbers before you choose the training."
+     "next": "Choose the team, the task and today’s numbers before you choose the training.",
+     "praise": "You train people on a real task, which gives them something to practise and you something to compare."
     },
     {
      "id": "depthead-10",
@@ -1802,7 +1873,8 @@
       }
      ],
      "why": "People change how they work when they practise on their own work, not when they watch.",
-     "next": "Ask three people in different roles what they would use AI training for."
+     "next": "Ask three people in different roles what they would use AI training for.",
+     "praise": "People change how they work when they practise on it. Yours get the chance."
     }
    ],
    "hint": "You run a function"
@@ -1838,7 +1910,8 @@
       }
      ],
      "why": "When AI can write the essay, the essay no longer shows what the student can do.",
-     "next": "Take one programme and mark every assessment that AI could finish alone."
+     "next": "Take one programme and mark every assessment that AI could finish alone.",
+     "praise": "You start from what students must be able to do themselves."
     },
     {
      "id": "dean-2",
@@ -1867,7 +1940,8 @@
       }
      ],
      "why": "Faculty who have seen AI fail in their own subject can teach students to question it.",
-     "next": "Ask each department for one wrong AI answer from its own subject."
+     "next": "Ask each department for one wrong AI answer from its own subject.",
+     "praise": "Your faculty have looked at AI’s mistakes together, so they can teach from them."
     },
     {
      "id": "dean-3",
@@ -1895,7 +1969,8 @@
       }
      ],
      "why": "A wrong prediction can follow a student for years. The use can be good, but a person must own the decision.",
-     "next": "List every place where AI touches a decision about a student, and who makes it."
+     "next": "List every place where AI touches a decision about a student, and who makes it.",
+     "praise": "You make sure a person decides, and that students can object."
     },
     {
      "id": "dean-4",
@@ -1924,7 +1999,8 @@
       }
      ],
      "why": "Students take courses across departments. They should not have to guess the rule each time.",
-     "next": "Put the AI rules of three courses side by side and see where they disagree."
+     "next": "Put the AI rules of three courses side by side and see where they disagree.",
+     "praise": "Students hear the same principles in every course, with examples that fit it."
     },
     {
      "id": "dean-5",
@@ -1932,27 +2008,28 @@
      "stage": "Do the work",
      "skill": "daily",
      "side": "you",
-     "question": "Which faculty do you help with AI first?",
+     "question": "What did you last do with AI in your own academic work?",
      "answers": [
       {
        "points": 10,
-       "text": "One department, working on its own courses"
+       "text": "Gave it one of our assignments and marked its answer"
       },
       {
        "points": 5,
-       "text": "The keenest person in each department"
+       "text": "Drafted a document and then edited it"
       },
       {
        "points": 1,
-       "text": "Everyone, in one large lecture"
+       "text": "Watched someone show what it can do in a classroom like ours"
       },
       {
        "points": 0,
-       "text": "The technical departments, since they know the tools"
+       "text": "I haven’t used it myself yet"
       }
      ],
-     "why": "People change how they teach when they work on their own material. One department is small enough to learn from.",
-     "next": "Choose one department and one course each person will rework."
+     "why": "A fair rule for AI starts with seeing what it does with your own assignments.",
+     "next": "Give AI one assignment from your department and mark what comes back.",
+     "praise": "You’ve seen what AI does with your own assignments. That makes your rules fair."
     },
     {
      "id": "dean-6",
@@ -1981,7 +2058,8 @@
       }
      ],
      "why": "When each person works it out alone, students get a different standard in every course.",
-     "next": "Send faculty three questions: do you use AI, for what, and where do you need help?"
+     "next": "Send faculty three questions: do you use AI, for what, and where do you need help?",
+     "praise": "Several courses use AI in a way your faculty agreed on."
     },
     {
      "id": "dean-7",
@@ -2009,7 +2087,8 @@
       }
      ],
      "why": "Higher marks can mean better learning, or a task that AI now does.",
-     "next": "Ask one teacher to give the course assignment to AI and mark the result."
+     "next": "Ask one teacher to give the course assignment to AI and mark the result.",
+     "praise": "You ask what the marks really show before you celebrate them."
     },
     {
      "id": "dean-8",
@@ -2038,7 +2117,8 @@
       }
      ],
      "why": "A wrong fact reaches a whole class before anyone sees it.",
-     "next": "Agree on one short list for AI material: facts, level, sources."
+     "next": "Agree on one short list for AI material: facts, level, sources.",
+     "praise": "Your faculty go through the same list before AI material reaches a student."
     },
     {
      "id": "dean-9",
@@ -2066,7 +2146,8 @@
       }
      ],
      "why": "People can enjoy a session and change nothing. What you want to see is different teaching.",
-     "next": "Before any training, keep one lesson plan from each person to compare with later."
+     "next": "Before any training, keep one lesson plan from each person to compare with later.",
+     "praise": "You’ll look at real lessons, not only at who attended."
     },
     {
      "id": "dean-10",
@@ -2095,7 +2176,8 @@
       }
      ],
      "why": "What is assessed is what gets taught.",
-     "next": "Choose one programme and add one learning outcome on using AI well."
+     "next": "Choose one programme and add one learning outcome on using AI well.",
+     "praise": "AI is part of what students are assessed on, so it will be taught."
     }
    ],
    "hint": "You lead faculty"
@@ -2103,7 +2185,7 @@
   "institution": {
    "name": "Head of institution",
    "group": "leader",
-   "scene": "Your governing board has asked for a plan on AI.",
+   "scene": null,
    "questions": [
     {
      "id": "institution-1",
@@ -2131,7 +2213,8 @@
       }
      ],
      "why": "Tools and training follow from the graduate you want. A plan that starts with tools ends with tools.",
-     "next": "Write one sentence: what should every graduate be able to do with AI?"
+     "next": "Write one sentence: what should every graduate be able to do with AI?",
+     "praise": "Your plan starts with the student, so tools and training have a purpose."
     },
     {
      "id": "institution-2",
@@ -2160,7 +2243,8 @@
       }
      ],
      "why": "Leaders who have used AI ask better questions before they buy it.",
-     "next": "Ask each dean to use AI on one real task and tell you where it failed."
+     "next": "Ask each dean to use AI on one real task and tell you where it failed.",
+     "praise": "Your deans have tried AI on their own work, so they know what to ask."
     },
     {
      "id": "institution-3",
@@ -2188,7 +2272,8 @@
       }
      ],
      "why": "Stopping the harm comes first. After that, the real problem is that nobody had to ask.",
-     "next": "Ask every department which AI tools it uses and where the data is kept."
+     "next": "Ask every department which AI tools it uses and where the data is kept.",
+     "praise": "You stop the risk first and then find out what happened."
     },
     {
      "id": "institution-4",
@@ -2217,7 +2302,8 @@
       }
      ],
      "why": "Shared by everyone often means owned by nobody.",
-     "next": "Name one person who is responsible for AI, and a date for the first report."
+     "next": "Name one person who is responsible for AI, and a date for the first report.",
+     "praise": "One person answers for AI and has a date to report back."
     },
     {
      "id": "institution-5",
@@ -2225,27 +2311,28 @@
      "stage": "Do the work",
      "skill": "daily",
      "side": "you",
-     "question": "Half your leadership team wants to move fast. Half wants to wait. What do you do?",
+     "question": "What did you last do with AI yourself?",
      "answers": [
       {
        "points": 10,
-       "text": "Pick one real problem and try AI on it together"
+       "text": "Worked on a real paper and corrected its mistakes"
       },
       {
        "points": 5,
-       "text": "Let the keen half start and report back"
+       "text": "Asked it to shorten something long that I had to read"
       },
       {
        "points": 1,
-       "text": "Ask for a full strategy before anyone starts anything"
+       "text": "Saw a demonstration that somebody had prepared for me"
       },
       {
        "points": 0,
-       "text": "Wait until everyone agrees"
+       "text": "Nothing yet"
       }
      ],
-     "why": "A small shared trial replaces opinions with evidence, and brings the doubters along.",
-     "next": "Choose one problem that both halves care about and give it eight weeks."
+     "why": "A demonstration shows AI at its best. Your own work shows you where it fails.",
+     "next": "Use AI on one paper you know well and mark everything it gets wrong.",
+     "praise": "You’ve worked with AI on a real paper and seen its mistakes yourself."
     },
     {
      "id": "institution-6",
@@ -2274,7 +2361,8 @@
       }
      ],
      "why": "If you can describe what changed, it is real. If you can only name a tool, it may not be.",
-     "next": "Ask each dean for one example of work that now runs differently."
+     "next": "Ask each dean for one example of work that now runs differently.",
+     "praise": "You can name the work that has changed, in more than one department."
     },
     {
      "id": "institution-7",
@@ -2302,7 +2390,8 @@
       }
      ],
      "why": "Faster work with more mistakes is not a saving.",
-     "next": "Ask for the errors before and after for one AI use in your offices."
+     "next": "Ask for the errors before and after for one AI use in your offices.",
+     "praise": "You ask about mistakes before you accept a saving."
     },
     {
      "id": "institution-8",
@@ -2331,7 +2420,8 @@
       }
      ],
      "why": "The board will hold you responsible for the numbers, not the tool.",
-     "next": "Ask for one line on every board paper: where AI was used and who went through it."
+     "next": "Ask for one line on every board paper: where AI was used and who went through it.",
+     "praise": "Your reports say where AI was used and who went through it."
     },
     {
      "id": "institution-9",
@@ -2359,7 +2449,8 @@
       }
      ],
      "why": "A talk is soon forgotten. A partner who helps update your courses keeps them current.",
-     "next": "List the three courses that industry would find most out of date."
+     "next": "List the three courses that industry would find most out of date.",
+     "praise": "You ask industry for something that keeps your courses current every year."
     },
     {
      "id": "institution-10",
@@ -2388,7 +2479,8 @@
       }
      ],
      "why": "A goal with no owner is a wish. The review date is what makes it real.",
-     "next": "Take one AI goal, with a named owner, to your next leadership meeting."
+     "next": "Take one AI goal, with a named owner, to your next leadership meeting.",
+     "praise": "A plan with owners and a date is one that gets done. Yours has both."
     }
    ],
    "hint": "Chancellor, principal, director or trustee"
@@ -2396,7 +2488,7 @@
   "founder": {
    "name": "Founder or business owner",
    "group": "leader",
-   "scene": "Your week is full, and {work} still has to go out.",
+   "scene": null,
    "questions": [
     {
      "id": "founder-1",
@@ -2424,7 +2516,8 @@
       }
      ],
      "why": "A small gain every week beats one big experiment. You will also notice mistakes in work you know well.",
-     "next": "List what your business writes every week. Give AI the first draft of one."
+     "next": "List what your business writes every week. Give AI the first draft of one.",
+     "praise": "You give AI work you do every week, so the time comes back every week."
     },
     {
      "id": "founder-2",
@@ -2453,7 +2546,8 @@
       }
      ],
      "why": "In a small business, one wrong message can cost you a customer.",
-     "next": "Write down three things your team should never leave to AI."
+     "next": "Write down three things your team should never leave to AI.",
+     "praise": "Your team knows what never goes to AI, because you agreed on it together."
     },
     {
      "id": "founder-3",
@@ -2481,7 +2575,8 @@
       }
      ],
      "why": "That list is one of the most valuable things you own. Know where it goes before it leaves.",
-     "next": "Read the data page of the AI tool you use most. Look for storage and training."
+     "next": "Read the data page of the AI tool you use most. Look for storage and training.",
+     "praise": "You ask where your data goes before you hand it over."
     },
     {
      "id": "founder-4",
@@ -2510,7 +2605,8 @@
       }
      ],
      "why": "A page of examples works when you aren’t in the room.",
-     "next": "Write one page: what we use AI for, what never goes in, and who to ask."
+     "next": "Write one page: what we use AI for, what never goes in, and who to ask.",
+     "praise": "Your rule fits on one page, so it works when you aren’t in the room."
     },
     {
      "id": "founder-5",
@@ -2518,27 +2614,28 @@
      "stage": "Do the work",
      "skill": "daily",
      "side": "you",
-     "question": "You have two free hours for AI this week. How do you spend them?",
+     "question": "What did AI last do for you, yourself?",
      "answers": [
       {
        "points": 10,
-       "text": "On our slowest weekly task"
+       "text": "Part of a weekly job, and I fixed what it got wrong"
       },
       {
        "points": 5,
-       "text": "On watching how another founder uses it"
+       "text": "One draft that I needed that day"
       },
       {
        "points": 1,
-       "text": "On trying three new tools"
+       "text": "Answered a few questions when I was stuck on something new"
       },
       {
        "points": 0,
-       "text": "On a chatbot for our website"
+       "text": "Nothing. Someone in my team handles that"
       }
      ],
-     "why": "Your slowest weekly task gives the time back every week. A new tool gives you something else to learn.",
-     "next": "Time your slowest weekly task, then try AI on one step of it."
+     "why": "In a small business, people work the way you do. A weekly job also gives the time back every week.",
+     "next": "Time your slowest weekly task, then try AI on one step of it.",
+     "praise": "You use AI yourself, on work that repeats, and you correct it."
     },
     {
      "id": "founder-6",
@@ -2567,7 +2664,8 @@
       }
      ],
      "why": "If it only helps you, it stops when you are busy.",
-     "next": "Choose one weekly job and agree which step AI does."
+     "next": "Choose one weekly job and agree which step AI does.",
+     "praise": "AI does a set part of a weekly job, so the gain doesn’t depend on you."
     },
     {
      "id": "founder-7",
@@ -2595,7 +2693,8 @@
       }
      ],
      "why": "AI makes promises easily. You are the one who has to keep them.",
-     "next": "Before anything goes out, read the numbers and the promises once more."
+     "next": "Before anything goes out, read the numbers and the promises once more.",
+     "praise": "You look at the price, the dates and the promises first. Those are what you’d have to keep."
     },
     {
      "id": "founder-8",
@@ -2624,7 +2723,8 @@
       }
      ],
      "why": "You can’t read every message. A short list and one owner can.",
-     "next": "Agree on three points to look at, one owner and a weekly look at five messages."
+     "next": "Agree on three points to look at, one owner and a weekly look at five messages.",
+     "praise": "Someone signs off AI work before it goes out, so you don’t have to read everything."
     },
     {
      "id": "founder-9",
@@ -2652,7 +2752,8 @@
       }
      ],
      "why": "What works for another company may not work for yours. One real job shows you.",
-     "next": "Before you pay for a tool, do one real job with it and without it."
+     "next": "Before you pay for a tool, do one real job with it and without it.",
+     "praise": "You compare on a real job before you spend money."
     },
     {
      "id": "founder-10",
@@ -2680,7 +2781,8 @@
       }
      ],
      "why": "“Use it more” doesn’t happen in a busy week. A person and a date do.",
-     "next": "Choose one job, one person and one target for the next 30 days."
+     "next": "Choose one job, one person and one target for the next 30 days.",
+     "praise": "You’ve chosen the jobs, the people and the targets. That’s a plan your team can follow."
     }
    ],
    "hint": "Startup, SME or agency"
@@ -2716,7 +2818,8 @@
       }
      ],
      "why": "Companies see results where work itself changes, and that happens in a few places at a time.",
-     "next": "Choose two areas of work where a gain would matter to the board."
+     "next": "Choose two areas of work where a gain would matter to the board.",
+     "praise": "You promise gains in a few places, where you can show them."
     },
     {
      "id": "ceo-2",
@@ -2745,7 +2848,8 @@
       }
      ],
      "why": "People follow what leaders do. A presentation doesn’t show anyone how to work differently.",
-     "next": "Ask each leader to bring one thing they did with AI to your next meeting."
+     "next": "Ask each leader to bring one thing they did with AI to your next meeting.",
+     "praise": "Your leaders use AI on real decisions, so they know what they’re asking of others."
     },
     {
      "id": "ceo-3",
@@ -2773,7 +2877,8 @@
       }
      ],
      "why": "It will be wrong at some point. What matters is what happens next.",
-     "next": "For every AI tool you use, name the person who steps in when it is wrong."
+     "next": "For every AI tool you use, name the person who steps in when it is wrong.",
+     "praise": "You ask what goes wrong and who steps in, before anything reaches a customer."
     },
     {
      "id": "ceo-4",
@@ -2802,7 +2907,8 @@
       }
      ],
      "why": "If it takes you a minute to think of the name, it will take the company a day.",
-     "next": "Name one leader who is responsible for AI risk and ask for a short report each quarter."
+     "next": "Name one leader who is responsible for AI risk and ask for a short report each quarter.",
+     "praise": "You know who to call, and that person already reports to you on AI."
     },
     {
      "id": "ceo-5",
@@ -2810,27 +2916,28 @@
      "stage": "Do the work",
      "skill": "daily",
      "side": "you",
-     "question": "Your leadership team talks about AI but doesn’t use it. What do you do first?",
+     "question": "What did you last use AI for in your own work?",
      "answers": [
       {
        "points": 10,
-       "text": "Use it on my own work and show what went wrong"
+       "text": "Preparing a decision, and I questioned what it said"
       },
       {
        "points": 5,
-       "text": "Ask each leader to pick one task"
+       "text": "Shortening a long report before I went into a meeting"
       },
       {
        "points": 1,
-       "text": "Bring in a speaker"
+       "text": "Trying it out, to see what everyone is talking about"
       },
       {
        "points": 0,
-       "text": "Appoint a head of AI"
+       "text": "I haven’t. My team uses it for me"
       }
      ],
-     "why": "When you show what went wrong, others feel free to try.",
-     "next": "Use AI on one of your own tasks this week and tell your team where it failed."
+     "why": "When you have seen AI go wrong yourself, you ask better questions and others feel free to try.",
+     "next": "Use AI on one of your own tasks this week and tell your team where it failed.",
+     "praise": "You use AI on your own decisions and question what it says."
     },
     {
      "id": "ceo-6",
@@ -2859,7 +2966,8 @@
       }
      ],
      "why": "A trial that never becomes daily work changes nothing.",
-     "next": "Ask for one team where AI is part of the daily work. Go and see it."
+     "next": "Ask for one team where AI is part of the daily work. Go and see it.",
+     "praise": "AI is part of daily work in a main team, not only in trials."
     },
     {
      "id": "ceo-7",
@@ -2887,7 +2995,8 @@
       }
      ],
      "why": "Use is not value. The number that matters is what changed because of it.",
-     "next": "Replace one AI usage number in your reports with one on time, quality or cost."
+     "next": "Replace one AI usage number in your reports with one on time, quality or cost.",
+     "praise": "You ask what got better, not how much AI was used."
     },
     {
      "id": "ceo-8",
@@ -2916,7 +3025,8 @@
       }
      ],
      "why": "You will be asked to explain the decision. You need to know what it rests on.",
-     "next": "Ask for one line on every forecast: what AI did, what it assumes and who signed it off."
+     "next": "Ask for one line on every forecast: what AI did, what it assumes and who signed it off.",
+     "praise": "Your papers say what AI did and what it assumed, so you can explain your decision."
     },
     {
      "id": "ceo-9",
@@ -2944,7 +3054,8 @@
       }
      ],
      "why": "Unclear projects use up money and attention. A deadline makes each one prove itself or stop.",
-     "next": "List your AI projects and give each one a word: grow, prove or stop."
+     "next": "List your AI projects and give each one a word: grow, prove or stop.",
+     "praise": "You grow what works, stop what doesn’t and give the rest a deadline."
     },
     {
      "id": "ceo-10",
@@ -2973,7 +3084,8 @@
       }
      ],
      "why": "A finance team and a sales team need different practice. One session rarely changes how people work.",
-     "next": "Ask two departments what they would do differently after a good AI training."
+     "next": "Ask two departments what they would do differently after a good AI training.",
+     "praise": "Training changes how people work when it fits their job. Yours does."
     }
    ],
    "hint": "C-suite, site head or board"

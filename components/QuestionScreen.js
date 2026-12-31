@@ -15,11 +15,11 @@ export default function QuestionScreen({ role, n, all, q, order, picked, filled,
     tap.current = false; if (last) return;
     clearTimeout(timer.current); timer.current = setTimeout(() => nextRef.current(), 420);
   };
-  /* keys 1 to 4 choose an answer, Enter goes on */
+  /* number keys choose an answer, Enter goes on */
   useEffect(() => {
     const key = (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      const i = "1234".indexOf(e.key);
+      const i = "12345".slice(0, order.length).indexOf(e.key);
       if (e.key.length === 1 && i >= 0) { const el = document.getElementById(`a-${i}`); el?.focus(); onAnswer(q.id, order[i]); }
       else if (e.key === "Enter" && !e.repeat && done && !["BUTTON", "A", "INPUT"].includes(document.activeElement?.tagName)) { e.preventDefault(); nextRef.current(); }
     };
