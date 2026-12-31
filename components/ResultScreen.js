@@ -1,7 +1,7 @@
 /* The result. Every line about the person comes from an answer they gave (lib/engine.js) */
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, Download, RotateCcw, Share2 } from "lucide-react";
-import { CAL, COURSES, tone } from "../lib/site";
+import { CAL, COURSES, FIX, WELL, tone } from "../lib/site";
 import { LABEL, LEVELS } from "../lib/engine";
 import { download, message, share } from "../lib/send";
 import Bloom, { Petal } from "./Bloom";
@@ -12,8 +12,8 @@ const FORMAT_LIST = ["Masterclass", "Boot camp", "Capability sprint", "Short cou
 /* Two speech bubbles: what they said, and what good looks like. Italic is kept for their own words */
 function Tell({ q, fix }) {
   return (
-    <div className={`tell${fix ? " fix" : ""}`} style={tone(q.skill)}>
-      <Petal skill={q.skill} className="edge" />
+    <div className={`tell${fix ? " fix" : ""}`} style={tone(fix ? FIX : WELL)}>
+      <Petal skill={fix ? FIX : WELL} className="edge" />
       <h2>{q.head}</h2>
       <p className="ask">{q.question}</p>
       <div className="talk">
@@ -39,7 +39,6 @@ export default function ResultScreen({ d, r, role, onStep, onAgain }) {
   const Call = ({ kind = "w" }) => <a className={`btn ${kind}`} href={CAL} target="_blank" rel="noopener noreferrer" onClick={() => onStep("booked")}>Book a call<ArrowUpRight size={18} aria-hidden="true" /></a>;
   const steps = [["This week", r.week], ["This month", r.month], ["In 60 days", "Answer the questions again and see what moved. Your report has the link."]].filter((s) => s[1]);
 
-  const main = r.fix?.skill ?? r.well?.skill ?? "growth";
   return (
     <div className="screen result">
       <section className={`hero${r.leader ? " lead-r" : ""}`} aria-labelledby="r-h"><div className="hero-in">
@@ -58,17 +57,17 @@ export default function ResultScreen({ d, r, role, onStep, onAgain }) {
 
       <section className={`two${r.well && r.fix ? "" : " single"}`}>
         {r.well && <Tell q={r.well} />}
-        {r.fix ? <Tell q={r.fix} fix /> : <div className="tell" style={tone(main)}><h2>Where to go next</h2><p className="why">Teach one person how you do it.</p></div>}
+        {r.fix ? <Tell q={r.fix} fix /> : <div className="tell" style={tone(FIX)}><h2>Where to go next</h2><p className="why">Teach one person how you do it.</p></div>}
       </section>
 
       <section className="around">
         <div className="big"><h2>The people around you</h2><p>{r.around}</p></div>
-        {r.possible && <div className="can" style={tone(main)}><h2>What becomes possible</h2><p>{r.possible}</p></div>}
+        {r.possible && <div className="can" style={tone(FIX)}><h2>What becomes possible</h2><p>{r.possible}</p></div>}
       </section>
 
       <section id="plan">
         <h2 className="h">Your next steps</h2>
-        <ol className={`steps n${steps.length}`}>{steps.map(([when, what], i) => <li key={when}>{i === steps.length - 1 ? <Bloom className="full" values={{ knowledge: 1, safe: 1, daily: 1, checking: 1, growth: 1 }} /> : <Petal skill={i ? r.then?.skill ?? main : main} v={i ? 0.8 : 0.5} />}<h3>{when}</h3><p>{what}</p></li>)}</ol>
+        <ol className={`steps n${steps.length}`}>{steps.map(([when, what], i) => <li key={when}>{i === steps.length - 1 ? <Bloom className="full" values={{ knowledge: 1, safe: 1, daily: 1, checking: 1, growth: 1 }} /> : <Petal skill={FIX} v={i ? 0.8 : 0.5} />}<h3>{when}</h3><p>{what}</p></li>)}</ol>
       </section>
 
       <section>
