@@ -1,0 +1,30 @@
+# AI fluency test
+
+Live: https://massivue-assessment.vercel.app. Deployed from the branch `assessment-live`, which is a copy of this folder.
+
+| Part | File |
+|---|---|
+| Questions, words by industry and field, levels | `lib/questions.json` |
+| Scoring and every rule for the result | `lib/engine.js` (check with `npm run check`) |
+| Job title to role | `lib/titles.js` |
+| Links, colours, where the email form sits (`FORM`) | `lib/site.js` |
+| Screens | `components/` |
+| PDF report | `lib/server/report.js` |
+| Saving, private links, 60-day repeat | `app/api/`, `lib/server/store.js` |
+| Make outreach links | `scripts/make-links.mjs` |
+| The questions used before 31 Dec 2026, not in use | `archive/questions-v4.json` |
+
+| Link | What it does |
+|---|---|
+| `/?s=email`, `onepager`, `deck`, `website` | Records where people came from |
+| `/?role=ceo` | Skips the role question |
+| `/?c=code` | Private outreach link: name and work known, no form |
+| `/?again=run` | The five-question repeat, linked in each PDF |
+
+| Setting in Vercel | Needed for |
+|---|---|
+| Private Blob store, connected to the project | Saving tests and leads, private links, the 60-day repeat |
+| `HUBSPOT_FORM_ID` | Copying each lead to HubSpot. Form fields: email, firstname, lastname, jobtitle, message. No CAPTCHA |
+
+Not built yet: sending the report by email, follow-up emails, the team test.
+Rule: every sentence about a person comes from an answer they gave.
