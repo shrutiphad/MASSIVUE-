@@ -1,5 +1,6 @@
 import { Inter, Fraunces } from "next/font/google";
 import { ACADEMY, BASE, PRIVACY, STORE } from "../lib/site";
+import "./base.css";
 import "./test.css";
 import "./result.css";
 
@@ -15,7 +16,7 @@ export const metadata = {
   twitter: { card: "summary_large_image" },
   robots: { index: false, follow: false },
 };
-export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#F4F1EA" };
+export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#12304D" };
 
 /* A refresh or a special link opens another screen: keep the first one hidden until we know which */
 const wait = `try{if(sessionStorage.getItem("${STORE}")||/[?&](role|c|again)=/.test(location.search))document.documentElement.classList.add("wait")}catch(e){}`;
@@ -28,7 +29,7 @@ export default function Layout({ children }) {
         <header className="top">
           <div className="wrap">
             <a className="logo" href={ACADEMY} aria-label="MASSIVUE Academy">
-              <img src={`${BASE}/logo_black.png`} alt="" width="117" height="38" /><span>ACADEMY</span>
+              <img className="dark" src={`${BASE}/logo_black.png`} alt="" width="117" height="38" /><img className="light" src={`${BASE}/logo_white.png`} alt="" width="117" height="38" /><span>ACADEMY</span>
             </a>
           </div>
         </header>
