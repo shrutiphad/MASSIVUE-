@@ -84,8 +84,9 @@ export async function makeReport({ role, ctx, result: r, name, site, again, date
   if (!r.fix) { y = put("Where to go next", { f: X, s: 16, c: INK, lh: 1.25 }); y = put("Teach one person how you do it.", { s: 12 }) - 16; }
 
   /* five skills as five petals */
+  if (r.leader) put(`This is one person’s view. Ask your ${["teamlead", "founder"].includes(role) ? "team" : role === "dean" ? r.unit : "people"} to take the test for the full picture.`, { x: M + 146, top: y - 5, s: 9, w: CW - 146, c: MUT });
   y = put("Your five skills", { f: X, s: 16, c: INK, lh: 1.25 }) - 6;
-  const sw = CW / 5, big = 60;
+  const sw = CW / 5, big = r.leader ? 48 : 60;
   r.skills.forEach((s, i) => {
     const x = M + i * sw, two = r.leader, l = two ? 46 : big, mid = two ? [x + 21, x + 21 + 43] : [x + 30];
     mid.forEach((m, k) => { leaf(m, y - big, l, GREY); leaf(m, y - big, l * Math.max(0.12, k ? s.t : s.v), hex(COLOR[s.key]), 0, k ? 0.55 : 1); });
@@ -93,7 +94,6 @@ export async function makeReport({ role, ctx, result: r, name, site, again, date
     if (two) { z = put(`You: ${LABEL[s.you]}`, { x, top: z - 2, s: 8.5, w: sw - 4, lh: 1.35 }); put(`Your ${r.unit}: ${LABEL[s.team]}`, { x, top: z, s: 8.5, w: sw - 6, lh: 1.3 }); } else put(LABEL[s.you], { x, top: z - 2, s: 9.5, w: sw - 4 });
   });
   y -= big + (r.leader ? 56 : 34); seen.one = y;
-  if (r.leader) put(`This is one person’s view. Ask your ${["teamlead", "founder"].includes(role) ? "team" : role === "dean" ? r.unit : "people"} to take the test for the full picture.`, { top: 36, s: 9, c: MUT });
 
   /* ---------- page 2: what to do ---------- */
   p = doc.addPage([W, H]);

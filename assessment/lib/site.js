@@ -12,8 +12,8 @@ export const FORM = "after";
 export const SOURCES = ["website", "email", "onepager", "deck", "share"];
 
 /* one colour and one short name for each skill */
-export const COLOR = { knowledge: "#8DB8DD", safe: "#5FBF8A", daily: "#3E8CC7", checking: "#E3A94A", growth: "#E8805F" };
+export const COLOR = { knowledge: "#9A7FE8", safe: "#4FBF95", daily: "#4A9FE3", checking: "#F4B740", growth: "#F0709F" };
 /* the pale version, used behind text: dark ink on it is always easy to read */
-export const TINT = { knowledge: "#DCEAF7", safe: "#D8F1E3", daily: "#C6DEF2", checking: "#FCEACA", growth: "#FCDDD3" };
+export const TINT = { knowledge: "#E8E1FB", safe: "#D6F2E6", daily: "#D8EAFA", checking: "#FDECC6", growth: "#FCDFEA" };
 export const tone = (skill) => ({ "--c": COLOR[skill], "--t": TINT[skill] });
 export const SHORT = { knowledge: "Knowledge", safe: "Safety", daily: "Daily use", checking: "Checking", growth: "Growth" };
