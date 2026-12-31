@@ -24,7 +24,7 @@ function Art({ slug, area }) {
 }
 
 function Said({ said }) {
-  return said && <figure className="said"><figcaption>{said.q}</figcaption><blockquote>You said: “{said.a}”</blockquote></figure>;
+  return said && <figure className="said"><figcaption>{said.q}</figcaption><blockquote>You said: “{said.a}”</blockquote>{said.why && <p><b>{said.best ? "Why that works:" : "Why it matters:"}</b> {said.why}</p>}</figure>;
 }
 
 export default function ResultScreen({ result: r, role, name, questions, answers, picked, onAgain }) {
@@ -48,7 +48,7 @@ export default function ResultScreen({ result: r, role, name, questions, answers
     <div className="screen result">
       <section className="hero" aria-labelledby="r-h"><div className="hero-in">
         <h1 id="r-h" tabIndex={-1} data-focus>{first}, you&apos;re <span className="soft">{p.type.name}.</span></h1>
-        <Bloom className="hero-b" names grow values={Object.fromEntries(r.areas.map((a) => [a.key, a.score / a.max]))} label={r.areas.map((a) => `${a.name}: ${WORD[a.band]}`).join(", ")} />
+        <Bloom className="hero-b" names grow values={Object.fromEntries(r.areas.map((a) => [a.key, Math.max(0.12, a.score / a.max)]))} label={r.areas.map((a) => `${a.name}: ${WORD[a.band]}`).join(", ")} />
         <div className="hero-t">
           <p className="hero-l">{p.type.line} {p.spot}</p>
           <div className="meterbox">
@@ -76,7 +76,7 @@ export default function ResultScreen({ result: r, role, name, questions, answers
           <ul>
             {r.areas.map((a) => (
               <li key={a.key}><button type="button" aria-pressed={shown.key === a.key} onClick={() => setOpen(a.key)}>
-                <span>{a.name}</span><em>{WORD[a.band]}</em><i style={{ "--v": a.score / a.max, "--c": COLOR[a.key] }} />
+                <span>{a.name}</span><em>{WORD[a.band]}</em><i style={{ "--v": Math.max(0.12, a.score / a.max), "--c": COLOR[a.key] }} />
               </button></li>
             ))}
           </ul>
@@ -91,7 +91,7 @@ export default function ResultScreen({ result: r, role, name, questions, answers
             const on = open === a.key;
             return (
               <li key={a.key}>
-                <h3><button type="button" aria-expanded={on} aria-controls={`p-${a.key}`} onClick={() => setOpen(on ? null : a.key)}><span>{a.name}</span><em>{WORD[a.band]}</em><ChevronDown size={20} aria-hidden="true" /><i style={{ "--v": a.score / a.max, "--c": COLOR[a.key] }} /></button></h3>
+                <h3><button type="button" aria-expanded={on} aria-controls={`p-${a.key}`} onClick={() => setOpen(on ? null : a.key)}><span>{a.name}</span><em>{WORD[a.band]}</em><ChevronDown size={20} aria-hidden="true" /><i style={{ "--v": Math.max(0.12, a.score / a.max), "--c": COLOR[a.key] }} /></button></h3>
                 <div id={`p-${a.key}`} hidden={!on}><p>{a.meaning}</p><div className="try" style={{ "--c": COLOR[a.key] }}><b>Try this</b><p>{a.next}</p></div></div>
               </li>
             );
@@ -135,17 +135,22 @@ export default function ResultScreen({ result: r, role, name, questions, answers
       <motion.section className="end" {...rise}>
         {organisation ? (
           <><h2>How would <span className="soft">your team</span> do?</h2><p>Send them this test, then talk to us about training for the gaps you find.</p>
-            <div><a className="btn w" href={`${CAL}fluency-test`} target="_blank" rel="noopener noreferrer">Book a call<ArrowRight size={18} aria-hidden="true" /></a><button type="button" className="btn g" onClick={copy}><Link2 size={18} aria-hidden="true" />Copy the test link</button></div></>
+            <div><a className="btn w" href={CAL} target="_blank" rel="noopener noreferrer">Book a call<ArrowRight size={18} aria-hidden="true" /></a><button type="button" className="btn g" onClick={copy}><Link2 size={18} aria-hidden="true" />Copy the test link</button></div></>
         ) : (
           <><h2>Ready to <span className="soft">move up?</span></h2><p>All 32 courses are short. Pick one and start this week, or see how a friend does on this test.</p>
             <div><a className="btn w" href={COURSES}>See all 32 courses<ArrowRight size={18} aria-hidden="true" /></a><button type="button" className="btn g" onClick={copy}><Link2 size={18} aria-hidden="true" />Copy the test link</button></div></>
         )}
       </motion.section>
 
+      <details className="how">
+        <summary>How we scored this<ChevronDown size={20} aria-hidden="true" /></summary>
+        <p>We asked you 10 questions, two for each skill. Most put you in a situation that people in your role really face. The others asked what you have actually done.</p>
+        <p>The strongest answer to a question earns 10 points, a good one earns 5, and a weak one earns 1 or 0. Your 10 answers add up to a score out of 100.</p>
+        <p>This is a short check of how you use AI today. It is not an exam or a certificate, and your score will move as your habits do.</p>
+      </details>
       <div className="small">
         <button type="button" onClick={() => window.print()}><Printer size={18} aria-hidden="true" />Save as PDF</button>
         <button type="button" onClick={onAgain}><RotateCcw size={18} aria-hidden="true" />Take the test again</button>
-        <p>Your score comes from 10 answers, each worth 1 to 4 points, shown out of 100.</p>
       </div>
       <p className={`toast${note ? " on" : ""}`} role="status">{note}</p>
     </div>

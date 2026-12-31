@@ -54,7 +54,8 @@
        "t": "It predicts likely words, so it can sound right and still be wrong",
        "s": 4
       }
-     ]
+     ],
+     "why": "It builds each answer word by word from patterns. Nothing in that step checks whether it is true."
     },
     {
      "id": "student-2",
@@ -78,31 +79,33 @@
        "t": "Facts, quotes, sources and sums",
        "s": 4
       }
-     ]
+     ],
+     "why": "A confident tone tells you nothing. Made-up sources and wrong sums look exactly like right ones."
     },
     {
      "id": "student-3",
      "area": "daily",
-     "type": "habit",
-     "q": "How do you mostly use AI in your studies?",
+     "type": "experience",
+     "q": "Think of the last time you used AI for your studies. What did you do?",
      "a": [
       {
-       "t": "I don't use it",
-       "s": 1
+       "t": "Gave it my notes, let it test me, then fixed my weak spots",
+       "s": 4
       },
       {
-       "t": "To get quick answers when I'm stuck",
-       "s": 2
-      },
-      {
-       "t": "To explain topics, plan work and test myself",
+       "t": "Asked it to explain a topic I didn't understand",
        "s": 3
       },
       {
-       "t": "I have set ways to use it for research, practice and projects",
-       "s": 4
+       "t": "Asked for a quick answer when I was stuck, then moved on to the next thing",
+       "s": 2
+      },
+      {
+       "t": "I haven't really used it for my studies",
+       "s": 1
       }
-     ]
+     ],
+     "why": "You learn when you do the thinking. AI that tests you leaves you knowing more than AI that answers for you."
     },
     {
      "id": "student-4",
@@ -126,7 +129,8 @@
        "t": "Open it and check that it says what the AI claims",
        "s": 4
       }
-     ]
+     ],
+     "why": "AI can invent a real-looking reference, or give a real one that says something else. Only opening it shows you."
     },
     {
      "id": "student-5",
@@ -147,82 +151,86 @@
        "s": 2
       },
       {
-       "t": "Ask the teacher first, then say how I used it",
+       "t": "Ask the teacher, then say how I used it",
        "s": 4
       }
-     ]
+     ],
+     "why": "Saying how you used AI protects you. Hidden use is what turns a small thing into a serious one."
     },
     {
      "id": "student-6",
      "area": "safe",
-     "type": "habit",
-     "q": "What do you keep out of free AI tools?",
+     "type": "situation",
+     "q": "Your group shares a free AI tool to analyse interviews you did with real people. What do you do first?",
      "a": [
       {
-       "t": "I haven't thought about it",
-       "s": 1
+       "t": "Remove names and details that point to a person",
+       "s": 4
       },
       {
-       "t": "Only my passwords",
+       "t": "Ask the group to keep the chat private",
        "s": 2
       },
       {
-       "t": "My own private details, such as ID numbers",
-       "s": 3
+       "t": "Upload only the shortest interviews, so that the tool sees less of the data",
+       "s": 2
       },
       {
-       "t": "Private details, mine or other people's, and unpublished work",
-       "s": 4
+       "t": "Upload them all, since it is only for a class",
+       "s": 1
       }
-     ]
+     ],
+     "why": "People agreed to talk to you, not to a tool. Once it is uploaded, you can't take it back."
     },
     {
      "id": "student-7",
      "area": "growth",
-     "type": "habit",
-     "q": "Have you made something with AI that you could show an employer?",
+     "type": "situation",
+     "q": "An interviewer asks, “How did AI help with this project?” What is the best answer?",
      "a": [
       {
-       "t": "No",
-       "s": 1
+       "t": "“It gave me options. Here is one I rejected, and why”",
+       "s": 4
       },
       {
-       "t": "Only coursework",
+       "t": "“I used it to write faster and to fix my English”",
+       "s": 3
+      },
+      {
+       "t": "“Only a little. I did nearly all of it by myself, so it is my own work”",
        "s": 2
       },
       {
-       "t": "One small project, and I can explain my part",
+       "t": "“It did the hard parts, so I could finish early”",
+       "s": 1
+      }
+     ],
+     "why": "A choice you can explain shows your own judgement. That is what they are trying to see."
+    },
+    {
+     "id": "student-8",
+     "area": "growth",
+     "type": "experience",
+     "q": "What is the most useful thing you have made with AI so far?",
+     "a": [
+      {
+       "t": "One piece of coursework that got clearly better because I used it",
        "s": 3
       },
       {
        "t": "A project on a real problem, with notes on what I checked",
        "s": 4
-      }
-     ]
-    },
-    {
-     "id": "student-8",
-     "area": "growth",
-     "type": "habit",
-     "q": "How do you build your AI skills?",
-     "a": [
-      {
-       "t": "I don't yet",
-       "s": 1
       },
       {
-       "t": "I watch videos now and then",
+       "t": "Mostly notes, summaries and messages",
        "s": 2
       },
       {
-       "t": "I try new tools on my own work",
-       "s": 3
-      },
-      {
-       "t": "I follow a course or plan, and I finish projects",
-       "s": 4
+       "t": "Nothing yet",
+       "s": 1
       }
-     ]
+     ],
+     "why": "Something finished, with your checks written down, shows more skill than a list of tools."
     }
    ],
    "ask": "stream",
@@ -253,10 +261,11 @@
        "s": 3
       },
       {
-       "t": "It predicts likely text. It doesn't know what is true",
+       "t": "It predicts likely text and doesn't know what is true",
        "s": 4
       }
-     ]
+     ],
+     "why": "Old data or a vague question can add to it, but the cause is that it predicts text. It never checks for truth."
     },
     {
      "id": "faculty-2",
@@ -280,31 +289,33 @@
        "t": "A rough signal that can be wrong, so not proof",
        "s": 4
       }
-     ]
+     ],
+     "why": "Detectors flag honest students and miss edited AI text. A score can start a conversation. It can't end one."
     },
     {
      "id": "faculty-3",
      "area": "daily",
-     "type": "habit",
-     "q": "How do you use AI to prepare teaching material?",
+     "type": "experience",
+     "q": "Think of the last class material you made with AI. How did you make it?",
      "a": [
       {
-       "t": "I don't",
+       "t": "I haven't made any yet",
        "s": 1
       },
       {
-       "t": "Now and then, for ideas",
+       "t": "With a request I reuse, then my own edits",
+       "s": 4
+      },
+      {
+       "t": "I took its first version and used most of it",
        "s": 2
       },
       {
-       "t": "Often, for examples, quizzes and plans that I edit",
+       "t": "I asked for ideas and wrote it myself",
        "s": 3
-      },
-      {
-       "t": "I have set prompts and a review step for each type of material",
-       "s": 4
       }
-     ]
+     ],
+     "why": "A request you keep and improve gives steady quality. Starting fresh each time doesn't."
     },
     {
      "id": "faculty-4",
@@ -321,38 +332,40 @@
        "s": 2
       },
       {
-       "t": "Paste in last year's quiz and ask for new wording, so students can't copy the answers",
+       "t": "Paste last year's quiz and ask for new wording, so nobody can copy the answers",
        "s": 2
       },
       {
-       "t": "Give the level, learning goals and common mistakes, and ask for reasons",
+       "t": "Give the level, the goals and common mistakes",
        "s": 4
       }
-     ]
+     ],
+     "why": "AI can't see your class. The mistakes your students usually make are what turn a general quiz into a useful one."
     },
     {
      "id": "faculty-5",
      "area": "checking",
-     "type": "habit",
-     "q": "How do you check AI-made material before students see it?",
+     "type": "situation",
+     "q": "AI wrote ten practice questions with answers. You have fifteen minutes. What do you do?",
      "a": [
       {
-       "t": "I don't check it, or I don't use any",
-       "s": 1
+       "t": "Solve them myself, and drop any that don't hold up",
+       "s": 4
       },
       {
-       "t": "I read it quickly",
+       "t": "Ask the AI to check its own answers again",
        "s": 2
       },
       {
-       "t": "I check the facts, the level and the answers",
-       "s": 3
+       "t": "Check the first three carefully, and trust the rest if those are right",
+       "s": 2
       },
       {
-       "t": "I check facts, level, bias and sources, and note my changes",
-       "s": 4
+       "t": "Share them, and let students report mistakes",
+       "s": 1
       }
-     ]
+     ],
+     "why": "Checking a sample misses the one wrong key, and students will learn it as fact."
     },
     {
      "id": "faculty-6",
@@ -373,10 +386,11 @@
        "s": 3
       },
       {
-       "t": "Read the methods and results, then correct the summary",
+       "t": "Read the methods and results, then fix the summary",
        "s": 4
       }
-     ]
+     ],
+     "why": "Summaries often drop the limits of a study. Those are in the methods and results, not the abstract."
     },
     {
      "id": "faculty-7",
@@ -393,86 +407,90 @@
        "s": 1
       },
       {
-       "t": "Remove the names, upload them to a free tool, and send its comments",
+       "t": "Remove the names, then use a free tool and send its comments",
        "s": 2
       },
       {
-       "t": "Use an approved tool, remove names, and review every comment",
+       "t": "Use an approved tool, and review every comment",
        "s": 4
       }
-     ]
+     ],
+     "why": "Student work is personal even without a name. And feedback carries your authority, so you have to have read it."
     },
     {
      "id": "faculty-8",
      "area": "safe",
-     "type": "habit",
-     "q": "What do students know about using AI in your course?",
+     "type": "situation",
+     "q": "Two students used AI on the same essay. One told you, one didn't. Your outline has no AI rule. What do you do?",
      "a": [
       {
-       "t": "Nothing is written down",
-       "s": 1
+       "t": "Treat both fairly now, then write a clear rule",
+       "s": 4
       },
       {
-       "t": "I tell them when they ask",
+       "t": "Mark down the one who didn't tell you",
        "s": 2
       },
       {
-       "t": "There is a written rule in the course outline",
-       "s": 3
+       "t": "Ask both students to write the essay again by hand, in front of you",
+       "s": 2
       },
       {
-       "t": "There is a written rule, with examples of what is and isn't allowed",
-       "s": 4
+       "t": "Ignore it, since there is no rule to apply",
+       "s": 1
       }
-     ]
+     ],
+     "why": "You can't punish a rule that was never written. A clear one, with examples, prevents the next case."
     },
     {
      "id": "faculty-9",
      "area": "growth",
-     "type": "habit",
-     "q": "Have you changed an assessment because of AI?",
+     "type": "experience",
+     "q": "What is the biggest change you have made to an assessment because of AI?",
      "a": [
       {
-       "t": "No",
-       "s": 1
-      },
-      {
-       "t": "I've thought about it",
+       "t": "I warned students not to use it",
        "s": 2
       },
       {
-       "t": "Yes, one of them",
-       "s": 3
+       "t": "I changed a task so that students must show their thinking",
+       "s": 4
       },
       {
-       "t": "Yes, and I review them every term",
-       "s": 4
+       "t": "None so far",
+       "s": 1
+      },
+      {
+       "t": "I added a viva, a draft or an in-class part to at least one of my tasks",
+       "s": 3
       }
-     ]
+     ],
+     "why": "If AI can do the task alone, the task no longer shows what a student can do."
     },
     {
      "id": "faculty-10",
      "area": "growth",
-     "type": "habit",
-     "q": "How do you learn and share AI teaching ideas?",
+     "type": "situation",
+     "q": "A new AI method worked well in one of your classes. What next?",
      "a": [
       {
-       "t": "I don't yet",
-       "s": 1
+       "t": "Try it with a second class and compare the work",
+       "s": 4
       },
       {
-       "t": "I read about it on my own",
-       "s": 2
-      },
-      {
-       "t": "I share what works with a few colleagues",
+       "t": "Tell colleagues about it at the next meeting",
        "s": 3
       },
       {
-       "t": "We hold regular sessions or keep a shared bank of examples",
-       "s": 4
+       "t": "Use it in all of your courses from next week, while it is fresh",
+       "s": 2
+      },
+      {
+       "t": "Keep it to yourself, in case it was luck",
+       "s": 1
       }
-     ]
+     ],
+     "why": "One good class can be chance. A second one, compared fairly, gives you something colleagues can trust."
     }
    ],
    "ask": null,
@@ -503,10 +521,11 @@
        "s": 2
       },
       {
-       "t": "It changes what students must show they can do themselves",
+       "t": "It changes what students must show they can do",
        "s": 4
       }
-     ]
+     ],
+     "why": "Work done at home no longer proves much alone. That reaches every programme, not only the technical ones."
     },
     {
      "id": "dean-2",
@@ -530,31 +549,33 @@
        "t": "Accurate at what, and tested on whose data?",
        "s": 4
       }
-     ]
+     ],
+     "why": "A number means nothing until you know the task and the people it was tested on. Yours may be very different."
     },
     {
      "id": "dean-3",
      "area": "daily",
-     "type": "habit",
-     "q": "How much do your faculty use AI in teaching and research?",
+     "type": "experience",
+     "q": "What do you know, from evidence, about how your faculty use AI?",
      "a": [
       {
-       "t": "I don't know",
-       "s": 1
-      },
-      {
-       "t": "A few people use it on their own",
-       "s": 2
-      },
-      {
-       "t": "Most have tried it, and some share what works",
+       "t": "A few good examples that colleagues have shown me in their own courses",
        "s": 3
       },
       {
-       "t": "It is normal practice, with shared methods and support",
+       "t": "Very little",
+       "s": 1
+      },
+      {
+       "t": "Who uses it, for what, and what help they ask for",
        "s": 4
+      },
+      {
+       "t": "What people say in meetings",
+       "s": 2
       }
-     ]
+     ],
+     "why": "You can't support or guide what you can't see. A short survey beats a strong impression."
     },
     {
      "id": "dean-4",
@@ -575,34 +596,36 @@
        "s": 2
       },
       {
-       "t": "One department, on its own courses, with a review later",
+       "t": "One department, using its own courses",
        "s": 4
       }
-     ]
+     ],
+     "why": "People change how they teach when they practise on their own material, and one department is small enough to learn from."
     },
     {
      "id": "dean-5",
      "area": "checking",
-     "type": "habit",
-     "q": "How do you check the quality of AI-supported teaching and assessment?",
+     "type": "situation",
+     "q": "Marks in one course jumped after students started using AI. What do you look at first?",
      "a": [
       {
-       "t": "We don't",
-       "s": 1
+       "t": "Whether the tasks still show what students can do",
+       "s": 4
       },
       {
-       "t": "We act when there is a complaint",
+       "t": "Whether the marks in other courses jumped by about as much",
        "s": 2
       },
       {
-       "t": "Departments review samples",
-       "s": 3
+       "t": "Whether the marker was too generous",
+       "s": 2
       },
       {
-       "t": "We have a standard, and we review against it every term",
-       "s": 4
+       "t": "Nothing, because better marks are good news",
+       "s": 1
       }
-     ]
+     ],
+     "why": "Higher marks can mean better learning, or a task that AI now does. Only the task itself tells you which."
     },
     {
      "id": "dean-6",
@@ -615,7 +638,7 @@
        "s": 1
       },
       {
-       "t": "Send the report to the faculty member and ask for a written reply this week",
+       "t": "Send it to the faculty member and ask for a written reply this week",
        "s": 2
       },
       {
@@ -623,34 +646,36 @@
        "s": 2
       },
       {
-       "t": "Check what data it used and what it missed, then talk to the faculty",
+       "t": "Check what data it used and what it missed",
        "s": 4
       }
-     ]
+     ],
+     "why": "The label is only as good as the data behind it. A small or unusual class can look bad for no good reason."
     },
     {
      "id": "dean-7",
      "area": "safe",
-     "type": "habit",
-     "q": "Does your department have rules for using AI?",
+     "type": "situation",
+     "q": "Each of your departments has a different rule on student use of AI. What do you do?",
      "a": [
       {
-       "t": "No",
-       "s": 1
+       "t": "Agree a few shared principles, and let courses add examples",
+       "s": 4
       },
       {
-       "t": "Some faculty have their own",
+       "t": "Pick the strictest of the rules, and apply it to every department at once",
        "s": 2
       },
       {
-       "t": "Yes, a written policy",
-       "s": 3
+       "t": "Leave it, because departments know best",
+       "s": 2
       },
       {
-       "t": "Yes, and people are trained on it and we review it",
-       "s": 4
+       "t": "Drop the rules until national guidance arrives",
+       "s": 1
       }
-     ]
+     ],
+     "why": "Students take courses across departments. Shared principles are fair, and local examples make them usable."
     },
     {
      "id": "dean-8",
@@ -671,58 +696,61 @@
        "s": 2
       },
       {
-       "t": "Check consent, approved tools and fairness, and let a person decide",
+       "t": "Yes, if consent and fairness are checked and a person decides",
        "s": 4
       }
-     ]
+     ],
+     "why": "A wrong prediction can follow a student for years. The use can be good, but a person must own the decision."
     },
     {
      "id": "dean-9",
      "area": "growth",
-     "type": "habit",
-     "q": "How is AI part of your curriculum today?",
+     "type": "experience",
+     "q": "Where does AI appear in what your students are assessed on today?",
      "a": [
       {
-       "t": "It isn't",
-       "s": 1
-      },
-      {
-       "t": "A guest lecture or a one-off workshop",
+       "t": "In talks or workshops only",
        "s": 2
       },
       {
-       "t": "One or more courses include it",
+       "t": "In the learning outcomes of most programmes",
+       "s": 4
+      },
+      {
+       "t": "In one or two courses",
        "s": 3
       },
       {
-       "t": "Every programme has clear AI outcomes",
-       "s": 4
+       "t": "Nowhere that I know of",
+       "s": 1
       }
-     ]
+     ],
+     "why": "What is assessed is what gets taught. A talk on its own changes very little."
     },
     {
      "id": "dean-10",
      "area": "growth",
-     "type": "habit",
-     "q": "How would you know that AI training for faculty worked?",
+     "type": "situation",
+     "q": "Faculty finished an AI training. What tells you that it worked?",
      "a": [
       {
-       "t": "We haven't thought about it",
-       "s": 1
+       "t": "Changed lessons and tasks, two months later",
+       "s": 4
       },
       {
-       "t": "Attendance and feedback forms",
-       "s": 2
-      },
-      {
-       "t": "Faculty confidence, before and after",
+       "t": "More confidence in a survey after the session",
        "s": 3
       },
       {
-       "t": "Changed lessons and assessments, checked after 30 and 60 days",
-       "s": 4
+       "t": "Full attendance and good feedback forms",
+       "s": 2
+      },
+      {
+       "t": "The certificates they received",
+       "s": 1
       }
-     ]
+     ],
+     "why": "People can enjoy a session and change nothing. What you want to see is different teaching."
     }
    ],
    "ask": null,
@@ -753,10 +781,11 @@
        "s": 2
       },
       {
-       "t": "Help with drafts, analysis and support, while staff check",
+       "t": "Drafts, analysis and support that staff check",
        "s": 4
       }
-     ]
+     ],
+     "why": "It is strong at first versions and patterns, and weak at final decisions about people."
     },
     {
      "id": "institution-2",
@@ -773,62 +802,65 @@
        "s": 1
       },
       {
-       "t": "The price and the name of the company",
+       "t": "The price and the reputation of the company",
        "s": 2
       },
       {
        "t": "Good data, a clear use and trained people",
        "s": 4
       }
-     ]
+     ],
+     "why": "The same tool succeeds in one place and fails in another. The difference is what surrounds it."
     },
     {
      "id": "institution-3",
      "area": "daily",
-     "type": "habit",
-     "q": "Where is AI used in your institution?",
+     "type": "experience",
+     "q": "Which of these can you describe today with a real example?",
      "a": [
       {
-       "t": "Nowhere that I know of",
-       "s": 1
-      },
-      {
-       "t": "By individuals, on their own",
+       "t": "One person who uses AI well",
        "s": 2
       },
       {
-       "t": "In a few departments, with support",
-       "s": 3
+       "t": "Work in several departments that now runs differently",
+       "s": 4
       },
       {
-       "t": "Across teaching, research and administration, with a plan",
-       "s": 4
+       "t": "None of them yet",
+       "s": 1
+      },
+      {
+       "t": "One department that uses it for a set task, with some support",
+       "s": 3
       }
-     ]
+     ],
+     "why": "If you can describe what changed, it is real. If you can only name a tool, it probably isn't."
     },
     {
      "id": "institution-4",
      "area": "daily",
-     "type": "habit",
-     "q": "How do you use AI in your own work?",
+     "type": "situation",
+     "q": "Your leadership team is split on AI. Some want to move fast, some want to wait. What do you do?",
      "a": [
       {
-       "t": "I don't",
-       "s": 1
+       "t": "Choose one real problem, and test AI on it together",
+       "s": 4
       },
       {
-       "t": "My office uses it for me",
+       "t": "Let the keen ones go ahead on their own",
        "s": 2
       },
       {
-       "t": "I use it for drafts, summaries and preparation",
-       "s": 3
+       "t": "Ask for a full strategy document before anyone does anything",
+       "s": 2
       },
       {
-       "t": "I use it weekly, and I show my leadership team how",
-       "s": 4
+       "t": "Wait until everyone agrees",
+       "s": 1
       }
-     ]
+     ],
+     "why": "A small shared test replaces opinions with evidence, and brings the doubters along."
     },
     {
      "id": "institution-5",
@@ -849,58 +881,61 @@
        "s": 2
       },
       {
-       "t": "Where do the numbers come from, and who checked them?",
+       "t": "Who checked the numbers, and against what?",
        "s": 4
       }
-     ]
+     ],
+     "why": "Fluent writing hides weak numbers. The board will hold you responsible for them, not the tool."
     },
     {
      "id": "institution-6",
      "area": "checking",
-     "type": "habit",
-     "q": "How do you know what AI has improved?",
+     "type": "situation",
+     "q": "You are told, “AI saved our admissions office 40% of its time.” What do you ask?",
      "a": [
       {
-       "t": "We don't measure it",
-       "s": 1
+       "t": "Compared with when, and what happened to errors?",
+       "s": 4
       },
       {
-       "t": "People tell me",
-       "s": 2
-      },
-      {
-       "t": "We count users and tools",
+       "t": "What did the team do with all of the time that it saved?",
        "s": 3
       },
       {
-       "t": "We measure results against where we started",
-       "s": 4
+       "t": "Can we do the same in every office?",
+       "s": 2
+      },
+      {
+       "t": "How soon can we announce it?",
+       "s": 1
       }
-     ]
+     ],
+     "why": "A saving needs a starting point. Faster work with more mistakes is not a saving."
     },
     {
      "id": "institution-7",
      "area": "safe",
-     "type": "habit",
-     "q": "Who is responsible for safe AI use in your institution?",
+     "type": "situation",
+     "q": "A department bought an AI tool that stores student data abroad. Nobody told you. What do you do first?",
      "a": [
       {
-       "t": "Nobody yet",
-       "s": 1
+       "t": "Pause it, find out what data went in, and fix the approval gap",
+       "s": 4
       },
       {
-       "t": "The IT team",
+       "t": "Ask IT to block all AI tools today",
        "s": 2
       },
       {
-       "t": "A committee",
-       "s": 3
+       "t": "Ask the supplier for a signed letter saying that the data is safe with them",
+       "s": 2
       },
       {
-       "t": "A named leader, with rules, training and regular reports",
-       "s": 4
+       "t": "Let it run until the contract ends",
+       "s": 1
       }
-     ]
+     ],
+     "why": "Stopping the harm comes first. After that, the real problem is that nobody had to ask."
     },
     {
      "id": "institution-8",
@@ -917,62 +952,65 @@
        "s": 2
       },
       {
-       "t": "We run detection software on every assignment and punish those it finds",
+       "t": "We run detection software on every assignment and act on what it finds",
        "s": 2
       },
       {
-       "t": "We teach responsible use, and we assess students' own thinking",
+       "t": "We teach responsible use and assess real thinking",
        "s": 4
       }
-     ]
+     ],
+     "why": "Bans and detectors are easy to get around. Good assessment is the answer parents and employers believe."
     },
     {
      "id": "institution-9",
      "area": "growth",
-     "type": "habit",
-     "q": "How does AI appear in your plan for the next three years?",
+     "type": "experience",
+     "q": "What does your institution's plan say about AI right now?",
      "a": [
       {
-       "t": "It doesn't",
-       "s": 1
-      },
-      {
-       "t": "It is mentioned",
-       "s": 2
-      },
-      {
-       "t": "There is a plan with a budget",
+       "t": "A clear goal, with a budget set aside to work on it this year",
        "s": 3
       },
       {
-       "t": "There is a plan with goals, owners and a yearly review",
+       "t": "Nothing",
+       "s": 1
+      },
+      {
+       "t": "Goals, a named owner for each, and a date to review them",
        "s": 4
+      },
+      {
+       "t": "A paragraph about its importance",
+       "s": 2
       }
-     ]
+     ],
+     "why": "A goal with no owner is a wish. The review date is what makes it real."
     },
     {
      "id": "institution-10",
      "area": "growth",
-     "type": "habit",
-     "q": "How does industry shape what you teach about AI?",
+     "type": "situation",
+     "q": "An industry partner offers to help with your AI teaching. What do you ask for?",
      "a": [
       {
-       "t": "It doesn't",
-       "s": 1
+       "t": "Help to review what our courses teach each year",
+       "s": 4
       },
       {
-       "t": "Through guest talks",
-       "s": 2
-      },
-      {
-       "t": "Partners advise on some courses",
+       "t": "Real problems from their business for our student projects",
        "s": 3
       },
       {
-       "t": "Partners help build and review courses every year",
-       "s": 4
+       "t": "Guest talks for each batch",
+       "s": 2
+      },
+      {
+       "t": "Their logo on our website",
+       "s": 1
       }
-     ]
+     ],
+     "why": "A talk is forgotten in a week. A partner who reviews your courses keeps them current."
     }
    ],
    "ask": null,
@@ -1006,7 +1044,8 @@
        "t": "It predicts likely words and doesn't check facts",
        "s": 4
       }
-     ]
+     ],
+     "why": "There is no intent and no lookup. That is why a wrong answer sounds just as sure as a right one."
     },
     {
      "id": "employee-2",
@@ -1027,82 +1066,61 @@
        "s": 2
       },
       {
-       "t": "Writing a first draft from your notes",
+       "t": "Turning your notes into a first draft",
        "s": 4
       }
-     ]
+     ],
+     "why": "You know what the notes mean, so you will spot a mistake in seconds. The other tasks hide it."
     },
     {
      "id": "employee-3",
      "area": "daily",
-     "type": "habit",
-     "q": "How often does AI help with your real work?",
+     "type": "experience",
+     "q": "Think of your last full working week. Where did AI help?",
      "a": [
       {
-       "t": "Never",
-       "s": 1
-      },
-      {
-       "t": "A few times a month",
-       "s": 2
-      },
-      {
-       "t": "Most weeks, for several tasks",
+       "t": "In two or three tasks",
        "s": 3
       },
       {
-       "t": "Every day, as part of how I work",
-       "s": 4
-      }
-     ]
-    },
-    {
-     "id": "employee-4",
-     "area": "daily",
-     "type": "situation",
-     "q": "You must email a client about a delay. Which request works best?",
-     "a": [
-      {
-       "t": "“Write a professional email about a delay”",
+       "t": "Nowhere",
        "s": 1
       },
       {
-       "t": "“Write a short, polite and professional email to a client about a delay”",
-       "s": 2
-      },
-      {
-       "t": "Write it yourself, then ask AI to make it sound smarter",
-       "s": 2
-      },
-      {
-       "t": "Give the client, the new date, the reason and the tone",
+       "t": "In a task I do often, in a way I now repeat",
        "s": 4
+      },
+      {
+       "t": "In one email or one quick question",
+       "s": 2
       }
-     ]
+     ],
+     "why": "The gain comes from using it the same good way each time, not from using it a lot."
     },
     {
      "id": "employee-5",
      "area": "checking",
-     "type": "habit",
-     "q": "What do you do with AI output before you send it?",
+     "type": "situation",
+     "q": "Your manager needs a summary in ten minutes. AI wrote a good one. What do you check with the time you have?",
      "a": [
       {
-       "t": "I send it as it is",
-       "s": 1
+       "t": "Names, numbers and anything that sounds surprising",
+       "s": 4
       },
       {
-       "t": "I read it quickly",
+       "t": "The grammar and the tone, from start to end",
        "s": 2
       },
       {
-       "t": "I check facts, names and numbers",
-       "s": 3
+       "t": "The first paragraph, since that is what people read",
+       "s": 2
       },
       {
-       "t": "I check facts and sources, fix the tone, and make sure I can defend it",
-       "s": 4
+       "t": "Nothing. It reads well and time is short",
+       "s": 1
       }
-     ]
+     ],
+     "why": "Style is what AI does best. Facts are where it slips, and where your manager will be caught out."
     },
     {
      "id": "employee-6",
@@ -1123,82 +1141,86 @@
        "s": 2
       },
       {
-       "t": "Check the company rule and use an approved tool",
+       "t": "Say no to that tool, and use an approved one",
        "s": 4
       }
-     ]
+     ],
+     "why": "Deleting the chat doesn't delete the copy. An approved tool gets the same job done."
     },
     {
      "id": "employee-7",
      "area": "safe",
-     "type": "habit",
-     "q": "Do you know your company's rules on AI?",
+     "type": "situation",
+     "q": "You want to use a new AI tool at work, and the company rule doesn't mention it. What do you do?",
      "a": [
       {
-       "t": "No",
-       "s": 1
+       "t": "Ask who approves tools, and wait for the answer",
+       "s": 4
       },
       {
-       "t": "I think there are some",
+       "t": "Try it out with made-up data only, and see how well it works",
        "s": 2
       },
       {
-       "t": "Yes, I've read them",
-       "s": 3
+       "t": "Ask a colleague whether they use it",
+       "s": 2
       },
       {
-       "t": "Yes, and I ask when something isn't covered",
-       "s": 4
+       "t": "Use it, since the rule doesn't forbid it",
+       "s": 1
       }
-     ]
+     ],
+     "why": "A gap in the rule is not permission. Asking also gets the rule fixed for everyone."
     },
     {
      "id": "employee-8",
      "area": "growth",
-     "type": "habit",
-     "q": "How have you learned to use AI?",
+     "type": "situation",
+     "q": "You have one hour a week to get better at AI. What is the best use of it?",
      "a": [
       {
-       "t": "I haven't yet",
-       "s": 1
+       "t": "Improve one task from my own job, week after week",
+       "s": 4
       },
       {
-       "t": "By trying things",
-       "s": 2
-      },
-      {
-       "t": "Videos, articles or tips from colleagues",
+       "t": "Take a short course, and make a note of anything I could use",
        "s": 3
       },
       {
-       "t": "A course, plus practice on my own work",
-       "s": 4
+       "t": "Try a different new tool each week",
+       "s": 2
+      },
+      {
+       "t": "Read news about AI",
+       "s": 1
       }
-     ]
+     ],
+     "why": "Skill comes from repeating a real task and seeing what gets better."
     },
     {
      "id": "employee-9",
      "area": "growth",
-     "type": "habit",
-     "q": "Has AI changed how you do a task from start to end?",
+     "type": "experience",
+     "q": "Which of these have you done at work?",
      "a": [
       {
-       "t": "No",
-       "s": 1
-      },
-      {
-       "t": "It makes small parts faster",
+       "t": "Used AI to finish something faster than I usually would have",
        "s": 2
       },
       {
-       "t": "Yes, for one task",
-       "s": 3
+       "t": "Changed how I do a task, and shown someone else",
+       "s": 4
       },
       {
-       "t": "Yes, and I've shown others how",
-       "s": 4
+       "t": "None of these yet",
+       "s": 1
+      },
+      {
+       "t": "Changed how I do one task from start to end",
+       "s": 3
       }
-     ]
+     ],
+     "why": "Speeding up one step helps you once. Changing the task helps every time."
     }
    ],
    "ask": "field",
@@ -1232,7 +1254,8 @@
        "t": "Giving it the right documents to answer from",
        "s": 4
       }
-     ]
+     ],
+     "why": "It was never trained on your company's work. It can only use what you put in front of it."
     },
     {
      "id": "senior-2",
@@ -1249,86 +1272,65 @@
        "s": 1
       },
       {
-       "t": "When the document is longer than a few pages",
+       "t": "When the document you want it to work on is longer than a few pages",
        "s": 2
       },
       {
        "t": "When a mistake is costly and nobody can check it",
        "s": 4
       }
-     ]
+     ],
+     "why": "The question is not how hard the task is. It is what happens if the answer is wrong and nobody notices."
     },
     {
      "id": "senior-3",
      "area": "daily",
-     "type": "habit",
-     "q": "How do you use AI in your specialist work?",
+     "type": "experience",
+     "q": "How did AI come into your last important piece of work?",
      "a": [
       {
-       "t": "I don't",
-       "s": 1
+       "t": "At set points, and I reviewed each one",
+       "s": 4
       },
       {
-       "t": "For simple writing",
+       "t": "At the end, to improve the writing",
        "s": 2
       },
       {
-       "t": "For research, analysis and first drafts",
+       "t": "It didn't",
+       "s": 1
+      },
+      {
+       "t": "At the start, for research or a first draft",
        "s": 3
-      },
-      {
-       "t": "In a repeatable workflow, with clear review points",
-       "s": 4
       }
-     ]
-    },
-    {
-     "id": "senior-4",
-     "area": "daily",
-     "type": "situation",
-     "q": "You write the same type of report every month. What is the best use of AI?",
-     "a": [
-      {
-       "t": "Ask it to write the whole report from nothing",
-       "s": 1
-      },
-      {
-       "t": "Send last month's report and ask for new numbers",
-       "s": 1
-      },
-      {
-       "t": "Write the report yourself, then ask it to fix the wording and layout",
-       "s": 2
-      },
-      {
-       "t": "Build one prompt with your data, format and checks, then review",
-       "s": 4
-      }
-     ]
+     ],
+     "why": "Deciding in advance where AI helps and where you check is what makes expert work repeatable."
     },
     {
      "id": "senior-5",
      "area": "checking",
-     "type": "habit",
-     "q": "How do you judge whether AI did a good job?",
+     "type": "situation",
+     "q": "A colleague says, “The AI analysis matches what we expected, so it is fine.” What do you say?",
      "a": [
       {
-       "t": "If it looks professional",
-       "s": 1
+       "t": "“Let's test one result against the source data”",
+       "s": 4
       },
       {
-       "t": "If it matches what I expected",
+       "t": "“Let's run it two more times and see whether the result changes”",
        "s": 2
       },
       {
-       "t": "I compare it with the source material",
-       "s": 3
+       "t": "“Good. Let's add it to the appendix”",
+       "s": 2
       },
       {
-       "t": "I use a quality checklist and track errors",
-       "s": 4
+       "t": "“Good. That saves us a review”",
+       "s": 1
       }
-     ]
+     ],
+     "why": "Agreeing with you is not evidence. AI is very good at giving back what the question suggests."
     },
     {
      "id": "senior-6",
@@ -1349,82 +1351,86 @@
        "s": 2
       },
       {
-       "t": "I am, so I check it and can explain it",
+       "t": "I am, so I must be able to explain it",
        "s": 4
       }
-     ]
+     ],
+     "why": "The client is paying for your judgement. “The tool said so” is not an answer they will accept."
     },
     {
      "id": "senior-7",
      "area": "safe",
-     "type": "habit",
-     "q": "What do you do with confidential information when you use AI?",
+     "type": "situation",
+     "q": "You need AI to compare two confidential contracts. The approved tool is slow. What do you do?",
      "a": [
       {
-       "t": "I haven't thought about it",
-       "s": 1
+       "t": "Use it anyway, with only the clauses I need",
+       "s": 4
       },
       {
-       "t": "I leave out the names",
+       "t": "Black out the company names and use a faster tool",
        "s": 2
       },
       {
-       "t": "I use only approved tools",
-       "s": 3
+       "t": "Ask the client by phone if they would mind",
+       "s": 2
       },
       {
-       "t": "I use approved tools, share the minimum, and know where the data goes",
-       "s": 4
+       "t": "Use a faster tool once, and delete the chat",
+       "s": 1
       }
-     ]
+     ],
+     "why": "The terms are the secret, not only the names. Sharing less, in an approved place, is what keeps you safe."
     },
     {
      "id": "senior-8",
      "area": "growth",
-     "type": "habit",
-     "q": "How do you help others use AI?",
+     "type": "experience",
+     "q": "What have other people learned about AI from you?",
      "a": [
       {
-       "t": "I don't",
+       "t": "Nothing yet",
        "s": 1
       },
       {
-       "t": "I answer questions",
+       "t": "A method that they now use in their own work",
+       "s": 4
+      },
+      {
+       "t": "A tip or a tool name",
        "s": 2
       },
       {
-       "t": "I share prompts and examples",
+       "t": "How to do one task, because I showed them",
        "s": 3
-      },
-      {
-       "t": "I run sessions or set the standard for my team",
-       "s": 4
       }
-     ]
+     ],
+     "why": "You know a method is good when it still works in someone else's hands."
     },
     {
      "id": "senior-9",
      "area": "growth",
-     "type": "habit",
-     "q": "What is your next step with AI?",
+     "type": "situation",
+     "q": "Your AI workflow saves you about four hours a month. What is the best next step?",
      "a": [
       {
-       "t": "I don't have one",
-       "s": 1
+       "t": "Check the quality, write it down, and test it with a colleague",
+       "s": 4
       },
       {
-       "t": "Try more tools",
-       "s": 2
-      },
-      {
-       "t": "Improve one workflow this quarter",
+       "t": "Use the same idea on a second task",
        "s": 3
       },
       {
-       "t": "Improve one workflow, measure it, and teach it to others",
-       "s": 4
+       "t": "Look for a newer tool that could save me even more time than this one does",
+       "s": 2
+      },
+      {
+       "t": "Enjoy the time, and tell nobody",
+       "s": 1
       }
-     ]
+     ],
+     "why": "Four hours for you is small. The same method across a team, with quality checked, is not."
     }
    ],
    "ask": "field",
@@ -1455,10 +1461,11 @@
        "s": 2
       },
       {
-       "t": "It knows only its training data and what we give it",
+       "t": "Only what we give it, plus its training data",
        "s": 4
       }
-     ]
+     ],
+     "why": "A smooth answer about a client is not knowledge of that client. If you didn't give it the facts, it guessed."
     },
     {
      "id": "teamlead-2",
@@ -1479,82 +1486,61 @@
        "s": 2
       },
       {
-       "t": "Frequent, simple work where mistakes are easy to spot",
+       "t": "Frequent work where mistakes are easy to spot",
        "s": 4
       }
-     ]
+     ],
+     "why": "Your team learns fastest where it can see a mistake at once and try again the next day."
     },
     {
      "id": "teamlead-3",
      "area": "daily",
-     "type": "habit",
-     "q": "How does your team use AI today?",
+     "type": "experience",
+     "q": "What does your team have in place for AI today?",
      "a": [
       {
-       "t": "I don't know",
-       "s": 1
-      },
-      {
-       "t": "Each person in their own way",
+       "t": "People use it on their own",
        "s": 2
       },
       {
-       "t": "We share some prompts and examples",
+       "t": "One agreed way for at least one main task",
+       "s": 4
+      },
+      {
+       "t": "Nothing that I know of",
+       "s": 1
+      },
+      {
+       "t": "Prompts or examples that we share",
        "s": 3
-      },
-      {
-       "t": "We have one agreed way for our main tasks",
-       "s": 4
       }
-     ]
-    },
-    {
-     "id": "teamlead-4",
-     "area": "daily",
-     "type": "situation",
-     "q": "Two people used AI for the same report. The quality was very different. What do you do?",
-     "a": [
-      {
-       "t": "Stop using AI for reports from now on",
-       "s": 1
-      },
-      {
-       "t": "Buy a better tool for the weaker person",
-       "s": 1
-      },
-      {
-       "t": "Give all the reports to the stronger person from now on",
-       "s": 2
-      },
-      {
-       "t": "Write down the better method and use it as a team",
-       "s": 4
-      }
-     ]
+     ],
+     "why": "Until there is one agreed way, quality depends on who did the work that day."
     },
     {
      "id": "teamlead-5",
      "area": "checking",
-     "type": "habit",
-     "q": "How is AI-made work checked in your team?",
+     "type": "situation",
+     "q": "A report from your team has a wrong figure that came from AI. The client saw it. What do you change?",
      "a": [
       {
-       "t": "It isn't",
-       "s": 1
+       "t": "How we check: which facts, by whom, before anything goes out",
+       "s": 4
       },
       {
-       "t": "Each person decides",
+       "t": "Who in the team is allowed to use AI for any work that a client sees",
        "s": 2
       },
       {
-       "t": "Someone reviews important work",
-       "s": 3
+       "t": "The tool, because this one made a mistake",
+       "s": 2
       },
       {
-       "t": "We have a clear check, and people say when they used AI",
-       "s": 4
+       "t": "Nothing. It was one mistake",
+       "s": 1
       }
-     ]
+     ],
+     "why": "Every tool will be wrong sometimes. The gap was that nobody had the job of catching it."
     },
     {
      "id": "teamlead-6",
@@ -1567,7 +1553,7 @@
        "s": 1
       },
       {
-       "t": "Give that person a warning and move on",
+       "t": "Give that person a formal warning and move on",
        "s": 2
       },
       {
@@ -1575,58 +1561,61 @@
        "s": 2
       },
       {
-       "t": "Report it, limit the harm, then teach the rule",
+       "t": "Report it and limit the harm",
        "s": 4
       }
-     ]
+     ],
+     "why": "The first hour matters most. Blame makes the next person hide it, so the lesson for the team comes after."
     },
     {
      "id": "teamlead-7",
      "area": "safe",
-     "type": "habit",
-     "q": "Does your team know what it can and can't share with AI?",
+     "type": "situation",
+     "q": "Your team keeps asking, “Can I put this into AI?” What helps them most?",
      "a": [
       {
-       "t": "No",
-       "s": 1
+       "t": "A one-page rule with examples from our own work",
+       "s": 4
       },
       {
-       "t": "I told them once",
+       "t": "A simple rule that says they should ask me each time they aren't sure",
        "s": 2
       },
       {
-       "t": "There is a written rule",
-       "s": 3
+       "t": "A link to the full company policy",
+       "s": 2
       },
       {
-       "t": "There is a written rule, and we go through real examples",
-       "s": 4
+       "t": "Trusting them to use common sense",
+       "s": 1
       }
-     ]
+     ],
+     "why": "People follow rules they can picture. Examples from their own work answer the question before they ask."
     },
     {
      "id": "teamlead-8",
      "area": "growth",
-     "type": "habit",
-     "q": "How do you know whether AI saves your team time?",
+     "type": "experience",
+     "q": "When did you last compare a task done with AI and without it?",
      "a": [
       {
-       "t": "I don't",
+       "t": "Never",
        "s": 1
       },
       {
-       "t": "People say so",
-       "s": 2
-      },
-      {
-       "t": "We compare a few tasks",
+       "t": "Once, for one task",
        "s": 3
       },
       {
-       "t": "We measure time and quality, before and after",
+       "t": "For more than one task, on time and quality",
        "s": 4
+      },
+      {
+       "t": "I haven't done that, but the team tells me that it helps a lot",
+       "s": 2
       }
-     ]
+     ],
+     "why": "“It feels faster” is often wrong. Comparing one real task tells you where to go next."
     },
     {
      "id": "teamlead-9",
@@ -1647,10 +1636,11 @@
        "s": 2
       },
       {
-       "t": "Ask which tasks worry them, and plan the skills they need",
+       "t": "Ask which tasks worry them, and plan from there",
        "s": 4
       }
-     ]
+     ],
+     "why": "Fear is usually about one or two tasks. Once you know which, you can plan something real."
     }
    ],
    "ask": "field",
@@ -1684,7 +1674,8 @@
        "t": "People and daily work didn't change",
        "s": 4
       }
-     ]
+     ],
+     "why": "A tool added on top of the old way of working just adds a step."
     },
     {
      "id": "depthead-2",
@@ -1705,106 +1696,86 @@
        "s": 2
       },
       {
-       "t": "An agent can take steps by itself, so it needs limits",
+       "t": "An agent can act by itself, so it needs limits",
        "s": 4
       }
-     ]
+     ],
+     "why": "An assistant's mistake is a bad draft. An agent's mistake has already happened."
     },
     {
      "id": "depthead-3",
      "area": "daily",
-     "type": "habit",
-     "q": "How is AI used in your department?",
+     "type": "experience",
+     "q": "Which AI use in your department could you show a visitor today?",
      "a": [
       {
-       "t": "It isn't",
-       "s": 1
-      },
-      {
-       "t": "A few people use it on their own",
-       "s": 2
-      },
-      {
-       "t": "Some teams use it for set tasks",
+       "t": "One team that uses it for a set task",
        "s": 3
       },
       {
-       "t": "It is part of our main workflows",
+       "t": "None",
+       "s": 1
+      },
+      {
+       "t": "A main workflow that now runs differently",
        "s": 4
-      }
-     ]
-    },
-    {
-     "id": "depthead-4",
-     "area": "daily",
-     "type": "situation",
-     "q": "You can fund one AI idea. Which one do you pick?",
-     "a": [
-      {
-       "t": "The one with the most impressive demo",
-       "s": 1
       },
       {
-       "t": "The one that the loudest team is asking for",
-       "s": 1
-      },
-      {
-       "t": "The one that a competitor has just launched",
+       "t": "One or two keen people",
        "s": 2
-      },
-      {
-       "t": "A slow, frequent task with clear data and an owner",
-       "s": 4
       }
-     ]
+     ],
+     "why": "What you can show is what is really in use. Licences and pilots are not the same thing."
     },
     {
      "id": "depthead-5",
      "area": "checking",
-     "type": "habit",
-     "q": "How do you check the quality of AI work in your department?",
+     "type": "situation",
+     "q": "A manager says AI cut handling time by a third. What do you ask for?",
      "a": [
       {
-       "t": "We don't",
-       "s": 1
+       "t": "The error rate, before and after",
+       "s": 4
       },
       {
-       "t": "Managers use their own judgement",
-       "s": 2
-      },
-      {
-       "t": "A person reviews key work",
+       "t": "The same figures for another team",
        "s": 3
       },
       {
-       "t": "We have quality measures and look at errors every month",
-       "s": 4
+       "t": "The number of people who use the tool",
+       "s": 2
+      },
+      {
+       "t": "A plan to roll it out everywhere",
+       "s": 1
       }
-     ]
+     ],
+     "why": "Speed is easy to gain by skipping care. The error rate tells you which kind of gain it is."
     },
     {
      "id": "depthead-6",
      "area": "safe",
-     "type": "habit",
-     "q": "Who decides which AI tools your department can use?",
+     "type": "situation",
+     "q": "Three teams have bought three different AI tools. What is the best response?",
      "a": [
       {
-       "t": "Nobody",
-       "s": 1
+       "t": "Set one approval route with IT and risk, then review all three",
+       "s": 4
       },
       {
-       "t": "Each team",
+       "t": "Keep the cheapest one and cancel the others",
        "s": 2
       },
       {
-       "t": "IT approves them",
-       "s": 3
+       "t": "Let each team keep the tool that suits it, as long as the cost stays within its budget",
+       "s": 2
       },
       {
-       "t": "There is a clear process with IT, risk and us",
-       "s": 4
+       "t": "Buy a fourth that does everything",
+       "s": 1
       }
-     ]
+     ],
+     "why": "The tools may all be fine. What is missing is anyone who has checked where the data goes."
     },
     {
      "id": "depthead-7",
@@ -1825,58 +1796,61 @@
        "s": 2
       },
       {
-       "t": "A person reviews the reasons and checks for bias",
+       "t": "A person must review the reasons for bias",
        "s": 4
       }
-     ]
+     ],
+     "why": "A pattern learned from past decisions repeats past unfairness, and does it the same way every time."
     },
     {
      "id": "depthead-8",
      "area": "growth",
-     "type": "habit",
-     "q": "How do you measure the return on AI?",
+     "type": "situation",
+     "q": "You must show leadership what AI has returned. Which one figure do you lead with?",
      "a": [
       {
-       "t": "We don't",
-       "s": 1
+       "t": "Cost and quality of one task, against last year",
+       "s": 4
       },
       {
-       "t": "By the number of licences used",
-       "s": 2
-      },
-      {
-       "t": "By time saved on some tasks",
+       "t": "Hours saved, as reported by the teams",
        "s": 3
       },
       {
-       "t": "By time, quality and cost against a starting point",
-       "s": 4
+       "t": "Share of staff with a licence",
+       "s": 2
+      },
+      {
+       "t": "Number of prompts per month",
+       "s": 1
       }
-     ]
+     ],
+     "why": "Licences and prompts show activity. Leadership wants to know what got better, and compared with what."
     },
     {
      "id": "depthead-9",
      "area": "growth",
-     "type": "habit",
-     "q": "What is your plan for your people's AI skills?",
+     "type": "experience",
+     "q": "What AI training have your people actually had?",
      "a": [
       {
-       "t": "None yet",
-       "s": 1
-      },
-      {
-       "t": "People learn on their own",
-       "s": 2
-      },
-      {
-       "t": "One general training for everyone",
+       "t": "One session for everyone",
        "s": 3
       },
       {
-       "t": "Training by role, with practice and follow-up",
+       "t": "Different training for different roles, with practice after",
        "s": 4
+      },
+      {
+       "t": "A library of links and videos that people can use in their own time",
+       "s": 2
+      },
+      {
+       "t": "None so far",
+       "s": 1
       }
-     ]
+     ],
+     "why": "A finance analyst and a team manager need different skills. One session for all fits nobody well."
     }
    ],
    "ask": "field",
@@ -1907,10 +1881,11 @@
        "s": 2
       },
       {
-       "t": "In repeated writing, research and replies that a person checks",
+       "t": "In repeated writing and research that you check",
        "s": 4
       }
-     ]
+     ],
+     "why": "Small teams lose hours to repeated text. That is also where a mistake is cheap and quick to spot."
     },
     {
      "id": "founder-2",
@@ -1931,34 +1906,36 @@
        "s": 2
       },
       {
-       "t": "What does it get wrong, and where does my data go?",
+       "t": "What does it get wrong, and who sees my data?",
        "s": 4
       }
-     ]
+     ],
+     "why": "Free usually means you pay in some other way. And you sign the accounts, not the tool."
     },
     {
      "id": "founder-3",
      "area": "daily",
-     "type": "habit",
-     "q": "How do you use AI in your business?",
+     "type": "experience",
+     "q": "What did AI do for your business last week?",
      "a": [
       {
-       "t": "I don't",
+       "t": "Nothing",
        "s": 1
       },
       {
-       "t": "I ask it questions now and then",
-       "s": 2
-      },
-      {
-       "t": "For a few regular tasks",
+       "t": "Two or three real tasks",
        "s": 3
       },
       {
-       "t": "In set workflows that save time every week",
+       "t": "Answered a few questions that I would have searched for anyway",
+       "s": 2
+      },
+      {
+       "t": "Ran a set part of a task we do every week",
        "s": 4
       }
-     ]
+     ],
+     "why": "A founder's gain is time that comes back every week, not a clever answer once."
     },
     {
      "id": "founder-4",
@@ -1979,10 +1956,11 @@
        "s": 2
       },
       {
-       "t": "List your slowest weekly tasks and try AI on one",
+       "t": "Try AI on your slowest weekly task",
        "s": 4
       }
-     ]
+     ],
+     "why": "You already know what good looks like in your own slow task, so you will see the gain within a week."
     },
     {
      "id": "founder-5",
@@ -1999,62 +1977,65 @@
        "s": 1
       },
       {
-       "t": "Fix the spelling and add your logo",
+       "t": "Fix the spelling and the layout, and add your logo",
        "s": 2
       },
       {
        "t": "Check the price, the date and every promise",
        "s": 4
       }
-     ]
+     ],
+     "why": "A proposal is a commitment. AI will happily promise something you can't deliver."
     },
     {
      "id": "founder-6",
      "area": "checking",
-     "type": "habit",
-     "q": "How do you check AI work that reaches customers?",
+     "type": "situation",
+     "q": "Your team now uses AI to answer customers. You can't read every reply. What do you set up?",
      "a": [
       {
-       "t": "I don't",
-       "s": 1
+       "t": "A short checklist, one owner, and a weekly look at a sample",
+       "s": 4
       },
       {
-       "t": "I look at some of it",
+       "t": "A rule that every reply must be shorter",
        "s": 2
       },
       {
-       "t": "Someone reads all of it",
-       "s": 3
+       "t": "A note telling customers that replies are written by AI and may be wrong",
+       "s": 2
       },
       {
-       "t": "We have a short checklist, and one person is responsible",
-       "s": 4
+       "t": "Nothing, unless a customer complains",
+       "s": 1
       }
-     ]
+     ],
+     "why": "Most unhappy customers don't complain. They leave. A weekly sample shows you before that."
     },
     {
      "id": "founder-7",
      "area": "safe",
-     "type": "habit",
-     "q": "Do you know where your business data goes when you use AI?",
+     "type": "situation",
+     "q": "You want AI to read your customer list and find the best leads. What do you check first?",
      "a": [
       {
-       "t": "No",
-       "s": 1
+       "t": "Where the data is stored, and whether it trains the tool",
+       "s": 4
       },
       {
-       "t": "I trust the tool",
+       "t": "Whether other startups like yours use the same tool, and like it",
        "s": 2
       },
       {
-       "t": "I've checked the settings",
-       "s": 3
+       "t": "How many contacts it can take at once",
+       "s": 2
       },
       {
-       "t": "I've checked the settings and terms, and my team has a simple rule",
-       "s": 4
+       "t": "Whether there is a free plan",
+       "s": 1
       }
-     ]
+     ],
+     "why": "Your list is one of the most valuable things you own, and your customers trusted you with it."
     },
     {
      "id": "founder-8",
@@ -2078,55 +2059,58 @@
        "t": "Drop it, and make something original",
        "s": 4
       }
-     ]
+     ],
+     "why": "You publish it, so you answer for it. A small change doesn't remove the likeness."
     },
     {
      "id": "founder-9",
      "area": "growth",
-     "type": "habit",
-     "q": "How do you decide whether an AI tool is worth paying for?",
+     "type": "situation",
+     "q": "A new AI tool costs ₹5,000 a month. How do you decide?",
      "a": [
       {
-       "t": "I go by feeling",
-       "s": 1
+       "t": "Run one real task both ways, and compare time and quality",
+       "s": 4
       },
       {
-       "t": "I look at the price",
-       "s": 2
-      },
-      {
-       "t": "I try it on one task",
+       "t": "Use the free trial for a week",
        "s": 3
       },
       {
-       "t": "I test it on one task and compare time and quality",
-       "s": 4
+       "t": "Ask other founders whether they pay for it, and whether they like it",
+       "s": 2
+      },
+      {
+       "t": "Go by the reviews and the demo",
+       "s": 1
       }
-     ]
+     ],
+     "why": "A demo shows the maker's best case. Your own task shows yours."
     },
     {
      "id": "founder-10",
      "area": "growth",
-     "type": "habit",
-     "q": "What is your plan for AI in the next six months?",
+     "type": "experience",
+     "q": "What have you decided about AI for the next six months?",
      "a": [
       {
-       "t": "None",
-       "s": 1
+       "t": "One or two tasks, each with a person and a target",
+       "s": 4
       },
       {
-       "t": "I want to do something",
+       "t": "That we should use it more",
        "s": 2
       },
       {
-       "t": "One or two clear tasks",
+       "t": "One task to start with",
        "s": 3
       },
       {
-       "t": "One or two clear tasks, each with an owner, a cost and a target",
-       "s": 4
+       "t": "Nothing yet",
+       "s": 1
       }
-     ]
+     ],
+     "why": "“Use it more” can't fail, so it can't succeed either. A named task with a target can."
     }
    ],
    "ask": null,
@@ -2157,10 +2141,11 @@
        "s": 2
       },
       {
-       "t": "Clear gains in a few workflows, if people change how they work",
+       "t": "Clear gains in a few workflows that change",
        "s": 4
       }
-     ]
+     ],
+     "why": "Results come from changing how a few things are done. Buying a platform changes nothing by itself."
     },
     {
      "id": "ceo-2",
@@ -2181,58 +2166,61 @@
        "s": 2
       },
       {
-       "t": "You may not be able to explain a decision to a regulator",
+       "t": "You may not be able to explain its decisions",
        "s": 4
       }
-     ]
+     ],
+     "why": "Customers and regulators ask why. If nobody can say, that becomes your problem, not the supplier's."
     },
     {
      "id": "ceo-3",
      "area": "daily",
-     "type": "habit",
-     "q": "How is AI used across your company?",
+     "type": "experience",
+     "q": "Where has AI changed how work is done in your company?",
      "a": [
+      {
+       "t": "In a few trials",
+       "s": 2
+      },
+      {
+       "t": "In how at least one main team works every day",
+       "s": 4
+      },
       {
        "t": "I don't have a clear view",
        "s": 1
       },
       {
-       "t": "In separate trials",
-       "s": 2
-      },
-      {
-       "t": "Several teams use it in real work",
+       "t": "In some tasks across teams",
        "s": 3
-      },
-      {
-       "t": "It is built into how our main teams work",
-       "s": 4
       }
-     ]
+     ],
+     "why": "Trials are cheap to start and easy to forget. Daily use by one main team is the real sign."
     },
     {
      "id": "ceo-4",
      "area": "daily",
-     "type": "habit",
-     "q": "How do you use AI yourself?",
+     "type": "situation",
+     "q": "Your leadership team talks about AI but doesn't use it. What is the best first move?",
      "a": [
       {
-       "t": "I don't",
-       "s": 1
+       "t": "Use it on your own work, and show them what went wrong",
+       "s": 4
       },
       {
-       "t": "My team uses it for me",
-       "s": 2
-      },
-      {
-       "t": "For drafts, summaries and preparation",
+       "t": "Ask each of them to bring one example next month",
        "s": 3
       },
       {
-       "t": "Every week, and I show my leadership team how",
-       "s": 4
+       "t": "Book a well-known keynote speaker for your next leadership meeting",
+       "s": 2
+      },
+      {
+       "t": "Send them an article",
+       "s": 1
       }
-     ]
+     ],
+     "why": "People copy what leaders do. Showing a failure as well makes it safe for them to try."
     },
     {
      "id": "ceo-5",
@@ -2256,55 +2244,58 @@
        "t": "What got better, and compared with what?",
        "s": 4
       }
-     ]
+     ],
+     "why": "Prompts measure activity. The only question that matters is whether something improved."
     },
     {
      "id": "ceo-6",
      "area": "checking",
-     "type": "habit",
-     "q": "How do you make sure AI results are reliable before a big decision?",
+     "type": "situation",
+     "q": "A big decision rests on an AI forecast. The team is confident. What do you want to see?",
      "a": [
       {
-       "t": "I assume they are",
-       "s": 1
+       "t": "What it assumes, where it has been wrong, and who signs it off",
+       "s": 4
       },
       {
-       "t": "I ask the person who made them",
-       "s": 2
-      },
-      {
-       "t": "We check the sources for major decisions",
+       "t": "The sources behind the main numbers, and the name of the tool that was used",
        "s": 3
       },
       {
-       "t": "We have a rule: sources, an owner and a human sign-off",
-       "s": 4
+       "t": "A second forecast from another tool",
+       "s": 2
+      },
+      {
+       "t": "A clearer chart for the board",
+       "s": 1
       }
-     ]
+     ],
+     "why": "Confidence is not accuracy. Knowing how a forecast fails tells you how far to lean on it."
     },
     {
      "id": "ceo-7",
      "area": "safe",
-     "type": "habit",
-     "q": "Who is responsible for AI risk in your company?",
+     "type": "situation",
+     "q": "The board asks, “Who is responsible for AI risk here?” What is the best answer?",
      "a": [
       {
-       "t": "Nobody",
-       "s": 1
+       "t": "One named leader, who reports to us every quarter",
+       "s": 4
       },
       {
-       "t": "IT",
-       "s": 2
-      },
-      {
-       "t": "Risk or legal, when asked",
+       "t": "Legal and risk, together, whenever a question about AI comes up",
        "s": 3
       },
       {
-       "t": "A named leader who reports to us regularly",
-       "s": 4
+       "t": "IT, because it runs the systems",
+       "s": 2
+      },
+      {
+       "t": "Everyone is responsible",
+       "s": 1
       }
-     ]
+     ],
+     "why": "When everyone is responsible, nobody is. The board needs a name and a date."
     },
     {
      "id": "ceo-8",
@@ -2325,58 +2316,61 @@
        "s": 2
       },
       {
-       "t": "Test results, its limits and a human backup",
+       "t": "Test results, known limits and a human backup",
        "s": 4
       }
-     ]
+     ],
+     "why": "It will be wrong with a real customer one day. What matters is that you know when, and who steps in."
     },
     {
      "id": "ceo-9",
      "area": "growth",
-     "type": "habit",
-     "q": "How do you fund AI?",
+     "type": "situation",
+     "q": "You have ten AI projects. Two work, five are unclear, three don't. What do you do with the budget?",
      "a": [
       {
-       "t": "Case by case",
-       "s": 1
+       "t": "Stop the three, test the five by a date, and grow the two",
+       "s": 4
       },
       {
-       "t": "A small budget for trials",
+       "t": "Share it equally between all ten, so that it is fair to every team that asked",
        "s": 2
       },
       {
-       "t": "A budget linked to a plan",
-       "s": 3
+       "t": "Put everything into the two that work",
+       "s": 2
       },
       {
-       "t": "A plan that stops weak projects and grows strong ones",
-       "s": 4
+       "t": "Keep all ten going for another year",
+       "s": 1
       }
-     ]
+     ],
+     "why": "Money left in weak projects is money the good ones don't get. A date forces the unclear ones to prove themselves."
     },
     {
      "id": "ceo-10",
      "area": "growth",
-     "type": "habit",
-     "q": "How ready are your people for AI?",
+     "type": "experience",
+     "q": "What AI training has your leadership team done, including you?",
      "a": [
       {
-       "t": "I don't know",
-       "s": 1
-      },
-      {
-       "t": "We have a few experts",
+       "t": "A talk or a briefing",
        "s": 2
       },
       {
-       "t": "Most people have had basic training",
-       "s": 3
+       "t": "None",
+       "s": 1
       },
       {
-       "t": "Training is by role, leaders included, and we track results",
+       "t": "Practice on our own decisions, more than once",
        "s": 4
+      },
+      {
+       "t": "One hands-on session, where each of us tried it on a real task",
+       "s": 3
       }
-     ]
+     ],
+     "why": "Leaders who have tried it ask better questions, and spot a weak proposal sooner."
     }
    ],
    "ask": null,
@@ -2411,7 +2405,8 @@
        "t": "Ask for possible causes, then test each one against the case",
        "s": 4
       }
-     ]
+     ],
+     "why": "You still do the analysis. AI widens the list of causes, and the case decides which ones are real."
     },
     {
      "id": "stream-business-2",
@@ -2435,7 +2430,8 @@
        "t": "Find the original report and check its year and method",
        "s": 4
       }
-     ]
+     ],
+     "why": "Without the year and the method, a growth figure can't be used, however many times AI repeats it."
     }
    ]
   },
@@ -2462,10 +2458,11 @@
        "s": 2
       },
       {
-       "t": "Give it the key figures, look for patterns, then check the reports",
+       "t": "Give it key figures, then check the patterns it finds",
        "s": 4
       }
-     ]
+     ],
+     "why": "AI is quick at finding patterns. The report is what tells you whether they mean anything."
     },
     {
      "id": "stream-commerce-2",
@@ -2489,7 +2486,8 @@
        "t": "Work it out again from the figures in the report",
        "s": 4
       }
-     ]
+     ],
+     "why": "AI writes sums as text, so it can slip on simple ones. Asking it again often repeats the same slip."
     }
    ]
   },
@@ -2519,7 +2517,8 @@
        "t": "Share the error, then test each likely cause",
        "s": 4
       }
-     ]
+     ],
+     "why": "If you don't know why it broke, you don't know that it is fixed."
     },
     {
      "id": "stream-engineering-2",
@@ -2540,10 +2539,11 @@
        "s": 2
       },
       {
-       "t": "Test unusual cases until you can explain each part",
+       "t": "Try unusual cases, and explain each part",
        "s": 4
       }
-     ]
+     ],
+     "why": "One passing test covers the easy path. Bugs live in the unusual cases."
     }
    ]
   },
@@ -2573,7 +2573,8 @@
        "t": "Give it the users and limits, then test two options",
        "s": 4
       }
-     ]
+     ],
+     "why": "Limits make ideas useful, and users, not AI, decide which one works."
     },
     {
      "id": "stream-design-2",
@@ -2594,10 +2595,11 @@
        "s": 2
       },
       {
-       "t": "Check the data sheet, and whether it is recycled locally",
+       "t": "Check the data sheet and local recycling",
        "s": 4
       }
-     ]
+     ],
+     "why": "Something can be recyclable on paper and still go to landfill where your users live."
     }
    ]
   },
@@ -2627,7 +2629,8 @@
        "t": "Let it set up the sums, then test one month by hand",
        "s": 4
       }
-     ]
+     ],
+     "why": "One month worked out by hand shows you whether the units and factors are right for all twelve."
     },
     {
      "id": "stream-sustainability-2",
@@ -2648,10 +2651,11 @@
        "s": 2
       },
       {
-       "t": "Check an official source for the right year, unit and country",
+       "t": "Find the official figure for that year and country",
        "s": 4
       }
-     ]
+     ],
+     "why": "Factors change by year and country. Two tools can share the same old number."
     }
    ]
   },
@@ -2678,10 +2682,11 @@
        "s": 3
       },
       {
-       "t": "Ask for the main arguments, then find and read each case",
+       "t": "Ask for the main arguments, then read each case",
        "s": 4
       }
-     ]
+     ],
+     "why": "AI helps you see both sides early. The authority is in the judgment, and AI has invented cases before."
     },
     {
      "id": "stream-law-2",
@@ -2698,14 +2703,15 @@
        "s": 2
       },
       {
-       "t": "Use only the most recent one",
+       "t": "Use only the most recent one, since newer cases carry more weight",
        "s": 2
       },
       {
-       "t": "Read each judgment and check that it still stands",
+       "t": "Read each one and check it still stands",
        "s": 4
       }
-     ]
+     ],
+     "why": "A real case can say the opposite, or be overruled. The name alone tells you neither."
     }
    ]
   },
@@ -2732,10 +2738,11 @@
        "s": 2
       },
       {
-       "t": "Give it the limits, then check its options on official charts",
+       "t": "Give it the limits, then check its options on charts",
        "s": 4
       }
-     ]
+     ],
+     "why": "AI doesn't see depth, traffic or weather unless you give it. The chart does."
     },
     {
      "id": "stream-maritime-2",
@@ -2759,7 +2766,8 @@
        "t": "Check the official text and its date",
        "s": 4
       }
-     ]
+     ],
+     "why": "Emission rules change often. An explanation can be clear, confident and two years out of date."
     }
    ]
   },
@@ -2786,10 +2794,11 @@
        "s": 2
       },
       {
-       "t": "Read the key texts, then ask it to quiz you on them",
+       "t": "Read the key texts, then let it quiz you",
        "s": 4
       }
-     ]
+     ],
+     "why": "Being asked questions fixes what you read in your memory. Reading a summary doesn't."
     },
     {
      "id": "stream-other-2",
@@ -2810,10 +2819,11 @@
        "s": 2
       },
       {
-       "t": "Check a third source and find out why they differ",
+       "t": "Use a third source to see why they differ",
        "s": 4
       }
-     ]
+     ],
+     "why": "Either one can be wrong. The reason they differ usually teaches you more than the answer."
     }
    ]
   }
@@ -2822,361 +2832,1241 @@
   {
    "key": "hr",
    "name": "HR or L&D",
-   "questions": [
-    {
-     "id": "field-hr",
-     "area": "checking",
-     "type": "situation",
-     "q": "AI ranks 50 CVs for a role. What do you do?",
-     "a": [
-      {
-       "t": "Invite the top five for interviews",
-       "s": 1
-      },
-      {
-       "t": "Ask it to rank them again, and use the average",
-       "s": 1
-      },
-      {
-       "t": "Check that the top five look right for the role, then invite them",
-       "s": 2
-      },
-      {
-       "t": "Check how it ranked them, and read some rejected CVs",
-       "s": 4
-      }
-     ]
-    }
-   ]
+   "questions": {
+    "own": [
+     {
+      "id": "own-hr",
+      "area": "daily",
+      "type": "situation",
+      "q": "You are writing a job advert with AI. Which start gives you the best result?",
+      "a": [
+       {
+        "t": "The real tasks, the must-haves, and words to avoid",
+        "s": 4
+       },
+       {
+        "t": "A strong advert from a competitor, so that it can copy the style",
+        "s": 2
+       },
+       {
+        "t": "The job title and “make it exciting”",
+        "s": 2
+       },
+       {
+        "t": "“Write a job advert for this role”",
+        "s": 1
+       }
+      ],
+      "why": "AI adds long lists of demands by default. Real tasks and clear must-haves keep good people from dropping out."
+     },
+     {
+      "id": "field-hr",
+      "area": "checking",
+      "type": "situation",
+      "q": "AI ranks 50 CVs for a role. What do you do?",
+      "a": [
+       {
+        "t": "Invite the top five for interviews",
+        "s": 1
+       },
+       {
+        "t": "Ask it to rank them again, and use the average",
+        "s": 1
+       },
+       {
+        "t": "Check that the top five look right for the role, then invite them",
+        "s": 2
+       },
+       {
+        "t": "See why it ranked them, and read some rejected CVs",
+        "s": 4
+       }
+      ],
+      "why": "The unfair misses are in the pile you didn't open. The top five will always look right."
+     }
+    ],
+    "lead": [
+     {
+      "id": "lead-hr",
+      "area": "daily",
+      "type": "situation",
+      "q": "Your HR team wants to use AI for hiring. Where do you let them start?",
+      "a": [
+       {
+        "t": "Job adverts and interview questions, with a person's review",
+        "s": 4
+       },
+       {
+        "t": "A chatbot that answers every candidate's questions, day and night",
+        "s": 2
+       },
+       {
+        "t": "Scoring recorded video interviews",
+        "s": 2
+       },
+       {
+        "t": "Ranking and rejecting CVs",
+        "s": 1
+       }
+      ],
+      "why": "Start where a mistake can be fixed before it touches a person. Rejection is the last place to begin."
+     },
+     {
+      "id": "field-hr",
+      "area": "checking",
+      "type": "situation",
+      "q": "AI ranks 50 CVs for a role. What do you do?",
+      "a": [
+       {
+        "t": "Invite the top five for interviews",
+        "s": 1
+       },
+       {
+        "t": "Ask it to rank them again, and use the average",
+        "s": 1
+       },
+       {
+        "t": "Check that the top five look right for the role, then invite them",
+        "s": 2
+       },
+       {
+        "t": "See why it ranked them, and read some rejected CVs",
+        "s": 4
+       }
+      ],
+      "why": "The unfair misses are in the pile you didn't open. The top five will always look right."
+     }
+    ]
+   }
   },
   {
    "key": "finance",
    "name": "Finance",
-   "questions": [
-    {
-     "id": "field-finance",
-     "area": "checking",
-     "type": "situation",
-     "q": "AI explains why costs went up last month. What do you do?",
-     "a": [
-      {
-       "t": "Put the explanation in your report",
-       "s": 1
-      },
-      {
-       "t": "Ask it for more detail on each reason, then add that to the report",
-       "s": 2
-      },
-      {
-       "t": "Use it, and label it “AI estimate”",
-       "s": 2
-      },
-      {
-       "t": "Match each reason to the ledger before you use it",
-       "s": 4
-      }
-     ]
-    }
-   ]
+   "questions": {
+    "own": [
+     {
+      "id": "own-finance",
+      "area": "daily",
+      "type": "situation",
+      "q": "You have a monthly variance report to write. Where does AI help most?",
+      "a": [
+       {
+        "t": "Drafting the comments, once I've confirmed the reasons",
+        "s": 4
+       },
+       {
+        "t": "Making the tables look better",
+        "s": 2
+       },
+       {
+        "t": "Finding the reasons for each variance from the totals alone",
+        "s": 2
+       },
+       {
+        "t": "Producing the figures",
+        "s": 1
+       }
+      ],
+      "why": "You own the figures and the reasons. Turning them into clear comments is the slow part AI does well."
+     },
+     {
+      "id": "field-finance",
+      "area": "checking",
+      "type": "situation",
+      "q": "AI explains why costs went up last month. What do you do?",
+      "a": [
+       {
+        "t": "Put the explanation in your report",
+        "s": 1
+       },
+       {
+        "t": "Ask it for more detail on each reason, then add that to the report",
+        "s": 2
+       },
+       {
+        "t": "Use it, and label it “AI estimate”",
+        "s": 2
+       },
+       {
+        "t": "Match each reason to the ledger",
+        "s": 4
+       }
+      ],
+      "why": "AI gives likely reasons for any number. Only the ledger shows which ones really happened."
+     }
+    ],
+    "lead": [
+     {
+      "id": "lead-finance",
+      "area": "daily",
+      "type": "situation",
+      "q": "Your finance team closes the month in nine days. Where should AI go first?",
+      "a": [
+       {
+        "t": "The commentary and matching that take most of the time",
+        "s": 4
+       },
+       {
+        "t": "The final sign-off",
+        "s": 2
+       },
+       {
+        "t": "The board slides, to make them look better",
+        "s": 2
+       },
+       {
+        "t": "Every step, starting next month",
+        "s": 1
+       }
+      ],
+      "why": "Go where the hours are and a person already reviews. Then the next close shows you whether it helped."
+     },
+     {
+      "id": "field-finance",
+      "area": "checking",
+      "type": "situation",
+      "q": "AI explains why costs went up last month. What do you do?",
+      "a": [
+       {
+        "t": "Put the explanation in your report",
+        "s": 1
+       },
+       {
+        "t": "Ask it for more detail on each reason, then add that to the report",
+        "s": 2
+       },
+       {
+        "t": "Use it, and label it “AI estimate”",
+        "s": 2
+       },
+       {
+        "t": "Match each reason to the ledger",
+        "s": 4
+       }
+      ],
+      "why": "AI gives likely reasons for any number. Only the ledger shows which ones really happened."
+     }
+    ]
+   }
   },
   {
    "key": "banking",
    "name": "Banking operations, KYC, AML",
-   "questions": [
-    {
-     "id": "field-banking",
-     "area": "checking",
-     "type": "situation",
-     "q": "AI drafts a note that clears a customer alert. What do you do?",
-     "a": [
-      {
-       "t": "Approve it, because the note reads well",
-       "s": 1
-      },
-      {
-       "t": "Send it to a second AI tool for approval",
-       "s": 1
-      },
-      {
-       "t": "Check the customer's name and date, then approve it",
-       "s": 2
-      },
-      {
-       "t": "Check the evidence and write the reason yourself",
-       "s": 4
-      }
-     ]
-    }
-   ]
+   "questions": {
+    "own": [
+     {
+      "id": "own-banking",
+      "area": "daily",
+      "type": "situation",
+      "q": "You have twenty customer files to review today. What is a good job for AI in the approved tool?",
+      "a": [
+       {
+        "t": "Listing missing or conflicting documents in each file",
+        "s": 4
+       },
+       {
+        "t": "Writing one standard note that you can paste into all twenty files",
+        "s": 2
+       },
+       {
+        "t": "Sorting them by how long they have waited",
+        "s": 2
+       },
+       {
+        "t": "Deciding which customers are low risk",
+        "s": 1
+       }
+      ],
+      "why": "Finding gaps is slow for you and quick for AI, and you can check each one against the file."
+     },
+     {
+      "id": "field-banking",
+      "area": "checking",
+      "type": "situation",
+      "q": "AI drafts a note that clears a customer alert. What do you do?",
+      "a": [
+       {
+        "t": "Approve it, because the note reads well",
+        "s": 1
+       },
+       {
+        "t": "Send it to a second AI tool for approval",
+        "s": 1
+       },
+       {
+        "t": "Check the customer's name and date, then approve it",
+        "s": 2
+       },
+       {
+        "t": "Check the evidence and write the reason yourself",
+        "s": 4
+       }
+      ],
+      "why": "An auditor will ask why it was cleared. The reason has to be yours, and it has to match the evidence."
+     }
+    ],
+    "lead": [
+     {
+      "id": "lead-banking",
+      "area": "daily",
+      "type": "situation",
+      "q": "Your KYC and AML team has a backlog. Which AI use do you approve first?",
+      "a": [
+       {
+        "t": "Collecting and comparing documents for the analyst",
+        "s": 4
+       },
+       {
+        "t": "Automatic emails to tell every waiting customer about the delay",
+        "s": 2
+       },
+       {
+        "t": "A dashboard that shows the backlog",
+        "s": 2
+       },
+       {
+        "t": "Closing low-risk alerts by itself",
+        "s": 1
+       }
+      ],
+      "why": "It takes the slow work from the analyst and leaves the decision, and the reason, with a person."
+     },
+     {
+      "id": "field-banking",
+      "area": "checking",
+      "type": "situation",
+      "q": "AI drafts a note that clears a customer alert. What do you do?",
+      "a": [
+       {
+        "t": "Approve it, because the note reads well",
+        "s": 1
+       },
+       {
+        "t": "Send it to a second AI tool for approval",
+        "s": 1
+       },
+       {
+        "t": "Check the customer's name and date, then approve it",
+        "s": 2
+       },
+       {
+        "t": "Check the evidence and write the reason yourself",
+        "s": 4
+       }
+      ],
+      "why": "An auditor will ask why it was cleared. The reason has to be yours, and it has to match the evidence."
+     }
+    ]
+   }
   },
   {
    "key": "insurance",
    "name": "Insurance",
-   "questions": [
-    {
-     "id": "field-insurance",
-     "area": "checking",
-     "type": "situation",
-     "q": "AI suggests rejecting a claim. What do you do?",
-     "a": [
-      {
-       "t": "Reject it, because the system has seen all the data",
-       "s": 1
-      },
-      {
-       "t": "Approve it, to avoid a complaint",
-       "s": 1
-      },
-      {
-       "t": "Ask the AI how sure it is about the decision",
-       "s": 2
-      },
-      {
-       "t": "Check the policy and the evidence, then decide",
-       "s": 4
-      }
-     ]
-    }
-   ]
+   "questions": {
+    "own": [
+     {
+      "id": "own-insurance",
+      "area": "daily",
+      "type": "situation",
+      "q": "A claim file has 80 pages. How do you use AI in the approved tool?",
+      "a": [
+       {
+        "t": "Ask for a timeline with page numbers, then check key pages",
+        "s": 4
+       },
+       {
+        "t": "Ask for a one-paragraph summary, and work from that instead",
+        "s": 2
+       },
+       {
+        "t": "Ask which similar claims were paid",
+        "s": 2
+       },
+       {
+        "t": "Ask whether to pay the claim",
+        "s": 1
+       }
+      ],
+      "why": "Page numbers let you check it in seconds. A summary without them has to be taken on trust."
+     },
+     {
+      "id": "field-insurance",
+      "area": "checking",
+      "type": "situation",
+      "q": "AI suggests rejecting a claim. What do you do?",
+      "a": [
+       {
+        "t": "Reject it, because the system has seen all the data",
+        "s": 1
+       },
+       {
+        "t": "Approve it, to avoid a complaint",
+        "s": 1
+       },
+       {
+        "t": "Ask the AI how sure it is about the decision",
+        "s": 2
+       },
+       {
+        "t": "Check the policy and the evidence, then decide",
+        "s": 4
+       }
+      ],
+      "why": "How sure it sounds is not a reason. The policy wording and the evidence are."
+     }
+    ],
+    "lead": [
+     {
+      "id": "lead-insurance",
+      "area": "daily",
+      "type": "situation",
+      "q": "Your claims team wants to test AI. Which test do you choose?",
+      "a": [
+       {
+        "t": "Building the claim file, with the handler deciding",
+        "s": 4
+       },
+       {
+        "t": "Writing nicer letters to customers",
+        "s": 2
+       },
+       {
+        "t": "Predicting next year's claims",
+        "s": 2
+       },
+       {
+        "t": "Settling small claims with no review",
+        "s": 1
+       }
+      ],
+      "why": "Handlers lose most time putting the file together. The decision still needs someone who can explain it."
+     },
+     {
+      "id": "field-insurance",
+      "area": "checking",
+      "type": "situation",
+      "q": "AI suggests rejecting a claim. What do you do?",
+      "a": [
+       {
+        "t": "Reject it, because the system has seen all the data",
+        "s": 1
+       },
+       {
+        "t": "Approve it, to avoid a complaint",
+        "s": 1
+       },
+       {
+        "t": "Ask the AI how sure it is about the decision",
+        "s": 2
+       },
+       {
+        "t": "Check the policy and the evidence, then decide",
+        "s": 4
+       }
+      ],
+      "why": "How sure it sounds is not a reason. The policy wording and the evidence are."
+     }
+    ]
+   }
   },
   {
    "key": "it",
    "name": "IT or programme delivery",
-   "questions": [
-    {
-     "id": "field-it",
-     "area": "checking",
-     "type": "situation",
-     "q": "AI says your project is “on track”. What do you do?",
-     "a": [
-      {
-       "t": "Share the status with the client",
-       "s": 1
-      },
-      {
-       "t": "Ask it to add a chart for the steering group",
-       "s": 1
-      },
-      {
-       "t": "Compare it with last week's report, and share it if they match",
-       "s": 2
-      },
-      {
-       "t": "Check it against open risks and late items",
-       "s": 4
-      }
-     ]
-    }
-   ]
+   "questions": {
+    "own": [
+     {
+      "id": "own-it",
+      "area": "daily",
+      "type": "situation",
+      "q": "You must write a status report from fifty updates. What do you ask AI for?",
+      "a": [
+       {
+        "t": "What changed, what is late, and which updates disagree",
+        "s": 4
+       },
+       {
+        "t": "A short and balanced summary that covers all fifty of the updates",
+        "s": 2
+       },
+       {
+        "t": "A report in the client's template",
+        "s": 2
+       },
+       {
+        "t": "A positive summary for the client",
+        "s": 1
+       }
+      ],
+      "why": "The value is in the late items and the contradictions. A plain summary smooths them over."
+     },
+     {
+      "id": "field-it",
+      "area": "checking",
+      "type": "situation",
+      "q": "AI says your project is “on track”. What do you do?",
+      "a": [
+       {
+        "t": "Share the status with the client",
+        "s": 1
+       },
+       {
+        "t": "Ask it to add a chart for the steering group",
+        "s": 1
+       },
+       {
+        "t": "Compare it with last week's report, and share it if they match",
+        "s": 2
+       },
+       {
+        "t": "Check it against open risks and late items",
+        "s": 4
+       }
+      ],
+      "why": "It sums up what people wrote. If nobody wrote down the risk, it says “on track”."
+     }
+    ],
+    "lead": [
+     {
+      "id": "lead-it",
+      "area": "daily",
+      "type": "situation",
+      "q": "Your delivery teams all use AI coding tools, but releases are no faster. Where do you look?",
+      "a": [
+       {
+        "t": "At what happens after the code: review, testing and approval",
+        "s": 4
+       },
+       {
+        "t": "At who uses the tool least",
+        "s": 2
+       },
+       {
+        "t": "At whether a more powerful coding tool would speed the teams up",
+        "s": 2
+       },
+       {
+        "t": "At adding more developers",
+        "s": 1
+       }
+      ],
+      "why": "Faster code just queues at the next slow step. Speed comes from the whole path, not one part."
+     },
+     {
+      "id": "field-it",
+      "area": "checking",
+      "type": "situation",
+      "q": "AI says your project is “on track”. What do you do?",
+      "a": [
+       {
+        "t": "Share the status with the client",
+        "s": 1
+       },
+       {
+        "t": "Ask it to add a chart for the steering group",
+        "s": 1
+       },
+       {
+        "t": "Compare it with last week's report, and share it if they match",
+        "s": 2
+       },
+       {
+        "t": "Check it against open risks and late items",
+        "s": 4
+       }
+      ],
+      "why": "It sums up what people wrote. If nobody wrote down the risk, it says “on track”."
+     }
+    ]
+   }
   },
   {
    "key": "product",
    "name": "Product",
-   "questions": [
-    {
-     "id": "field-product",
-     "area": "checking",
-     "type": "situation",
-     "q": "AI reads 200 reviews and says “people want a lower price”. What do you do?",
-     "a": [
-      {
-       "t": "Lower the price in the next release",
-       "s": 1
-      },
-      {
-       "t": "Ask it for the top five points instead of one",
-       "s": 2
-      },
-      {
-       "t": "Share the finding with the team as it is",
-       "s": 2
-      },
-      {
-       "t": "Read a sample yourself and look for what it missed",
-       "s": 4
-      }
-     ]
-    }
-   ]
+   "questions": {
+    "own": [
+     {
+      "id": "own-product",
+      "area": "daily",
+      "type": "situation",
+      "q": "You are preparing five user interviews. How do you use AI?",
+      "a": [
+       {
+        "t": "Let it find leading questions in my draft guide",
+        "s": 4
+       },
+       {
+        "t": "Ask it to write the whole guide",
+        "s": 2
+       },
+       {
+        "t": "Ask it to answer as a typical user",
+        "s": 2
+       },
+       {
+        "t": "Skip the interviews and ask it what users want",
+        "s": 1
+       }
+      ],
+      "why": "It is a good critic of your questions. It can't tell you what your own users think."
+     },
+     {
+      "id": "field-product",
+      "area": "checking",
+      "type": "situation",
+      "q": "AI reads 200 reviews and says “people want a lower price”. What do you do?",
+      "a": [
+       {
+        "t": "Lower the price in the next release",
+        "s": 1
+       },
+       {
+        "t": "Ask it for the top five points instead of one",
+        "s": 2
+       },
+       {
+        "t": "Share the finding with the team as it is",
+        "s": 2
+       },
+       {
+        "t": "Read some yourself to see what it missed",
+        "s": 4
+       }
+      ],
+      "why": "“Too expensive” often means “not worth it yet”. You hear that in the words, not in the count."
+     }
+    ],
+    "lead": [
+     {
+      "id": "lead-product",
+      "area": "daily",
+      "type": "situation",
+      "q": "Your product team can now build a prototype in a day with AI. What do you change?",
+      "a": [
+       {
+        "t": "Test with users earlier, and drop weak ideas sooner",
+        "s": 4
+       },
+       {
+        "t": "Ask for more prototypes each month, to keep the pace up",
+        "s": 2
+       },
+       {
+        "t": "Cut the design stage",
+        "s": 2
+       },
+       {
+        "t": "Ship the prototypes",
+        "s": 1
+       }
+      ],
+      "why": "When building is cheap, choosing is the hard part. More prototypes without users only means more waste."
+     },
+     {
+      "id": "field-product",
+      "area": "checking",
+      "type": "situation",
+      "q": "AI reads 200 reviews and says “people want a lower price”. What do you do?",
+      "a": [
+       {
+        "t": "Lower the price in the next release",
+        "s": 1
+       },
+       {
+        "t": "Ask it for the top five points instead of one",
+        "s": 2
+       },
+       {
+        "t": "Share the finding with the team as it is",
+        "s": 2
+       },
+       {
+        "t": "Read some yourself to see what it missed",
+        "s": 4
+       }
+      ],
+      "why": "“Too expensive” often means “not worth it yet”. You hear that in the words, not in the count."
+     }
+    ]
+   }
   },
   {
    "key": "risk",
    "name": "Risk or compliance",
-   "questions": [
-    {
-     "id": "field-risk",
-     "area": "checking",
-     "type": "situation",
-     "q": "AI says a new rule doesn't apply to your company. What do you do?",
-     "a": [
-      {
-       "t": "Close the item and tell the team",
-       "s": 1
-      },
-      {
-       "t": "Leave it until a regulator asks about it",
-       "s": 1
-      },
-      {
-       "t": "Ask it for the number of the rule, and add that to your file",
-       "s": 2
-      },
-      {
-       "t": "Read the rule yourself, and check its scope and date",
-       "s": 4
-      }
-     ]
-    }
-   ]
+   "questions": {
+    "own": [
+     {
+      "id": "own-risk",
+      "area": "daily",
+      "type": "situation",
+      "q": "A new 60-page rule has come out. How do you use AI first?",
+      "a": [
+       {
+        "t": "List the duties with clause numbers, then read those clauses",
+        "s": 4
+       },
+       {
+        "t": "Ask for a one-page summary of the rule that you can send to every team",
+        "s": 2
+       },
+       {
+        "t": "Compare the length with the old rule",
+        "s": 2
+       },
+       {
+        "t": "Ask whether we comply",
+        "s": 1
+       }
+      ],
+      "why": "Clause numbers turn a guess into something you can check. A summary can drop the one duty that matters."
+     },
+     {
+      "id": "field-risk",
+      "area": "checking",
+      "type": "situation",
+      "q": "AI says a new rule doesn't apply to your company. What do you do?",
+      "a": [
+       {
+        "t": "Close the item and tell the team",
+        "s": 1
+       },
+       {
+        "t": "Leave it until a regulator asks about it",
+        "s": 1
+       },
+       {
+        "t": "Ask it for the number of the rule, and add that to your file",
+        "s": 2
+       },
+       {
+        "t": "Read the rule for its scope and date",
+        "s": 4
+       }
+      ],
+      "why": "Whether a rule applies depends on definitions and dates, which is exactly where AI is weakest."
+     }
+    ],
+    "lead": [
+     {
+      "id": "lead-risk",
+      "area": "daily",
+      "type": "situation",
+      "q": "Your compliance team wants AI to track new rules. How do you set it up?",
+      "a": [
+       {
+        "t": "AI finds and sorts them, and a named person decides what applies",
+        "s": 4
+       },
+       {
+        "t": "AI sends every update to everyone",
+        "s": 2
+       },
+       {
+        "t": "Outside lawyers check every item",
+        "s": 2
+       },
+       {
+        "t": "AI updates our policies by itself",
+        "s": 1
+       }
+      ],
+      "why": "Finding is a volume job. Deciding what applies to you is a judgement someone has to own."
+     },
+     {
+      "id": "field-risk",
+      "area": "checking",
+      "type": "situation",
+      "q": "AI says a new rule doesn't apply to your company. What do you do?",
+      "a": [
+       {
+        "t": "Close the item and tell the team",
+        "s": 1
+       },
+       {
+        "t": "Leave it until a regulator asks about it",
+        "s": 1
+       },
+       {
+        "t": "Ask it for the number of the rule, and add that to your file",
+        "s": 2
+       },
+       {
+        "t": "Read the rule for its scope and date",
+        "s": 4
+       }
+      ],
+      "why": "Whether a rule applies depends on definitions and dates, which is exactly where AI is weakest."
+     }
+    ]
+   }
   },
   {
    "key": "esg",
    "name": "Sustainability or ESG",
-   "questions": [
-    {
-     "id": "field-esg",
-     "area": "checking",
-     "type": "situation",
-     "q": "AI fills in missing supplier emissions with estimates. What do you do?",
-     "a": [
-      {
-       "t": "Use them in the report, because the gaps are filled",
-       "s": 1
-      },
-      {
-       "t": "Use them if they look normal for the sector and the size of supplier",
-       "s": 2
-      },
-      {
-       "t": "Delete them, and leave the gaps empty",
-       "s": 2
-      },
-      {
-       "t": "Mark them as estimates, and ask the suppliers for data",
-       "s": 4
-      }
-     ]
-    }
-   ]
+   "questions": {
+    "own": [
+     {
+      "id": "own-esg",
+      "area": "daily",
+      "type": "situation",
+      "q": "You need emissions data from forty suppliers. Where does AI help first?",
+      "a": [
+       {
+        "t": "Drafting clear requests and spotting odd or missing replies",
+        "s": 4
+       },
+       {
+        "t": "Writing the report before the data comes in",
+        "s": 2
+       },
+       {
+        "t": "Finding suppliers with better numbers",
+        "s": 2
+       },
+       {
+        "t": "Filling in the missing numbers",
+        "s": 1
+       }
+      ],
+      "why": "Most of the work is asking well and spotting what doesn't fit. Numbers must come from the supplier."
+     },
+     {
+      "id": "field-esg",
+      "area": "checking",
+      "type": "situation",
+      "q": "AI fills in missing supplier emissions with estimates. What do you do?",
+      "a": [
+       {
+        "t": "Use them in the report, because the gaps are filled",
+        "s": 1
+       },
+       {
+        "t": "Use them if they look normal for the sector and the size of supplier",
+        "s": 2
+       },
+       {
+        "t": "Delete them, and leave the gaps empty",
+        "s": 2
+       },
+       {
+        "t": "Mark them as estimates, and ask for real data",
+        "s": 4
+       }
+      ],
+      "why": "An estimate is fine if people can see it is one. Hidden, it becomes a false claim."
+     }
+    ],
+    "lead": [
+     {
+      "id": "lead-esg",
+      "area": "daily",
+      "type": "situation",
+      "q": "Your ESG report takes four months. Where should AI help first?",
+      "a": [
+       {
+        "t": "Collecting data and checking it for gaps and errors",
+        "s": 4
+       },
+       {
+        "t": "Writing the opening letter and the main text of the report",
+        "s": 2
+       },
+       {
+        "t": "Designing the report",
+        "s": 2
+       },
+       {
+        "t": "Estimating whatever is missing",
+        "s": 1
+       }
+      ],
+      "why": "Most of the four months goes on chasing and cleaning data. Better writing won't shorten that."
+     },
+     {
+      "id": "field-esg",
+      "area": "checking",
+      "type": "situation",
+      "q": "AI fills in missing supplier emissions with estimates. What do you do?",
+      "a": [
+       {
+        "t": "Use them in the report, because the gaps are filled",
+        "s": 1
+       },
+       {
+        "t": "Use them if they look normal for the sector and the size of supplier",
+        "s": 2
+       },
+       {
+        "t": "Delete them, and leave the gaps empty",
+        "s": 2
+       },
+       {
+        "t": "Mark them as estimates, and ask for real data",
+        "s": 4
+       }
+      ],
+      "why": "An estimate is fine if people can see it is one. Hidden, it becomes a false claim."
+     }
+    ]
+   }
   },
   {
    "key": "operations",
    "name": "Operations or production",
-   "questions": [
-    {
-     "id": "field-operations",
-     "area": "checking",
-     "type": "situation",
-     "q": "AI predicts that a machine won't fail this month. What do you do?",
-     "a": [
-      {
-       "t": "Skip this month's maintenance and save the cost",
-       "s": 1
-      },
-      {
-       "t": "Run the machine for longer hours",
-       "s": 1
-      },
-      {
-       "t": "Ask the operator whether the machine sounds normal",
-       "s": 2
-      },
-      {
-       "t": "Check what data it used, and keep the safety checks",
-       "s": 4
-      }
-     ]
-    }
-   ]
+   "questions": {
+    "own": [
+     {
+      "id": "own-operations",
+      "area": "daily",
+      "type": "situation",
+      "q": "The same delay keeps happening on one line. How do you use AI?",
+      "a": [
+       {
+        "t": "Give it the shift logs, and test its likely causes on the floor",
+        "s": 4
+       },
+       {
+        "t": "Ask it for the usual causes of delays",
+        "s": 2
+       },
+       {
+        "t": "Ask it to write a new procedure for the line, and train people on it",
+        "s": 2
+       },
+       {
+        "t": "Ask it whom to blame",
+        "s": 1
+       }
+      ],
+      "why": "Your logs hold the pattern, and the floor shows whether it is real. General causes fit any line."
+     },
+     {
+      "id": "field-operations",
+      "area": "checking",
+      "type": "situation",
+      "q": "AI predicts that a machine won't fail this month. What do you do?",
+      "a": [
+       {
+        "t": "Skip this month's maintenance and save the cost",
+        "s": 1
+       },
+       {
+        "t": "Run the machine for longer hours",
+        "s": 1
+       },
+       {
+        "t": "Ask the operator whether the machine sounds normal",
+        "s": 2
+       },
+       {
+        "t": "Check what data it used, and keep the safety checks",
+        "s": 4
+       }
+      ],
+      "why": "If a sensor was missing or wrong, the forecast is too. A safety check doesn't depend on it."
+     }
+    ],
+    "lead": [
+     {
+      "id": "lead-operations",
+      "area": "daily",
+      "type": "situation",
+      "q": "You can test AI on one site. How do you choose the use?",
+      "a": [
+       {
+        "t": "One costly, frequent problem that already has good records",
+        "s": 4
+       },
+       {
+        "t": "The site with the newest machines",
+        "s": 2
+       },
+       {
+        "t": "The use that a supplier will pay for, so that there is no risk to us",
+        "s": 2
+       },
+       {
+        "t": "Whatever can go live this week",
+        "s": 1
+       }
+      ],
+      "why": "Without records there is nothing to learn from, and without a frequent problem there is nothing to measure."
+     },
+     {
+      "id": "field-operations",
+      "area": "checking",
+      "type": "situation",
+      "q": "AI predicts that a machine won't fail this month. What do you do?",
+      "a": [
+       {
+        "t": "Skip this month's maintenance and save the cost",
+        "s": 1
+       },
+       {
+        "t": "Run the machine for longer hours",
+        "s": 1
+       },
+       {
+        "t": "Ask the operator whether the machine sounds normal",
+        "s": 2
+       },
+       {
+        "t": "Check what data it used, and keep the safety checks",
+        "s": 4
+       }
+      ],
+      "why": "If a sensor was missing or wrong, the forecast is too. A safety check doesn't depend on it."
+     }
+    ]
+   }
   },
   {
    "key": "sales",
    "name": "Sales or marketing",
-   "questions": [
-    {
-     "id": "field-sales",
-     "area": "checking",
-     "type": "situation",
-     "q": "AI writes a post that says your product “cuts costs by 50%”. What do you do?",
-     "a": [
-      {
-       "t": "Post it, because strong numbers get attention",
-       "s": 1
-      },
-      {
-       "t": "Change it to “up to 50%” and post it",
-       "s": 1
-      },
-      {
-       "t": "Change it to “can cut costs” and post it",
-       "s": 2
-      },
-      {
-       "t": "Take the claim out, unless you can prove it",
-       "s": 4
-      }
-     ]
-    }
-   ]
+   "questions": {
+    "own": [
+     {
+      "id": "own-sales",
+      "area": "daily",
+      "type": "situation",
+      "q": "You are writing to a new prospect with AI. What do you give it first?",
+      "a": [
+       {
+        "t": "Who they are, one real problem they have, and our proof",
+        "s": 4
+       },
+       {
+        "t": "Our product page, with all the features, to turn into an email",
+        "s": 2
+       },
+       {
+        "t": "A famous sales email to copy",
+        "s": 2
+       },
+       {
+        "t": "“Write a sales email that converts”",
+        "s": 1
+       }
+      ],
+      "why": "People reply to their own problem, not to your product page. AI can't guess what that problem is."
+     },
+     {
+      "id": "field-sales",
+      "area": "checking",
+      "type": "situation",
+      "q": "AI writes a post that says your product “cuts costs by 50%”. What do you do?",
+      "a": [
+       {
+        "t": "Post it, because strong numbers get attention",
+        "s": 1
+       },
+       {
+        "t": "Change it to “up to 50%” and post it",
+        "s": 1
+       },
+       {
+        "t": "Change it to “can cut costs” and post it",
+        "s": 2
+       },
+       {
+        "t": "Take the claim out, unless you can prove it",
+        "s": 4
+       }
+      ],
+      "why": "AI fills a gap with a number that sounds good. A customer will ask you to prove it."
+     }
+    ],
+    "lead": [
+     {
+      "id": "lead-sales",
+      "area": "daily",
+      "type": "situation",
+      "q": "Your sales team sends twice as many AI-written emails, and replies are down. What do you do?",
+      "a": [
+       {
+        "t": "Send fewer, each built on a real reason to write",
+        "s": 4
+       },
+       {
+        "t": "Try new subject lines",
+        "s": 2
+       },
+       {
+        "t": "Switch to another AI tool",
+        "s": 2
+       },
+       {
+        "t": "Send even more",
+        "s": 1
+       }
+      ],
+      "why": "AI made sending easy for everyone, so inboxes are full. A real reason to write is what stands out."
+     },
+     {
+      "id": "field-sales",
+      "area": "checking",
+      "type": "situation",
+      "q": "AI writes a post that says your product “cuts costs by 50%”. What do you do?",
+      "a": [
+       {
+        "t": "Post it, because strong numbers get attention",
+        "s": 1
+       },
+       {
+        "t": "Change it to “up to 50%” and post it",
+        "s": 1
+       },
+       {
+        "t": "Change it to “can cut costs” and post it",
+        "s": 2
+       },
+       {
+        "t": "Take the claim out, unless you can prove it",
+        "s": 4
+       }
+      ],
+      "why": "AI fills a gap with a number that sounds good. A customer will ask you to prove it."
+     }
+    ]
+   }
   },
   {
    "key": "other",
    "name": "Something else",
-   "questions": [
-    {
-     "id": "field-other",
-     "area": "checking",
-     "type": "situation",
-     "q": "AI sums up a long meeting for you. What do you do?",
-     "a": [
-      {
-       "t": "Send the summary to everyone straight away",
-       "s": 1
-      },
-      {
-       "t": "Ask it to make the summary shorter",
-       "s": 1
-      },
-      {
-       "t": "Check that the names are spelled correctly, then send it to everyone",
-       "s": 2
-      },
-      {
-       "t": "Check the decisions, owners and dates against your notes",
-       "s": 4
-      }
-     ]
-    }
-   ]
+   "questions": {
+    "own": [
+     {
+      "id": "own-other",
+      "area": "daily",
+      "type": "situation",
+      "q": "A task takes you two hours every week. How do you bring AI into it?",
+      "a": [
+       {
+        "t": "Hand it one step, check it, then add the next step",
+        "s": 4
+       },
+       {
+        "t": "Ask it for tips to work faster",
+        "s": 2
+       },
+       {
+        "t": "Find a tool made for that task",
+        "s": 2
+       },
+       {
+        "t": "Hand over the whole task at once",
+        "s": 1
+       }
+      ],
+      "why": "One step at a time shows you exactly where it helps and where it goes wrong."
+     },
+     {
+      "id": "field-other",
+      "area": "checking",
+      "type": "situation",
+      "q": "AI sums up a long meeting for you. What do you do?",
+      "a": [
+       {
+        "t": "Send the summary to everyone straight away",
+        "s": 1
+       },
+       {
+        "t": "Ask it to make the summary shorter",
+        "s": 1
+       },
+       {
+        "t": "Check that the names are spelled correctly, then send it to everyone",
+        "s": 2
+       },
+       {
+        "t": "Check decisions, owners and dates in your notes",
+        "s": 4
+       }
+      ],
+      "why": "A missed decision or a wrong owner costs far more than a clumsy sentence."
+     }
+    ],
+    "lead": [
+     {
+      "id": "lead-other",
+      "area": "daily",
+      "type": "situation",
+      "q": "You can bring AI into one piece of your team's work. Which one?",
+      "a": [
+       {
+        "t": "One that is frequent, slow and easy to check",
+        "s": 4
+       },
+       {
+        "t": "One that nobody in the team likes doing, to win them over",
+        "s": 2
+       },
+       {
+        "t": "One that other companies talk about",
+        "s": 2
+       },
+       {
+        "t": "The one with the biggest risk",
+        "s": 1
+       }
+      ],
+      "why": "Frequent means you learn fast. Easy to check means that a mistake costs little while you do."
+     },
+     {
+      "id": "field-other",
+      "area": "checking",
+      "type": "situation",
+      "q": "AI sums up a long meeting for you. What do you do?",
+      "a": [
+       {
+        "t": "Send the summary to everyone straight away",
+        "s": 1
+       },
+       {
+        "t": "Ask it to make the summary shorter",
+        "s": 1
+       },
+       {
+        "t": "Check that the names are spelled correctly, then send it to everyone",
+        "s": 2
+       },
+       {
+        "t": "Check decisions, owners and dates in your notes",
+        "s": 4
+       }
+      ],
+      "why": "A missed decision or a wrong owner costs far more than a clumsy sentence."
+     }
+    ]
+   }
   }
  ],
  "levels": [
   {
    "key": "explorer",
    "name": "AI Explorer",
-   "min": 10,
-   "max": 16,
+   "min": 0,
+   "max": 34,
    "text": "You are at the start. You may have tried AI, but it isn't yet part of how you work or study. The quickest way forward is one real task, done with AI and checked by you, every week."
   },
   {
    "key": "practitioner",
    "name": "AI Practitioner",
-   "min": 17,
-   "max": 24,
+   "min": 35,
+   "max": 59,
    "text": "You use AI and it helps, but how well it goes depends on the day. Your next step is method: clear requests, a fixed check before you trust an answer, and a rule for what you never share."
   },
   {
    "key": "accelerator",
    "name": "AI Accelerator",
-   "min": 25,
-   "max": 32,
+   "min": 60,
+   "max": 84,
    "text": "AI is a working habit for you, and you question what it gives you. Now turn your best uses into repeatable ways of working that other people can follow."
   },
   {
    "key": "native",
    "name": "AI Native",
-   "min": 33,
-   "max": 40,
+   "min": 85,
+   "max": 100,
    "text": "You use AI with judgement, check it well and show results. Your next gain comes from teaching it, setting the standard, and taking on harder problems."
   }
  ],

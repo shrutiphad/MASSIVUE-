@@ -1,6 +1,9 @@
-/* Takes a lead twice with the same id ("start", then "done") and forwards it to LEAD_WEBHOOK_URL.
+/* Takes a lead twice with the same id ("start", then "done").
+   HubSpot: set HUBSPOT_FORM_ID (and HUBSPOT_PORTAL_ID if it isn't MASSIVUE's). The form needs exactly these fields:
+   email, firstname, lastname, jobtitle, message. All five exist in every HubSpot account. The contact is matched by email.
+   Anything else (a sheet, Zapier): set LEAD_WEBHOOK_URL and it gets the full record as JSON. Both can be on.
    Never log a name or an email here. */
-import { AREAS, roleOf, ownList } from "../../../lib/engine";
+import { AREAS, roleOf, ownList, AREA_MAX } from "../../../lib/engine";
 import data from "../../../lib/content.json";
 import { EMAIL } from "../../../lib/site";
 
@@ -19,7 +22,7 @@ function clean(b) {
     const areas = Object.fromEntries(AREAS.map((a) => [a.key, b.areas?.[a.key]]));
     const sum = Object.values(areas).reduce((n, x) => n + x, 0);
     const level = data.levels.find((l) => b.total >= l.min && b.total <= l.max);
-    if (!whole(b.total, 10, 40) || !Object.values(areas).every((x) => whole(x, 2, 8)) || sum !== b.total || b.level !== level?.name) return null;
+    if (!whole(b.total, 0, 100) || !Object.values(areas).every((x) => whole(x, 0, AREA_MAX)) || sum !== b.total || b.level !== level?.name) return null;
     if (!AREAS.some((a) => a.key === b.lowest)) return null;
     if (!Array.isArray(b.courses) || b.courses.length !== 3 || !b.courses.every((c) => typeof c === "string" && Object.hasOwn(data.courses.list, c))) return null;
     Object.assign(lead, { total: b.total, level: b.level, areas, lowest: b.lowest, courses: b.courses });
@@ -29,6 +32,29 @@ function clean(b) {
 }
 
 const notSaved = (why) => { console.error(`LEAD NOT SAVED: ${why}`); return Response.json({ ok: true, saved: false }); };
+
+async function send(name, url, body) {
+  try {
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(8000) });
+    if (r.ok) return true;
+    const why = await r.json().then((j) => (j.errors ?? []).map((e) => e.errorType).join(", ")).catch(() => "");   // types only, never the values
+    console.error(`LEAD NOT SAVED: ${name} answered ${r.status} ${why}`);
+  } catch { console.error(`LEAD NOT SAVED: ${name} could not be reached`); }
+  return false;
+}
+
+function toHubSpot(l) {
+  const [first, ...rest] = l.name.split(/\s+/), area = (k) => AREAS.find((a) => a.key === k).name;
+  const field = l.own ? ownList(roleOf(l.role)).find((x) => x.key === l.own).name : null;
+  const who = `${l.designation}${field ? `, ${field}` : ""}`;
+  const message = l.stage === "start" ? `AI fluency test started. Role: ${who}.`
+    : `AI fluency test finished. Role: ${who}. Score: ${l.total}/100 (${l.level}). Weakest skill: ${area(l.lowest)}. Suggested courses: ${l.courses.map((c) => data.courses.list[c].name).join("; ")}.`;
+  const fields = { email: l.email, firstname: first, lastname: rest.join(" "), jobtitle: l.designation, message };
+  return send("HubSpot", `https://api.hsforms.com/submissions/v3/integration/submit/${process.env.HUBSPOT_PORTAL_ID || "21606475"}/${process.env.HUBSPOT_FORM_ID}`, {
+    fields: Object.entries(fields).filter(([, v]) => v).map(([name, value]) => ({ objectTypeId: "0-1", name, value })),
+    context: { pageName: "AI fluency test" },
+  });
+}
 
 export async function POST(req) {
   let body;
@@ -41,11 +67,10 @@ export async function POST(req) {
   const lead = clean(body);
   if (!lead) return Response.json({ ok: false }, { status: 400 });
 
-  const url = process.env.LEAD_WEBHOOK_URL;
-  if (!url) return notSaved("LEAD_WEBHOOK_URL is not set");
-  try {
-    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lead), signal: AbortSignal.timeout(8000) });
-    if (!r.ok) return notSaved(`the webhook answered ${r.status}`);
-  } catch { return notSaved("the webhook could not be reached"); }
-  return Response.json({ ok: true, saved: true });
+  const jobs = [];
+  if (process.env.HUBSPOT_FORM_ID) jobs.push(toHubSpot(lead));
+  if (process.env.LEAD_WEBHOOK_URL) jobs.push(send("the webhook", process.env.LEAD_WEBHOOK_URL, lead));
+  if (!jobs.length) return notSaved("neither HUBSPOT_FORM_ID nor LEAD_WEBHOOK_URL is set");
+  const saved = (await Promise.all(jobs)).some(Boolean);
+  return Response.json({ ok: true, saved });
 }

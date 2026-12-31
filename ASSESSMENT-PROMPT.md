@@ -9,6 +9,10 @@
 > | Result | AI type, the bloom (five petals, one per area), what you do well, what could trip you up, five skills, four-week plan, courses, share picture |
 > | Removed | "Answers worth another look", the radar chart |
 > | Files | Types, risks and plan: `lib/profile.js`. Bloom: `components/Bloom.js`. Share picture: `lib/share.js`. Result styles: `app/result.css` |
+> | Questions (31 Dec) | 139 in total. 8 of 10 are for the role and 2 for the stream or field; field questions differ for people who do the work and people who lead it. Every answer is mixed. Every question has a `why`, shown on the result |
+> | Scoring (31 Dec) | 0, 1, 5 or 10 points an answer, total out of 100. `npm run check` fails if guessing ever averages 35 or more |
+> | Leads (31 Dec) | HubSpot form through `HUBSPOT_FORM_ID` in Vercel. Form fields: email, firstname, lastname, jobtitle, message |
+> | Book a call (31 Dec) | MASSIVUE's HubSpot booking page |
 > | Going live | Branch `assessment-live` holds only this folder and is what Vercel builds |
 
 Build a small, separate website in this folder (`assessment/`). A visitor picks a role, gets 10 questions written for that role, and sees a result that tells them where they stand in AI, what to fix first and which courses fit.
