@@ -191,3 +191,16 @@ Never write "We have emailed your result". We don't send one.
 ## 9. Report back
 
 A short table: live link, what works, what doesn't, what you need from me or Ahemad. No long text.
+
+---
+
+## 11. Changes on 31 Dec, after the 9:15 team call
+
+| Part | Now |
+|---|---|
+| First screen | One box: type a job title or open the list. `lib/titles.js` turns the title into a role and field ("HR manager" = Team leader, HR). Plain matching, no AI call. An unknown title shows the full list |
+| Personal result | Student, faculty, employee, senior professional: unchanged (`components/ResultScreen.js`) |
+| Organisation result | Dean, head of institution, team leader, head of department, founder, CEO: `components/OrgResult.js`, words in `lib/org.js`. Speaks about the team, company or institution. First 90 days and an example training plan by group. No course cards, no AI type, no share picture |
+| Shared pieces | `components/ResultParts.js` |
+| Lead | The typed job title goes to HubSpot as `jobtitle`. Suggested courses still go in `message`, for the sales call only |
+| Honest limit | One leader's answers are "your view", not a measurement of the whole organisation. The page says so |

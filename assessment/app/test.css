@@ -49,12 +49,23 @@ b{font-weight:600;color:var(--ink)}
 .textlink,.view{color:var(--blue);font-weight:600}
 .textlink{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
 
-/* 1 role */
-.ask{color:var(--ink);font-weight:600}
-.role{width:100%;text-align:left;color:var(--ink);display:flex}
-.role b{display:block;font-weight:700;letter-spacing:-.01em;line-height:1.3}
-.role small{display:block;color:var(--mut);line-height:1.4}
-.role svg{flex:none;color:var(--blue)}
+/* 1 role: one box to type a title in, with a list under it */
+.pick label{display:block;font-weight:600;color:var(--ink)}
+.pick-in{position:relative}
+.pick input{display:block;width:100%;border:1px solid var(--field);border-radius:16px;background:#fff;color:var(--ink);font-weight:500}
+.pick input::placeholder{color:#5F7285;font-weight:400;opacity:1}
+.pick input:focus{outline:3px solid var(--blue);outline-offset:0;border-color:var(--blue)}
+.pick-in button{position:absolute;right:4px;top:4px;bottom:4px;width:52px;display:grid;place-items:center;border-radius:12px;color:var(--blue)}
+.pick-in svg{transition:transform .25s}.pick.open .pick-in svg{transform:rotate(180deg)}
+.menu{background:#fff;border:1px solid var(--line2);border-radius:18px;overflow:hidden}
+.menu-h{color:var(--mut)}
+.menu-g{color:var(--ink);font-weight:700}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.opt b{display:block;font-weight:600;line-height:1.3}
+.opt small{display:block;color:var(--mut);line-height:1.4}
+.opt svg{flex:none;color:var(--blue)}
+.opt:hover,.opt.on{background:#EAF3FA}
+.both{color:var(--mut);text-wrap:pretty}
 
 /* 2 stream or field */
 .pills{display:flex;flex-wrap:wrap}
@@ -95,17 +106,17 @@ b{font-weight:600;color:var(--ink)}
   h1{font-size:3.4rem;letter-spacing:-.04em}
   .lead{margin-top:14px;font-size:1.2rem}
 
-  .ask{margin-top:34px;font-size:1.15rem}
-  .groups{display:grid;grid-template-columns:2fr 3fr;gap:44px;margin-top:22px}
-  .group h2{font-size:1.35rem;margin-bottom:14px}
-  .group ul{display:grid;gap:14px;grid-auto-rows:1fr}
-  .edu ul{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .work ul{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .group li{display:flex}
-  .role{flex-direction:column;justify-content:space-between;gap:14px;min-height:174px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:18px;transition:border-color .2s,box-shadow .2s}
-  .role b{font-size:1.1rem}
-  .role small{margin-top:6px;font-size:.95rem}
-  .role:hover,.role.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+  .pick{position:relative;margin-top:30px}
+  .pick label{font-size:1.15rem;margin-bottom:10px}
+  .pick input{height:68px;padding:0 64px 0 22px;font-size:1.2rem}
+  .menu{position:absolute;z-index:6;left:0;right:0;top:calc(100% + 8px);box-shadow:0 24px 60px -20px rgba(14,31,47,.35)}
+  .menu-h{padding:12px 20px 2px}
+  #titles{padding:0 8px 8px}
+  #titles.all{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+  .menu-g{padding:8px 12px 4px}
+  .opt{padding:7px 12px;border-radius:12px}
+  .opt small{font-size:.92rem}
+  .both{margin-top:18px;max-width:34em}
 
   .own .backlink,.details .backlink{margin-bottom:12px}
   .pills{gap:12px;margin-top:32px;padding:32px}
@@ -135,15 +146,15 @@ b{font-weight:600;color:var(--ink)}
   h1{font-size:1.9rem}
   .lead{margin-top:8px}
 
-  .ask{margin-top:18px}
-  .group{margin-top:16px}
-  .group h2{font-size:1.15rem;margin-bottom:8px}
-  .group ul{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-  .group li+li{border-top:1px solid var(--line)}
-  .role{align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:9px 12px 9px 16px}
-  .role small{font-size:.9rem}
-  .role:focus-visible{outline-offset:-3px;border-radius:16px}
-  .role.on{background:#F0F7FC}
+  .pick{margin-top:26px;scroll-margin-top:12px}
+  .pick label{font-size:1.1rem;margin-bottom:8px}
+  .pick input{height:60px;padding:0 58px 0 18px;font-size:1.1rem}
+  .menu{margin-top:8px}
+  .menu-h{padding:12px 16px 8px}
+  .menu-g{padding:12px 16px 4px}
+  .opt{min-height:56px;padding:8px 12px 8px 16px;border-top:1px solid #E8EEF3}
+  .opt small{font-size:.92rem}
+  .both{margin-top:16px}
 
   .own .backlink,.details .backlink{margin-top:-12px}
   .pills{gap:10px;margin-top:20px;padding:0;background:none;border:0}
