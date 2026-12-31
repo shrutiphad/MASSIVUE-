@@ -92,7 +92,7 @@ export default function RoleScreen({ d, onPick, onBegin, onOther }) {
         )}
         <p className="both">{d?.code && d.person.name ? <>Not {d.person.name}? <button type="button" onClick={onOther}>Start here.</button></> : "Free. You get a two-page report to keep or share."}</p>
       </div>
-      <Bloom className="deco" grow values={{ knowledge: 0.86, safe: 1, daily: 0.94, checking: 0.8, growth: 0.98 }} />
+      <Bloom className="deco" grow names values={{ knowledge: 1, safe: 1, daily: 1, checking: 1, growth: 1 }} />
     </div>
   );
 }

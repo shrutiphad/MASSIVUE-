@@ -30,6 +30,7 @@ Not built yet: sending the report by email, follow-up emails, the team test.
 | Design rule | Detail |
 |---|---|
 | Colour | Each skill has one (`lib/site.js`). The screen, card and petal take the colour of the skill they are about |
+| Palette | Purple, green, blue, amber, pink: five different colours, so no two skills look alike. Purple and pink are only for this test |
 | Italic | Only for the person's own words ("You said") |
 | Shape | The petal (`lib/petal.js`): its size always shows a score or a step |
 | Styles | `app/base.css` shared, `app/test.css` start to score, `app/result.css` result. Laptop and phone blocks are separate |
